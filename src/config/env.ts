@@ -67,6 +67,12 @@ const envSchema = z.object({
   // Which Claude model writes explanations and quiz diagnoses. Both are
   // generated once and reused. Set claude-opus-5-5 here for the strongest model.
   AI_MODEL: z.string().min(1).default('claude-sonnet-5-5'),
+  // The admissions analyst answers live questions with tools, so it defaults
+  // to the strongest model.
+  ADMISSIONS_AI_MODEL: z.string().min(1).default('claude-opus-5-5'),
+  // Public address of the admissions site (e.g. https://admissions.dolearnn.com).
+  // Unset: admissions pages are linked under FRONTEND_URL/admissions.
+  ADMISSIONS_URL: z.preprocess((value) => (value === '' ? undefined : value), z.string().url().optional()),
 });
 
 export const env = envSchema.parse(process.env);

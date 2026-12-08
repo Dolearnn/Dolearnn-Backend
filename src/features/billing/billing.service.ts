@@ -10,6 +10,7 @@ import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { naira } from '../../lib/pricing';
+import { applyConsultationTransaction, isAdmissionsReference } from '../admissions/consult.service';
 import { createAdminNotifications, createNotification } from '../notifications/notification.service';
 import { FREE_LIMITS, PRODUCTS, addMonths, listProducts, priceOf } from './plans';
 import {
@@ -299,7 +300,13 @@ export async function confirmCheckout(user: BillingUser, reference: string) {
 export async function handlePaystackEvent(event: { event?: string; data?: { reference?: string } }) {
   if (event.event !== 'charge.success' || !event.data?.reference) return;
   // Re-check with Paystack rather than trusting the event body alone.
-  await applyTransaction(await verifyTransaction(event.data.reference));
+  const transaction = await verifyTransaction(event.data.reference);
+  // Admissions consultation payments share the webhook ("ADM-" references).
+  if (isAdmissionsReference(transaction.reference)) {
+    await applyConsultationTransaction(transaction);
+    return;
+  }
+  await applyTransaction(transaction);
 }
 
 // ---------------------------------------------------------------------------

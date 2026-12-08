@@ -16,6 +16,8 @@ export interface CreateNotificationInput {
   body: string;
   studentId?: string | null;
   teacherId?: string | null;
+  /** Site path to open, e.g. "/admissions/dashboard/consultations". */
+  link?: string | null;
 }
 
 function dashboardUrlForRole(role: Role) {
@@ -25,6 +27,15 @@ function dashboardUrlForRole(role: Role) {
   if (role === Role.TEACHER) return `${baseUrl}/teacher`;
   // Learners (and older parent accounts) share one learner workspace.
   return `${baseUrl}/student`;
+}
+
+/** Where a notification's link opens. Admissions paths go to the admissions site. */
+export function notificationUrl(link: string | null | undefined, role: Role) {
+  if (!link || !link.startsWith('/')) return dashboardUrlForRole(role);
+  if (env.ADMISSIONS_URL && (link === '/admissions' || link.startsWith('/admissions/'))) {
+    return `${env.ADMISSIONS_URL.replace(/\/+$/, '')}${link.slice('/admissions'.length) || '/'}`;
+  }
+  return `${env.FRONTEND_URL.replace(/\/+$/, '')}${link}`;
 }
 
 function escapeHtml(value: string) {
@@ -38,9 +49,10 @@ function escapeHtml(value: string) {
 
 function notificationEmailMessage(
   user: { email: string; name: string; role: Role },
-  input: Pick<CreateNotificationInput, 'title' | 'body'>,
+  input: Pick<CreateNotificationInput, 'title' | 'body' | 'link'>,
 ) {
-  const url = dashboardUrlForRole(user.role);
+  const url = notificationUrl(input.link, user.role);
+  const linkText = input.link ? 'Open DoLearnn' : 'Open your dashboard';
   const safeTitle = escapeHtml(input.title);
   const safeBody = escapeHtml(input.body);
   const safeName = escapeHtml(user.name);
@@ -109,6 +121,7 @@ export async function createNotification(
       body: input.body,
       studentId: input.studentId ?? null,
       teacherId: input.teacherId ?? null,
+      link: input.link ?? null,
     },
   });
 
@@ -134,6 +147,7 @@ export async function createNotifications(
       body: input.body,
       studentId: input.studentId ?? null,
       teacherId: input.teacherId ?? null,
+      link: input.link ?? null,
     })),
   });
 
@@ -161,6 +175,7 @@ export async function createAdminNotifications(
       body: input.body,
       studentId: input.studentId,
       teacherId: input.teacherId,
+      link: input.link,
     })),
     client,
     { email: false },

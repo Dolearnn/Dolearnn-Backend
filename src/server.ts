@@ -1,4 +1,5 @@
 import { createApp } from './app';
+import { startAdmissionsSweeper } from './features/admissions/sweeper';
 import { env } from './config/env';
 import { startAttendanceAutoConfirm } from './features/sessions/attendance-auto-confirm';
 import { startReminderEmails } from './features/reminders/reminders.service';
@@ -22,6 +23,7 @@ const server = app.listen(env.PORT, () => {
   startAttendanceAutoConfirm();
   startReminderEmails();
   startLessonReminders();
+  startAdmissionsSweeper();
 });
 
 server.on('error', (error: NodeJS.ErrnoException) => {

@@ -189,26 +189,26 @@ enum QuizAttemptStatus {
 }
 
 model User {
-  id                 String        @id @default(cuid())
-  email              String        @unique
-  passwordHash       String?
-  googleId           String?       @unique
-  authProvider       AuthProvider  @default(EMAIL)
-  name               String
+  id                  String        @id @default(cuid())
+  email               String        @unique
+  passwordHash        String?
+  googleId            String?       @unique
+  authProvider        AuthProvider  @default(EMAIL)
+  name                String
   // Shown on the Daily leaderboard instead of the real name. Unique ignoring
   // capitals, through an index on lower("nickname") in prisma/daily-nickname.sql.
-  nickname           String?
-  role               Role
-  status             AccountStatus @default(ACTIVE)
+  nickname            String?
+  role                Role
+  status              AccountStatus @default(ACTIVE)
   // Show as "Hidden learner" on the weekly leaderboard (still ranked).
-  hideFromLeaderboard Boolean      @default(false)
-  tokenVersion       Int           @default(0)
+  hideFromLeaderboard Boolean       @default(false)
+  tokenVersion        Int           @default(0)
   // Reminder emails: the learner's opt-out, and when we last wrote to them.
-  emailRemindersOff  Boolean       @default(false)
-  lastReminderAt     DateTime?
-  mustChangePassword Boolean       @default(false)
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  emailRemindersOff   Boolean       @default(false)
+  lastReminderAt      DateTime?
+  mustChangePassword  Boolean       @default(false)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
 
   parentProfile   ParentProfile?
   learnerProfile  LearnerProfile?
@@ -221,6 +221,20 @@ model User {
   arenaChallenges ArenaChallenge[]
   arenaEntries    ArenaEntry[]
   planPurchases   PlanPurchase[]
+
+  // DoLearnn Admissions
+  admProfile           AdmProfile?
+  admSavedInstitutions AdmSavedInstitution[]
+  admShortlist         AdmShortlist[]
+  admSavedCourses      AdmSavedCourse[]
+  admEligibility       AdmEligibilityReport[]
+  admRecommendations   AdmRecommendationReport[]
+  admConversations     AdmConversation[]
+  admConsultant        AdmConsultant?
+  admBookings          AdmBooking[]
+  admReviews           AdmReview[]
+  admStaff             AdmStaff?
+  admTickets           AdmTicket[]
 }
 
 // A self-directed learner account. This is separate from `Student`, which is
@@ -292,21 +306,21 @@ model TeacherProfile {
 }
 
 model Student {
-  id                 String        @id @default(cuid())
-  parentId           String
-  assignedTeacherId  String?
-  fullName           String
-  age                Int?
-  grade              GradeLevel
-  gradeOther         String?
-  school             String?
-  status             AccountStatus @default(ACTIVE)
-  deactivationReason String?
-  deactivatedAt      DateTime?
+  id                  String        @id @default(cuid())
+  parentId            String
+  assignedTeacherId   String?
+  fullName            String
+  age                 Int?
+  grade               GradeLevel
+  gradeOther          String?
+  school              String?
+  status              AccountStatus @default(ACTIVE)
+  deactivationReason  String?
+  deactivatedAt       DateTime?
   // Set by the parent: show this child as "Hidden learner" on the leaderboard.
-  hideFromLeaderboard Boolean      @default(false)
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  hideFromLeaderboard Boolean       @default(false)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
 
   parent             ParentProfile              @relation(fields: [parentId], references: [id], onDelete: Cascade)
   assignedTeacher    TeacherProfile?            @relation("AssignedTeacher", fields: [assignedTeacherId], references: [id], onDelete: SetNull)
@@ -541,22 +555,22 @@ model SessionProposal {
 }
 
 model Session {
-  id              String        @id @default(cuid())
+  id               String        @id @default(cuid())
   // When the lesson reminders went out, so each is only sent once.
   reminder24SentAt DateTime?
   reminder1SentAt  DateTime?
-  studentId       String
-  teacherId       String
-  lessonPackageId String?
-  proposalId      String?       @unique
-  subject         String
-  startsAt        DateTime
-  durationMins    Int
-  meetLink        String?
-  status          SessionStatus @default(UPCOMING)
-  amount          Decimal       @default(0) @db.Decimal(10, 2)
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  studentId        String
+  teacherId        String
+  lessonPackageId  String?
+  proposalId       String?       @unique
+  subject          String
+  startsAt         DateTime
+  durationMins     Int
+  meetLink         String?
+  status           SessionStatus @default(UPCOMING)
+  amount           Decimal       @default(0) @db.Decimal(10, 2)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   student       Student               @relation(fields: [studentId], references: [id], onDelete: Cascade)
   teacher       TeacherProfile        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
@@ -683,6 +697,8 @@ model Notification {
   title     String
   body      String
   read      Boolean  @default(false)
+  // Where the notification leads, e.g. /admissions/dashboard/consultations.
+  link      String?
   studentId String?
   teacherId String?
   createdAt DateTime @default(now())
@@ -981,4 +997,962 @@ model AuditLog {
   @@index([entityType, entityId, createdAt])
   @@index([studentId, createdAt])
   @@index([teacherId, createdAt])
+}
+
+// ===========================================================================
+// DoLearnn Admissions (admissions.dolearnn.com)
+//
+// Institutions, courses, admission requirements, cut-off history and aggregate
+// formulas, each with its own source and verification status; the learner's
+// academic profile; eligibility and recommendation reports; the AI analyst's
+// conversations; and the consultation marketplace. Created by
+// prisma/admissions.sql. Requirements, cut-offs and formulas belong to an
+// academic session, so a new session never overwrites an old one.
+// ===========================================================================
+
+enum AdmInstitutionType {
+  UNIVERSITY
+  POLYTECHNIC
+  COLLEGE_OF_EDUCATION
+  MONOTECHNIC
+  OTHER
+}
+
+enum AdmOwnership {
+  FEDERAL
+  STATE
+  PRIVATE
+}
+
+enum AdmPublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// OFFICIAL: copied from the institution's or JAMB's own publication and checked.
+// VERIFIED: checked against a credible source. UNVERIFIED: not yet checked.
+// OUTDATED: was checked once but is past its review date or superseded.
+enum AdmVerification {
+  UNVERIFIED
+  VERIFIED
+  OFFICIAL
+  OUTDATED
+}
+
+enum AdmSourceType {
+  OFFICIAL_WEBSITE
+  OFFICIAL_BROCHURE
+  JAMB
+  OFFICIAL_ANNOUNCEMENT
+  NEWS
+  OTHER
+}
+
+// NATIONAL_MINIMUM is JAMB's minimum for a type of institution (no
+// institution). INSTITUTION_MINIMUM is a school's general UTME cut-off.
+// DEPARTMENTAL / MERIT / CATCHMENT / ELDS / SUPPLEMENTARY are competitive
+// benchmarks for a course. ADMITTED_LOWEST is the lowest score actually admitted.
+enum AdmCutoffKind {
+  NATIONAL_MINIMUM
+  INSTITUTION_MINIMUM
+  DEPARTMENTAL
+  MERIT
+  CATCHMENT
+  ELDS
+  SUPPLEMENTARY
+  ADMITTED_LOWEST
+}
+
+enum AdmScoreType {
+  UTME
+  AGGREGATE
+  POST_UTME
+}
+
+enum AdmExamBody {
+  WAEC
+  NECO
+  NABTEB
+  WAEC_GCE
+  NECO_GCE
+}
+
+enum AdmResultStatus {
+  RELEASED
+  AWAITING
+  WITHHELD
+}
+
+enum AdmEligibilityOutcome {
+  ELIGIBLE
+  NOT_ELIGIBLE
+  INCOMPLETE
+  UNABLE_TO_VERIFY
+}
+
+enum AdmStaffRole {
+  SUPER_ADMIN
+  DATA_MANAGER
+  SUPPORT_AGENT
+}
+
+enum AdmConsultantStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum AdmSlotStatus {
+  OPEN
+  HELD
+  BOOKED
+  BLOCKED
+}
+
+enum AdmBookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  EXPIRED
+  NO_SHOW
+}
+
+enum AdmPaymentStatus {
+  NOT_REQUIRED
+  UNPAID
+  PAID
+  FAILED
+  REFUND_PENDING
+  REFUNDED
+}
+
+enum AdmAnnouncementKind {
+  APPLICATION_OPEN
+  POST_UTME_REGISTRATION
+  SCREENING_DATE
+  DEADLINE
+  ADMISSION_LIST
+  REQUIREMENT_CHANGE
+  OTHER
+}
+
+enum AdmFactKind {
+  FEES
+  ACCOMMODATION
+  POST_UTME
+  DIRECT_ENTRY
+  APPLICATION_PROCEDURE
+  CALENDAR
+  CONTACT
+  OTHER
+}
+
+enum AdmTicketKind {
+  SUPPORT
+  DATA_ISSUE
+  BOOKING_DISPUTE
+}
+
+enum AdmTicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum AdmChatRole {
+  USER
+  ASSISTANT
+}
+
+// Where a piece of admission data came from.
+model AdmDataSource {
+  id          String        @id @default(cuid())
+  title       String
+  url         String?
+  sourceType  AdmSourceType
+  publisher   String?
+  // When the information was collected from the source.
+  accessedAt  DateTime
+  notes       String?
+  createdById String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  institutions  AdmInstitution[]
+  offerings     AdmOffering[]
+  requirements  AdmRequirement[]
+  cutoffs       AdmCutoff[]
+  formulas      AdmFormula[]
+  facts         AdmFact[]
+  announcements AdmAnnouncement[]
+
+  @@index([sourceType, accessedAt])
+}
+
+// Every change of verification status, for the record.
+model AdmVerificationEvent {
+  id         String           @id @default(cuid())
+  entityType String
+  entityId   String
+  fromStatus AdmVerification?
+  toStatus   AdmVerification
+  note       String?
+  sourceId   String?
+  actorId    String?
+  createdAt  DateTime         @default(now())
+
+  @@index([entityType, entityId, createdAt])
+}
+
+model AdmAcademicSession {
+  id        String   @id @default(cuid())
+  // "2025/2026"
+  name      String   @unique
+  startYear Int      @unique
+  isCurrent Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  requirements  AdmRequirement[]
+  cutoffs       AdmCutoff[]
+  formulas      AdmFormula[]
+  facts         AdmFact[]
+  announcements AdmAnnouncement[]
+  eligibility   AdmEligibilityReport[]
+  postUtme      AdmPostUtmeResult[]
+}
+
+model AdmInstitution {
+  id               String             @id @default(cuid())
+  slug             String             @unique
+  name             String
+  shortName        String?
+  type             AdmInstitutionType
+  ownership        AdmOwnership
+  state            String
+  city             String?
+  description      String?
+  website          String?
+  admissionPortal  String?
+  email            String?
+  phone            String?
+  address          String?
+  logoUrl          String?
+  coverUrl         String?
+  yearFounded      Int?
+  status           AdmPublishStatus   @default(DRAFT)
+  // Made-up records for trying the product; always labelled on screen.
+  isDemo           Boolean            @default(false)
+  verification     AdmVerification    @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  source        AdmDataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  faculties     AdmFaculty[]
+  departments   AdmDepartment[]
+  offerings     AdmOffering[]
+  cutoffs       AdmCutoff[]
+  formulas      AdmFormula[]
+  facts         AdmFact[]
+  announcements AdmAnnouncement[]
+  savedBy       AdmSavedInstitution[]
+  postUtme      AdmPostUtmeResult[]
+
+  @@index([status, type, ownership, state])
+  @@index([name])
+}
+
+model AdmFaculty {
+  id            String   @id @default(cuid())
+  institutionId String
+  name          String
+  slug          String
+  description   String?
+  createdAt     DateTime @default(now())
+
+  institution AdmInstitution  @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  departments AdmDepartment[]
+  offerings   AdmOffering[]
+
+  @@unique([institutionId, slug])
+}
+
+model AdmDepartment {
+  id            String   @id @default(cuid())
+  institutionId String
+  facultyId     String?
+  name          String
+  slug          String
+  createdAt     DateTime @default(now())
+
+  institution AdmInstitution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  faculty     AdmFaculty?    @relation(fields: [facultyId], references: [id], onDelete: SetNull)
+  offerings   AdmOffering[]
+
+  @@unique([institutionId, slug])
+  @@index([facultyId])
+}
+
+// A programme in general ("Computer Science"), offered by many institutions.
+model AdmCourse {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  // Broad area used to suggest related courses, e.g. "Health sciences".
+  field         String
+  description   String?
+  degree        String?
+  durationYears Int?
+  careers       String[] @default([])
+  aliases       String[] @default([])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  offerings AdmOffering[]
+  savedBy   AdmSavedCourse[]
+
+  @@index([field])
+  @@index([name])
+}
+
+// A course at one institution.
+model AdmOffering {
+  id               String           @id @default(cuid())
+  institutionId    String
+  courseId         String
+  facultyId        String?
+  departmentId     String?
+  degree           String?
+  durationYears    Int?
+  description      String?
+  status           AdmPublishStatus @default(PUBLISHED)
+  verification     AdmVerification  @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  institution  AdmInstitution         @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  course       AdmCourse              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  faculty      AdmFaculty?            @relation(fields: [facultyId], references: [id], onDelete: SetNull)
+  department   AdmDepartment?         @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  source       AdmDataSource?         @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  requirements AdmRequirement[]
+  cutoffs      AdmCutoff[]
+  shortlisted  AdmShortlist[]
+  eligibility  AdmEligibilityReport[]
+
+  @@unique([institutionId, courseId])
+  @@index([courseId])
+}
+
+// Examination subjects (UTME and O'Level), keyed by a short code such as MTH.
+model AdmSubject {
+  code      String   @id
+  name      String
+  aliases   String[] @default([])
+  isUtme    Boolean  @default(true)
+  isOlevel  Boolean  @default(true)
+  sortOrder Int      @default(0)
+}
+
+// What a course at an institution asks for in one academic session.
+// utmeRules:   [{ "pick": 1, "from": ["ENG"] }, { "pick": 3, "from": ["MTH", "PHY", "CHM"] }]
+// olevelRules: [{ "pick": 2, "from": ["ENG", "MTH"], "minGrade": "C6" }, ...]
+model AdmRequirement {
+  id                String          @id @default(cuid())
+  offeringId        String
+  sessionId         String
+  minUtmeScore      Int?
+  utmeRules         Json            @default("[]")
+  olevelRules       Json            @default("[]")
+  olevelMinCredits  Int             @default(5)
+  olevelMaxSittings Int             @default(2)
+  acceptedBodies    AdmExamBody[]   @default([WAEC, NECO, NABTEB, WAEC_GCE, NECO_GCE])
+  postUtmeRequired  Boolean         @default(false)
+  postUtmeMinScore  Decimal?        @db.Decimal(7, 2)
+  postUtmeMaxScore  Int?
+  directEntry       String?
+  otherConditions   String[]        @default([])
+  notes             String?
+  verification      AdmVerification @default(UNVERIFIED)
+  sourceId          String?
+  collectedAt       DateTime?
+  lastVerifiedAt    DateTime?
+  verifiedById      String?
+  verificationNote  String?
+  reviewDueAt       DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  offering AdmOffering        @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  session  AdmAcademicSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  source   AdmDataSource?     @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@unique([offeringId, sessionId])
+  @@index([sessionId])
+}
+
+model AdmCutoff {
+  id               String              @id @default(cuid())
+  // Null with institutionType set: JAMB's national minimum for that type.
+  institutionId    String?
+  institutionType  AdmInstitutionType?
+  // Null: applies to the whole institution.
+  offeringId       String?
+  sessionId        String
+  kind             AdmCutoffKind
+  scoreType        AdmScoreType
+  value            Decimal             @db.Decimal(7, 2)
+  maxScore         Int?
+  label            String?
+  notes            String?
+  verification     AdmVerification     @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  institution AdmInstitution?    @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  offering    AdmOffering?       @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  session     AdmAcademicSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  source      AdmDataSource?     @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([institutionId, sessionId])
+  @@index([offeringId, sessionId])
+  @@index([institutionType, kind, sessionId])
+}
+
+// How an institution turns UTME, Post-UTME and O'Level results into one
+// screening score, for one session. See src/features/admissions/engine/aggregate.ts.
+model AdmFormula {
+  id               String          @id @default(cuid())
+  institutionId    String
+  sessionId        String
+  name             String
+  // Which courses it applies to; empty means all of the institution's courses.
+  offeringIds      String[]        @default([])
+  components       Json
+  rounding         Json            @default("{\"mode\":\"NONE\",\"decimals\":2}")
+  maxScore         Decimal         @db.Decimal(7, 2)
+  explanation      String?
+  verification     AdmVerification @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  institution AdmInstitution     @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  session     AdmAcademicSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  source      AdmDataSource?     @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@unique([institutionId, sessionId, name])
+}
+
+// Fees, accommodation, screening procedure, calendar and similar notes.
+model AdmFact {
+  id               String          @id @default(cuid())
+  institutionId    String
+  sessionId        String?
+  kind             AdmFactKind
+  title            String
+  body             String
+  amountMin        Int?
+  amountMax        Int?
+  eventDate        DateTime?
+  sortOrder        Int             @default(0)
+  verification     AdmVerification @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  institution AdmInstitution      @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  session     AdmAcademicSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  source      AdmDataSource?      @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([institutionId, kind])
+}
+
+model AdmAnnouncement {
+  id               String              @id @default(cuid())
+  institutionId    String
+  sessionId        String?
+  kind             AdmAnnouncementKind
+  title            String
+  body             String
+  eventDate        DateTime?
+  deadline         DateTime?
+  status           AdmPublishStatus    @default(DRAFT)
+  publishedAt      DateTime?
+  // When followers were told; set once so nobody is told twice.
+  notifiedAt       DateTime?
+  createdById      String?
+  verification     AdmVerification     @default(UNVERIFIED)
+  sourceId         String?
+  collectedAt      DateTime?
+  lastVerifiedAt   DateTime?
+  verifiedById     String?
+  verificationNote String?
+  reviewDueAt      DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  institution AdmInstitution      @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  session     AdmAcademicSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  source      AdmDataSource?      @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([institutionId, publishedAt])
+  @@index([status, publishedAt])
+  @@index([deadline])
+}
+
+// ---------------------------------------------------------------------------
+// The learner's academic profile (private to them)
+// ---------------------------------------------------------------------------
+
+model AdmProfile {
+  id                 String               @id @default(cuid())
+  userId             String               @unique
+  stateOfOrigin      String?
+  preferredStates    String[]             @default([])
+  preferredTypes     AdmInstitutionType[] @default([])
+  preferredOwnership AdmOwnership[]       @default([])
+  preferredCourseIds String[]             @default([])
+  // When the learner agreed to us storing and analysing their results (NDPA).
+  consentAt          DateTime
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  user     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  utme     AdmUtmeResult[]
+  sittings AdmOlevelSitting[]
+  postUtme AdmPostUtmeResult[]
+}
+
+model AdmUtmeResult {
+  id        String   @id @default(cuid())
+  profileId String
+  examYear  Int
+  regNumber String?
+  total     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile AdmProfile     @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  scores  AdmUtmeScore[]
+
+  @@unique([profileId, examYear])
+}
+
+model AdmUtmeScore {
+  id          String @id @default(cuid())
+  resultId    String
+  subjectCode String
+  score       Int
+
+  result AdmUtmeResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@unique([resultId, subjectCode])
+}
+
+model AdmOlevelSitting {
+  id         String          @id @default(cuid())
+  profileId  String
+  body       AdmExamBody
+  examYear   Int
+  // "MAY_JUNE", "NOV_DEC" or null.
+  examSeries String?
+  status     AdmResultStatus @default(RELEASED)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  profile AdmProfile       @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  grades  AdmOlevelGrade[]
+
+  @@index([profileId])
+}
+
+model AdmOlevelGrade {
+  id          String @id @default(cuid())
+  sittingId   String
+  subjectCode String
+  grade       String
+
+  sitting AdmOlevelSitting @relation(fields: [sittingId], references: [id], onDelete: Cascade)
+
+  @@unique([sittingId, subjectCode])
+}
+
+model AdmPostUtmeResult {
+  id            String   @id @default(cuid())
+  profileId     String
+  institutionId String
+  sessionId     String?
+  score         Decimal  @db.Decimal(7, 2)
+  maxScore      Int
+  screeningType String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  profile     AdmProfile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  institution AdmInstitution      @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  session     AdmAcademicSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([profileId])
+}
+
+model AdmSavedInstitution {
+  id            String   @id @default(cuid())
+  userId        String
+  institutionId String
+  // Follow: tell the learner about this institution's announcements.
+  notify        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution AdmInstitution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, institutionId])
+  @@index([institutionId, notify])
+}
+
+// Courses at institutions the learner is considering; rank 1 is the first choice.
+model AdmShortlist {
+  id         String   @id @default(cuid())
+  userId     String
+  offeringId String
+  rank       Int?
+  note       String?
+  createdAt  DateTime @default(now())
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  offering AdmOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, offeringId])
+}
+
+model AdmSavedCourse {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course AdmCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model AdmEligibilityReport {
+  id                      String                 @id @default(cuid())
+  userId                  String
+  offeringId              String
+  sessionId               String?
+  outcome                 AdmEligibilityOutcome
+  // The outcome the checks give when the requirement itself is unverified.
+  provisionalOutcome      AdmEligibilityOutcome?
+  checks                  Json
+  aggregate               Json?
+  // The results and requirement used, as they were at the time.
+  inputs                  Json
+  requirementVerification AdmVerification?
+  createdAt               DateTime               @default(now())
+
+  user     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  offering AdmOffering         @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  session  AdmAcademicSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+model AdmRecommendationReport {
+  id            String   @id @default(cuid())
+  userId        String
+  engineVersion String
+  summary       Json
+  items         Json
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+model AdmConversation {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AdmMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([createdAt])
+}
+
+model AdmMessage {
+  id             String      @id @default(cuid())
+  conversationId String
+  role           AdmChatRole
+  content        String
+  // Records the analyst looked up to answer, with their sources.
+  sources        Json?
+  // Tool names and inputs used (no tool output), for review.
+  toolCalls      Json?
+  createdAt      DateTime    @default(now())
+
+  conversation AdmConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([role, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Consultations
+// ---------------------------------------------------------------------------
+
+model AdmConsultCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  consultants AdmConsultantCategory[]
+  bookings    AdmBooking[]
+}
+
+model AdmConsultant {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  displayName        String
+  photoUrl           String?
+  bio                String
+  qualifications     String[]            @default([])
+  yearsExperience    Int?
+  // Set by an admin once the experience claim has been checked.
+  experienceVerified Boolean             @default(false)
+  // Naira per consultation; 0 means free.
+  price              Int
+  sessionMinutes     Int                 @default(45)
+  timezone           String              @default("Africa/Lagos")
+  meetingUrl         String?
+  status             AdmConsultantStatus @default(PENDING)
+  statusNote         String?
+  approvedAt         DateTime?
+  ratingAvg          Decimal             @default(0) @db.Decimal(3, 2)
+  ratingCount        Int                 @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  user       User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories AdmConsultantCategory[]
+  slots      AdmSlot[]
+  bookings   AdmBooking[]
+  reviews    AdmReview[]
+
+  @@index([status])
+}
+
+model AdmConsultantCategory {
+  consultantId String
+  categoryId   String
+
+  consultant AdmConsultant      @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  category   AdmConsultCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([consultantId, categoryId])
+  @@index([categoryId])
+}
+
+// One bookable time. A slot is taken by changing its status from OPEN in a
+// single conditional update, so two learners can never hold the same slot.
+model AdmSlot {
+  id           String        @id @default(cuid())
+  consultantId String
+  startsAt     DateTime
+  endsAt       DateTime
+  status       AdmSlotStatus @default(OPEN)
+  // The booking holding or using the slot.
+  bookingId    String?       @unique
+  createdAt    DateTime      @default(now())
+
+  consultant AdmConsultant @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  bookings   AdmBooking[]
+
+  @@unique([consultantId, startsAt])
+  @@index([status, startsAt])
+}
+
+model AdmBooking {
+  id                String           @id @default(cuid())
+  reference         String           @unique
+  userId            String
+  consultantId      String
+  slotId            String
+  categoryId        String
+  concern           String
+  status            AdmBookingStatus @default(PENDING_PAYMENT)
+  paymentStatus     AdmPaymentStatus @default(UNPAID)
+  // Naira, fixed when the booking is made.
+  price             Int
+  platformFee       Int
+  consultantEarning Int
+  startsAt          DateTime
+  endsAt            DateTime
+  // An unpaid booking lets the slot go after this.
+  holdExpiresAt     DateTime?
+  meetingUrl        String?
+  confirmedAt       DateTime?
+  completedAt       DateTime?
+  cancelledAt       DateTime?
+  cancelledBy       String?
+  cancelReason      String?
+  rescheduleCount   Int              @default(0)
+  // The consultant's written guidance after the session.
+  followUp          String?
+  followUpAt        DateTime?
+  reminder24SentAt  DateTime?
+  reminder1SentAt   DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consultant AdmConsultant      @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  slot       AdmSlot            @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  category   AdmConsultCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  payments   AdmPayment[]
+  review     AdmReview?
+
+  @@index([userId, startsAt])
+  @@index([consultantId, startsAt])
+  @@index([status, holdExpiresAt])
+  @@index([status, startsAt])
+}
+
+model AdmPayment {
+  id           String           @id @default(cuid())
+  bookingId    String
+  reference    String           @unique
+  amount       Int
+  status       AdmPaymentStatus @default(UNPAID)
+  gateway      PaymentGateway
+  channel      String?
+  paidAt       DateTime?
+  refundAmount Int?
+  refundedAt   DateTime?
+  refundNote   String?
+  recordedById String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  booking AdmBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([status, paidAt])
+}
+
+model AdmReview {
+  id           String   @id @default(cuid())
+  bookingId    String   @unique
+  userId       String
+  consultantId String
+  rating       Int
+  comment      String?
+  hidden       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  booking    AdmBooking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consultant AdmConsultant @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+
+  @@index([consultantId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Staff, settings, analytics and support
+// ---------------------------------------------------------------------------
+
+// Admissions team members. Platform admins (Role.ADMIN) are always super admins.
+model AdmStaff {
+  userId      String       @id
+  role        AdmStaffRole
+  grantedById String?
+  createdAt   DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Prices, fees and limits admins can change without a deploy.
+model AdmSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+// Light usage events for analytics: profile views and searches.
+model AdmEvent {
+  id        String   @id @default(cuid())
+  kind      String
+  entityId  String?
+  query     String?
+  userId    String?
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+  @@index([kind, entityId])
+}
+
+model AdmTicket {
+  id           String          @id @default(cuid())
+  userId       String
+  kind         AdmTicketKind
+  subject      String
+  body         String
+  status       AdmTicketStatus @default(OPEN)
+  entityType   String?
+  entityId     String?
+  assignedToId String?
+  resolution   String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
 }

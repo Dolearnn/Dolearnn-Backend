@@ -8,6 +8,8 @@
     "start": "node dist/server.js",
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test:admissions": "tsx --test \"src/features/admissions/**/*.test.ts\"",
     "check-db": "node scripts/check-db.js",
     "smoke": "node scripts/smoke-test.js",
     "seed": "node scripts/seed.js",

@@ -86,3 +86,20 @@ export function isPaystackSignature(rawBody: Buffer, signature: string | undefin
   const wanted = Buffer.from(expected, 'utf8');
   return given.length === wanted.length && crypto.timingSafeEqual(given, wanted);
 }
+
+export type PaystackRefund = {
+  id?: number;
+  status: string; // "pending", "processing", "processed", "failed"...
+  amount: number; // kobo
+};
+
+/** Asks Paystack to refund a payment, in full or (with amountNaira) in part. */
+export function refundTransaction(reference: string, amountNaira?: number) {
+  return call<PaystackRefund>('/refund', {
+    method: 'POST',
+    body: JSON.stringify({
+      transaction: reference,
+      ...(amountNaira !== undefined ? { amount: Math.round(amountNaira * 100) } : {}),
+    }),
+  });
+}

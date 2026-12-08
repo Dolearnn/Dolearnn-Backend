@@ -298,6 +298,140 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   }),
   r('PUT', '/daily/admin/questions/:id', 'DAILY_QUESTION_EDITED', C.CONTENT, 'DAILY_QUESTION', 'Edited a daily challenge question', 'edit a daily question'),
   r('DELETE', '/daily/admin/questions/:id', 'DAILY_QUESTION_DELETED', C.CONTENT, 'DAILY_QUESTION', 'Deleted a daily challenge question', 'delete a daily question'),
+  // ---- Admissions (learners never have their results copied into the log) ----
+  r('PUT', '/admissions/me/profile', 'ADM_PROFILE_SAVED', C.ADMISSIONS, 'ADM_PROFILE', 'Saved their admissions profile', 'save their admissions profile'),
+  r('PUT', '/admissions/me/profile/utme', 'ADM_UTME_SAVED', C.ADMISSIONS, 'ADM_PROFILE', 'Saved a UTME result', 'save a UTME result', {
+    detail: ({ body }) => str(body?.examYear),
+  }),
+  r('DELETE', '/admissions/me/profile/utme/:id', 'ADM_UTME_DELETED', C.ADMISSIONS, 'ADM_PROFILE', 'Removed a UTME result', 'remove a UTME result'),
+  r('POST', '/admissions/me/profile/sittings', 'ADM_SITTING_ADDED', C.ADMISSIONS, 'ADM_PROFILE', "Added an O'Level sitting", "add an O'Level sitting", {
+    detail: ({ body }) => join(words(body?.body), str(body?.examYear)),
+  }),
+  r('PUT', '/admissions/me/profile/sittings/:id', 'ADM_SITTING_EDITED', C.ADMISSIONS, 'ADM_PROFILE', "Edited an O'Level sitting", "edit an O'Level sitting"),
+  r('DELETE', '/admissions/me/profile/sittings/:id', 'ADM_SITTING_DELETED', C.ADMISSIONS, 'ADM_PROFILE', "Removed an O'Level sitting", "remove an O'Level sitting"),
+  r('POST', '/admissions/me/profile/post-utme', 'ADM_POST_UTME_ADDED', C.ADMISSIONS, 'ADM_PROFILE', 'Added a Post-UTME score', 'add a Post-UTME score'),
+  r('DELETE', '/admissions/me/data', 'ADM_DATA_DELETED', C.ADMISSIONS, 'ADM_PROFILE', 'Deleted their admissions data', 'delete their admissions data'),
+  r('POST', '/admissions/me/eligibility', 'ADM_ELIGIBILITY_CHECKED', C.ADMISSIONS, 'ADM_OFFERING', 'Checked their eligibility for a course', 'check eligibility', {
+    detail: ({ response }) => join(str(response?.offering?.course?.name), str(response?.offering?.institution?.name), words(response?.outcome)),
+    entity: ({ body }) => str(body?.offeringId),
+  }),
+  r('POST', '/admissions/me/recommendations', 'ADM_RECOMMENDATIONS_RUN', C.ADMISSIONS, 'ADM_RECOMMENDATION', 'Ran the course recommendations', 'run recommendations', {
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('POST', '/admissions/me/analyst/ask', 'ADM_ANALYST_ASKED', C.ADMISSIONS, 'ADM_CONVERSATION', 'Asked the admissions analyst a question', 'ask the admissions analyst', {
+    entity: ({ response }) => str(response?.conversationId),
+  }),
+  r('POST', '/admissions/me/bookings', 'ADM_BOOKING_CREATED', C.ADMISSIONS, 'ADM_BOOKING', 'Booked a consultation', 'book a consultation', {
+    detail: ({ response }) => join(str(response?.consultant?.displayName), words(response?.status)),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('POST', '/admissions/me/bookings/:id/pay', 'ADM_BOOKING_PAYMENT_STARTED', C.ADMISSIONS, 'ADM_BOOKING', 'Started paying for a consultation', 'pay for a consultation'),
+  r('POST', '/admissions/me/bookings/confirm-payment', 'ADM_BOOKING_PAYMENT_CHECKED', C.ADMISSIONS, 'ADM_BOOKING', 'Confirmed a consultation payment', 'confirm a consultation payment', {
+    detail: ({ response }) => words(response?.paymentStatus),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('POST', '/admissions/me/bookings/:id/cancel', 'ADM_BOOKING_CANCELLED', C.ADMISSIONS, 'ADM_BOOKING', 'Cancelled a consultation', 'cancel a consultation'),
+  r('POST', '/admissions/me/bookings/:id/reschedule', 'ADM_BOOKING_MOVED', C.ADMISSIONS, 'ADM_BOOKING', 'Moved a consultation', 'move a consultation'),
+  r('POST', '/admissions/me/bookings/:id/review', 'ADM_BOOKING_REVIEWED', C.ADMISSIONS, 'ADM_BOOKING', 'Reviewed a consultation', 'review a consultation', {
+    detail: ({ body }) => (body?.rating ? `${str(body.rating)} stars` : undefined),
+  }),
+  r('POST', '/admissions/me/tickets', 'ADM_TICKET_CREATED', C.ADMISSIONS, 'ADM_TICKET', 'Sent an admissions support request', 'send a support request', {
+    detail: ({ body }) => words(body?.kind),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/consultant/me', 'ADM_CONSULTANT_PROFILE_SAVED', C.ADMISSIONS, 'ADM_CONSULTANT', 'Saved their consultant profile', 'save their consultant profile'),
+  r('POST', '/admissions/consultant/slots', 'ADM_SLOTS_ADDED', C.ADMISSIONS, 'ADM_CONSULTANT', 'Added consultation times', 'add consultation times', {
+    detail: ({ response }) => (response?.added !== undefined ? `${str(response.added)} added` : undefined),
+    entity: () => 'slots',
+  }),
+  r('DELETE', '/admissions/consultant/slots/:id', 'ADM_SLOT_REMOVED', C.ADMISSIONS, 'ADM_SLOT', 'Removed a consultation time', 'remove a consultation time'),
+  r('POST', '/admissions/consultant/bookings/:id/complete', 'ADM_BOOKING_COMPLETED', C.ADMISSIONS, 'ADM_BOOKING', 'Completed a consultation', 'complete a consultation'),
+  r('POST', '/admissions/consultant/bookings/:id/no-show', 'ADM_BOOKING_NO_SHOW', C.ADMISSIONS, 'ADM_BOOKING', 'Marked a consultation as a no-show', 'mark a no-show'),
+  r('POST', '/admissions/consultant/bookings/:id/cancel', 'ADM_BOOKING_CANCELLED_BY_CONSULTANT', C.ADMISSIONS, 'ADM_BOOKING', 'Cancelled a consultation as the consultant', 'cancel a consultation'),
+
+  // ---- Admissions console ----
+  r('POST', '/admissions/manage/institutions', 'ADM_INSTITUTION_CREATED', C.ADMISSIONS, 'ADM_INSTITUTION', 'Added an institution', 'add an institution', {
+    detail: ({ response }) => str(response?.name),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/manage/institutions/:id', 'ADM_INSTITUTION_EDITED', C.ADMISSIONS, 'ADM_INSTITUTION', 'Edited an institution', 'edit an institution', {
+    detail: ({ response }) => str(response?.name),
+  }),
+  r('POST', '/admissions/manage/institutions/:id/status', 'ADM_INSTITUTION_STATUS', C.ADMISSIONS, 'ADM_INSTITUTION', 'Changed an institution\'s status', 'change an institution\'s status', {
+    detail: ({ response }) => join(str(response?.name), words(response?.status)),
+  }),
+  r('DELETE', '/admissions/manage/institutions/:id', 'ADM_INSTITUTION_DELETED', C.ADMISSIONS, 'ADM_INSTITUTION', 'Deleted an institution', 'delete an institution', {
+    detail: ({ response }) => str(response?.deleted),
+  }),
+  r('POST', '/admissions/manage/courses', 'ADM_COURSE_CREATED', C.ADMISSIONS, 'ADM_COURSE', 'Added a course', 'add a course', {
+    detail: ({ response }) => str(response?.name),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/manage/courses/:id', 'ADM_COURSE_EDITED', C.ADMISSIONS, 'ADM_COURSE', 'Edited a course', 'edit a course'),
+  r('POST', '/admissions/manage/offerings', 'ADM_OFFERING_CREATED', C.ADMISSIONS, 'ADM_OFFERING', 'Added a course to an institution', 'add a course to an institution', {
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/manage/offerings/:id', 'ADM_OFFERING_EDITED', C.ADMISSIONS, 'ADM_OFFERING', 'Edited a course offering', 'edit a course offering'),
+  r('DELETE', '/admissions/manage/offerings/:id', 'ADM_OFFERING_DELETED', C.ADMISSIONS, 'ADM_OFFERING', 'Removed a course offering', 'remove a course offering'),
+  r('PUT', '/admissions/manage/requirements', 'ADM_REQUIREMENT_SAVED', C.ADMISSIONS, 'ADM_REQUIREMENT', 'Saved admission requirements', 'save admission requirements', {
+    entity: ({ response, body }) => str(response?.id) ?? str(body?.offeringId),
+  }),
+  r('POST', '/admissions/manage/requirements/:id/copy', 'ADM_REQUIREMENT_COPIED', C.ADMISSIONS, 'ADM_REQUIREMENT', 'Copied requirements to a new session', 'copy requirements'),
+  r('POST', '/admissions/manage/cutoffs', 'ADM_CUTOFF_CREATED', C.ADMISSIONS, 'ADM_CUTOFF', 'Added a cut-off mark', 'add a cut-off mark', {
+    detail: ({ body }) => join(words(body?.kind), str(body?.value)),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/manage/cutoffs/:id', 'ADM_CUTOFF_EDITED', C.ADMISSIONS, 'ADM_CUTOFF', 'Edited a cut-off mark', 'edit a cut-off mark', {
+    detail: ({ body }) => join(words(body?.kind), str(body?.value)),
+  }),
+  r('DELETE', '/admissions/manage/cutoffs/:id', 'ADM_CUTOFF_DELETED', C.ADMISSIONS, 'ADM_CUTOFF', 'Deleted a cut-off mark', 'delete a cut-off mark'),
+  r('POST', '/admissions/manage/formulas', 'ADM_FORMULA_CREATED', C.ADMISSIONS, 'ADM_FORMULA', 'Added an aggregate formula', 'add an aggregate formula', {
+    detail: ({ body }) => str(body?.name),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('PUT', '/admissions/manage/formulas/:id', 'ADM_FORMULA_EDITED', C.ADMISSIONS, 'ADM_FORMULA', 'Edited an aggregate formula', 'edit an aggregate formula'),
+  r('DELETE', '/admissions/manage/formulas/:id', 'ADM_FORMULA_DELETED', C.ADMISSIONS, 'ADM_FORMULA', 'Deleted an aggregate formula', 'delete an aggregate formula'),
+  r('POST', '/admissions/manage/announcements', 'ADM_ANNOUNCEMENT_CREATED', C.ADMISSIONS, 'ADM_ANNOUNCEMENT', 'Drafted an admission announcement', 'draft an announcement', {
+    detail: ({ body }) => str(body?.title),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('POST', '/admissions/manage/announcements/:id/status', 'ADM_ANNOUNCEMENT_STATUS', C.ADMISSIONS, 'ADM_ANNOUNCEMENT', 'Published or archived an announcement', 'publish an announcement', {
+    detail: ({ response }) => join(words(response?.status), response?.notified ? `${str(response.notified)} followers told` : undefined),
+  }),
+  r('POST', '/admissions/manage/sources', 'ADM_SOURCE_CREATED', C.ADMISSIONS, 'ADM_SOURCE', 'Added a data source', 'add a data source', {
+    detail: ({ body }) => str(body?.title),
+    entity: ({ response }) => str(response?.id),
+  }),
+  r('POST', '/admissions/manage/verify', 'ADM_RECORD_VERIFIED', C.ADMISSIONS, 'ADM_RECORD', 'Changed a record\'s verification', 'change verification', {
+    detail: ({ body }) => join(words(body?.entityType), words(body?.status)),
+    entity: ({ body }) => str(body?.entityId),
+  }),
+  r('POST', '/admissions/manage/import', 'ADM_IMPORT', C.ADMISSIONS, 'ADM_IMPORT', 'Imported admissions data', 'import admissions data', {
+    detail: ({ body, response }) => join(words(body?.kind), body?.dryRun ? 'dry run' : undefined, response?.ok !== undefined ? `${str(response.ok)} rows ok` : undefined),
+    entity: ({ body }) => str(body?.kind),
+  }),
+  r('POST', '/admissions/manage/consultants/:id/decision', 'ADM_CONSULTANT_DECISION', C.ADMISSIONS, 'ADM_CONSULTANT', 'Decided on a consultant', 'decide on a consultant', {
+    detail: ({ body }) => words(body?.status),
+  }),
+  r('POST', '/admissions/manage/bookings/:id/cancel', 'ADM_BOOKING_CANCELLED_BY_ADMIN', C.ADMISSIONS, 'ADM_BOOKING', 'Cancelled a consultation for the team', 'cancel a consultation'),
+  r('POST', '/admissions/manage/payments/:id/refund', 'ADM_PAYMENT_REFUNDED', C.ADMISSIONS, 'ADM_PAYMENT', 'Refunded a consultation payment', 'refund a payment', {
+    detail: ({ response }) => join(response?.amount ? `₦${str(response.amount)}` : undefined, words(response?.status)),
+  }),
+  r('POST', '/admissions/manage/payments/:id/refunded', 'ADM_PAYMENT_REFUND_DONE', C.ADMISSIONS, 'ADM_PAYMENT', 'Marked a refund as completed', 'mark a refund completed'),
+  r('PUT', '/admissions/manage/settings', 'ADM_SETTINGS_CHANGED', C.ADMISSIONS, 'ADM_SETTINGS', 'Changed admissions settings', 'change admissions settings', {
+    entity: () => 'admissions',
+  }),
+  r('POST', '/admissions/manage/staff', 'ADM_STAFF_GRANTED', C.ADMISSIONS, 'USER', 'Gave someone admissions console access', 'grant console access', {
+    detail: ({ body }) => join(str(body?.email), words(body?.role)),
+    entity: ({ response }) => str(response?.userId),
+  }),
+  r('DELETE', '/admissions/manage/staff/:id', 'ADM_STAFF_REVOKED', C.ADMISSIONS, 'USER', 'Removed someone\'s admissions console access', 'remove console access'),
+  r('PATCH', '/admissions/manage/tickets/:id', 'ADM_TICKET_UPDATED', C.ADMISSIONS, 'ADM_TICKET', 'Updated an admissions support request', 'update a support request', {
+    detail: ({ body }) => words(body?.status),
+  }),
+  r('POST', '/admissions/manage/reviews/:id/hidden', 'ADM_REVIEW_MODERATED', C.ADMISSIONS, 'ADM_REVIEW', 'Hid or showed a consultant review', 'moderate a review', {
+    detail: ({ body }) => (body?.hidden ? 'hidden' : 'shown'),
+  }),
 ];
 
 interface CompiledRoute {

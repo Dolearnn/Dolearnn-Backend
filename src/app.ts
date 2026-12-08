@@ -26,7 +26,12 @@ function isLocalDevOrigin(origin: string) {
 }
 
 function allowedOrigins() {
-  const configured = [env.FRONTEND_URL, ...(env.FRONTEND_URLS ?? '').split(',')]
+  const configured = [
+    env.FRONTEND_URL,
+    ...(env.FRONTEND_URLS ?? '').split(','),
+    // The admissions site (its own subdomain) calls the same API.
+    ...(env.ADMISSIONS_URL ? [new URL(env.ADMISSIONS_URL).origin] : []),
+  ]
     .map((origin) => origin.trim())
     .filter(Boolean);
 
