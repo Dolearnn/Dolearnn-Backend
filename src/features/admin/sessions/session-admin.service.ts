@@ -7,7 +7,6 @@ import {
   Role,
   SessionStatus,
 } from '@prisma/client';
-import { env } from '../../../config/env';
 import { AppError } from '../../../lib/http';
 import { prisma } from '../../../lib/prisma';
 import {
@@ -203,7 +202,9 @@ async function consumePaidSessions(
   tx: Prisma.TransactionClient,
 ) {
   let remaining = count;
-  const consumed: string[] = [];
+  // One entry per session: the package it comes from and what the learner paid
+  // for it (the price agreed with them, not a fixed list price).
+  const consumed: Array<{ packageId: string; amount: number }> = [];
   const packages = await tx.studentLessonPackage.findMany({
     where: {
       parentId,
@@ -230,7 +231,13 @@ async function consumePaidSessions(
             : LessonPackageStatus.ACTIVE,
       },
     });
-    consumed.push(...Array.from({ length: used }, () => lessonPackage.id));
+    const perSession =
+      lessonPackage.hoursPurchased > 0
+        ? Math.round(Number(lessonPackage.amountPaid) / lessonPackage.hoursPurchased)
+        : 0;
+    consumed.push(
+      ...Array.from({ length: used }, () => ({ packageId: lessonPackage.id, amount: perSession })),
+    );
     remaining -= used;
   }
 
@@ -297,7 +304,7 @@ export async function scheduleBookingRequest(
       data: { meetLink },
     });
 
-    const packageIds = await consumePaidSessions(
+    const paidSessions = await consumePaidSessions(
       request.parentId,
       request.studentId,
       request.subject,
@@ -329,13 +336,13 @@ export async function scheduleBookingRequest(
           data: {
             studentId: request.studentId,
             teacherId: assignment.teacherId,
-            lessonPackageId: packageIds[index],
+            lessonPackageId: paidSessions[index].packageId,
             subject: request.subject,
             startsAt,
             durationMins: 60,
             meetLink,
-            // The learner pays the standard session price; the tutor is paid their own rate.
-            amount: env.TUTORING_SESSION_PRICE,
+            // What the learner paid for this session; the tutor is paid their own rate.
+            amount: paidSessions[index].amount,
           },
           include: sessionInclude,
         }),
@@ -432,7 +439,7 @@ export async function createAdminSession(input: CreateAdminSessionInput) {
       input.durationMins,
     );
 
-    const packageIds = await consumePaidSessions(
+    const paidSessions = await consumePaidSessions(
       assignment.student.parentId,
       assignment.studentId,
       subject,
@@ -444,12 +451,12 @@ export async function createAdminSession(input: CreateAdminSessionInput) {
       data: {
         studentId: assignment.studentId,
         teacherId: assignment.teacherId,
-        lessonPackageId: packageIds[0],
+        lessonPackageId: paidSessions[0].packageId,
         subject,
         startsAt,
         durationMins: input.durationMins,
         meetLink,
-        amount: env.TUTORING_SESSION_PRICE,
+        amount: paidSessions[0].amount,
       },
       include: sessionInclude,
     });
