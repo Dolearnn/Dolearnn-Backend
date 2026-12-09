@@ -156,6 +156,19 @@ async function main() {
     const batch = parsed.data;
     const label = batch.batch ?? file;
 
+    // A fresh database has no academic sessions, so add any the file refers to.
+    for (const name of new Set([...batch.cutoffs, ...batch.requirements].map((row) => row.session))) {
+      if (sessions.has(name)) continue;
+      const startYear = Number(name.slice(0, 4));
+      if (!/^\d{4}\/\d{4}$/.test(name) || Number(name.slice(5)) !== startYear + 1) {
+        problems.push(`session ${name}: not in the form 2026/2027`);
+        continue;
+      }
+      const created = dryRun ? { id: `dry-session-${name}` } : await prisma.admAcademicSession.create({ data: { name, startYear } });
+      sessions.set(name, created.id);
+      console.log(`${dryRun ? 'Would add' : 'Added'} academic session ${name}`);
+    }
+
     // Sources: reuse one with the same URL (or the same title when there is no URL).
     const sourceIds = new Map<string, string>();
     for (const source of batch.sources) {
@@ -389,6 +402,8 @@ async function main() {
   }
 
   console.log(dryRun ? 'Dry run: nothing was written.' : 'Done.');
+  if (!(await prisma.admAcademicSession.count({ where: { isCurrent: true } })))
+    console.log('No academic session is marked current yet. Set one in the console under Settings (/admissions/manage/settings) so eligibility checks know which year to use.');
   console.table(counts);
   if (problems.length) {
     console.log(`\n${problems.length} rows were not loaded:`);
