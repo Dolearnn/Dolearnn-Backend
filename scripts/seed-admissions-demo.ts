@@ -45,7 +45,7 @@ async function upsertUser(email: string, name: string, role: Role) {
 
 async function course(slug: string, name: string, field: string, durationYears: number, careers: string[]) {
   const existing = await prisma.admCourse.findUnique({ where: { slug } });
-  return existing ?? data.createCourse({ slug, name, field, durationYears, degree: field === 'Law' ? 'LL.B' : 'B.Sc', careers, aliases: [] });
+  return existing ?? data.createCourse({ slug, name, field, durationYears, degree: ({ 'Medicine and Surgery': 'MBBS', 'Nursing Science': 'B.N.Sc', Law: 'LL.B' } as Record<string, string>)[name] ?? 'B.Sc', careers, aliases: [] });
 }
 
 const WAEC_POINTS = { A1: 8, B2: 7, B3: 6, C4: 5, C5: 4, C6: 3 };

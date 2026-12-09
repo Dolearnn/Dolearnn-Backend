@@ -1,0 +1,6242 @@
+{
+ "batch": "A",
+ "sources": [
+  {
+   "key": "jamb-2024-nuc",
+   "title": "JAMB Pegs Cut-off mark at 140 for Varsities, 100 for Polytechnics, Others",
+   "url": "https://www.nuc.edu.ng/jamb-pegs-cut-off-mark-at-140-for-varsities-100-for-polytechnics-others/",
+   "sourceType": "NEWS",
+   "publisher": "National Universities Commission (news post)",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 25 July 2024; reports the 2024 JAMB policy meeting decisions."
+  },
+  {
+   "key": "jamb-2025-businessday",
+   "title": "JAMB tweaks admission deadlines, scores evaluation, others (2025 policy meeting)",
+   "url": "https://businessday.ng/news/article/jamb-tweaks-admission-deadlines-scores-evaluation-others/",
+   "sourceType": "NEWS",
+   "publisher": "BusinessDay",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 13 July 2025; reports the 2025 JAMB policy meeting cut-offs."
+  },
+  {
+   "key": "jamb-2026-premiumtimes",
+   "title": "Nigerian Govt Announces Minimum Admissible UTME Score for 2026 Admissions",
+   "url": "https://allafrica.com/stories/202605120102.html",
+   "sourceType": "NEWS",
+   "publisher": "Premium Times (via AllAfrica)",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 11 May 2026; reports the 11 May 2026 JAMB policy meeting."
+  },
+  {
+   "key": "jamb-2026-legit",
+   "title": "List of Key Resolutions From 2026 JAMB Policy Meeting, Admission Deadlines, Cut-Off Marks Announced",
+   "url": "https://www.legit.ng/education/1709555-list-key-resolutions-2026-jamb-policy-meeting-admission-deadlines-cut-marks-announced/",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unilag-putme-2025",
+   "title": "2025/2026 Post-UTME Screening Exercise",
+   "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Lagos",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unilag-putme-2026",
+   "title": "Important Notice on 2026/2027 Post-UTME Screening Exercise",
+   "url": "https://unilag.edu.ng/?p=74331",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Lagos",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unilag-merit-2025",
+   "title": "UNILAG Releases 2025/2026 UTME Merit Cut-Off Marks",
+   "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Lagos",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 3 Oct 2025. Columns: Merit, then Catchment for Ekiti, Lagos, Ogun, Ondo, Osun, Oyo. Scale not stated on page."
+  },
+  {
+   "key": "unilag-merit-2026",
+   "title": "UNILAG Releases 2026/2027 UTME Merit Cut-Off Marks",
+   "url": "https://unilag.edu.ng/unilag-releases-2026-2027-utme-merit-cut-off-marks/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Lagos",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 16 Sep 2026. Same column layout as 2025/2026; grouped by the new faculty structure."
+  },
+  {
+   "key": "unilag-about",
+   "title": "About - University Of Lagos",
+   "url": "https://unilag.edu.ng/about/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Lagos",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-putme-2025",
+   "title": "Post UTME / Direct Entry Screening of Prospective Candidates for the 2025/2026 Admission Exercise",
+   "url": "https://ui.edu.ng/node/5390",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-bulletin-4934",
+   "title": "Special Release 4934 (28 July 2025): Post UTME/Direct Entry Screening for the 2025/2026 Admission Exercise",
+   "url": "https://bulletins.ui.edu.ng/sites/default/files/2025-08/4934%20Special%20Release%20POST%20UTME%20DIRECT%20ENTRY%20SCREENING%20OF%20PROSPECTIVE%20CANDIDATES%2025072025.pdf",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-bulletin-4945",
+   "title": "Special Release 4945 (21 Aug 2025): 2025/2026 Post-UTME Screening Notice to All Candidates",
+   "url": "https://bulletins.ui.edu.ng/sites/default/files/2025-08/4945%20Special%20Release%202025%202026%20POST%20UTME%20SCREENING.pdf",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-putme-2026",
+   "title": "Post UTME/Direct Entry Screening of Prospective Candidates for the 2026/2027 Admission Exercise",
+   "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-cutoff-2025",
+   "title": "University of Ibadan Undergraduate Admissions Unit: 2025/2026 Admission Exercise Cut Off Marks (12-9-2025 FINAL)",
+   "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+   "sourceType": "OFFICIAL_BROCHURE",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09",
+   "notes": "Columns Merit, Catch, ELDS. Same list also at https://admissions.ui.edu.ng/uploadedfilefolder/2025-26_UI_admission_cutoff_marks.pdf"
+  },
+  {
+   "key": "ui-cutoff-2026",
+   "title": "University of Ibadan Undergraduate Admissions Unit: 2026/2027 Admission Exercise Cut Off Marks",
+   "url": "https://admissions.ui.edu.ng/uploadedfilefolder/2026-27_UI_admission_cutoff_marks.pdf",
+   "sourceType": "OFFICIAL_BROCHURE",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09",
+   "notes": "File title says 10 August 2026. Also on https://ui.edu.ng/news/university-ibadan-ibadan-undergraduate-admissions-unit-20262027-admission-exercise-cut-marks"
+  },
+  {
+   "key": "ui-regulations",
+   "title": "University of Ibadan: Requirements for the U.T.M.E. and Direct Entry (Regulation.pdf)",
+   "url": "https://admissions.ui.edu.ng/Regulation.pdf",
+   "sourceType": "OFFICIAL_BROCHURE",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09",
+   "notes": "Linked as \"Regulations\" from both the 2025/2026 and 2026/2027 Post-UTME notices. Undated."
+  },
+  {
+   "key": "ui-legit-2025",
+   "title": "Medicine, Pharmacy, Law, CLA Top as UI Releases Admission Cut-off Marks",
+   "url": "https://www.legit.ng/education/1674140-medicine-pharmacy-law-cla-top-ui-releases-admissions-cut-offs",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "15 Sep 2025; used only to cross-check the official PDF and for the reported 50/50 UTME/Post-UTME aggregate."
+  },
+  {
+   "key": "ui-history",
+   "title": "History - University of Ibadan",
+   "url": "https://ui.edu.ng/content/history",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ibadan",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "oau-putme-2025",
+   "title": "OAU 2025 Admission Screening Exercise (For UTME and Direct Entry Candidates)",
+   "url": "https://oauife.edu.ng/oau-2025-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "Obafemi Awolowo University",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 18 July 2025."
+  },
+  {
+   "key": "oau-putme-2026",
+   "title": "2026 Admission Screening Exercise (For UTME and Direct Entry Candidates)",
+   "url": "https://oauife.edu.ng/2026-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "Obafemi Awolowo University",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 20 July 2026."
+  },
+  {
+   "key": "oau-faculty-menu",
+   "title": "Faculty of Technology page (site-wide Faculties & Departments menu)",
+   "url": "https://oauife.edu.ng/faculty-of-technology/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Obafemi Awolowo University",
+   "accessedAt": "2026-12-09",
+   "notes": "The page navigation lists every faculty with its departments."
+  },
+  {
+   "key": "oau-bms",
+   "title": "Faculty of Basic Medical Science",
+   "url": "https://oauife.edu.ng/faculty-of-basic-medical-science/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Obafemi Awolowo University",
+   "accessedAt": "2026-12-09",
+   "notes": "Includes the College of Health Sciences menu (Basic Medical Sciences, Clinical Sciences)."
+  },
+  {
+   "key": "lasu-screening-portal",
+   "title": "Lagos State University Admission Screening portal (2026/2027 Admission Exercise)",
+   "url": "https://services.lidc.lasu.edu.ng/admissionscreening/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-programmes",
+   "title": "LASU Course Requirements (JAMB Brochure) programme list",
+   "url": "https://services.lidc.lasu.edu.ng/admissionscreening/courserequirement/index.php",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09",
+   "notes": "Programme dropdown only; per-course requirements need a form submission, which was not done."
+  },
+  {
+   "key": "lasu-putme-2025-legit",
+   "title": "LASU Begins 2025/2026 Admission Screening Exercise for Post-UTME, DE Candidates",
+   "url": "https://www.legit.ng/education/1661595-lasu-begins-20252026-admission-screening-exercise-post-utme-de-candidates",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "27 June 2025; cites a LASU statement on its official X account."
+  },
+  {
+   "key": "lasu-fac-science",
+   "title": "Lagos State University - Faculty of Science",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=1",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-arts",
+   "title": "Lagos State University - Faculty of Arts",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=2",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-soc",
+   "title": "Lagos State University - School of Communications",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=3",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-law",
+   "title": "Lagos State University - Faculty of Law",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=5",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-eng",
+   "title": "Lagos State University - Faculty of Engineering",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=6",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-mgt",
+   "title": "Lagos State University - Faculty of Management Sciences",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=7",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-socsci",
+   "title": "Lagos State University - Faculty of Social Sciences",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=9",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-clinical",
+   "title": "Lagos State University - Faculty of Clinical Sciences",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=17",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "lasu-fac-computing",
+   "title": "Lagos State University - Faculty of Computing and Information Technology",
+   "url": "https://lasu.edu.ng/home/faculties/faculty.php?id=25",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Lagos State University",
+   "accessedAt": "2026-12-09"
+  }
+ ],
+ "institutions": [
+  {
+   "type": "UNIVERSITY",
+   "address": null,
+   "email": "communicationunit@unilag.edu.ng",
+   "phone": null,
+   "name": "University of Lagos",
+   "shortName": "UNILAG",
+   "ownership": "FEDERAL",
+   "state": "Lagos",
+   "city": "Akoka, Yaba",
+   "website": "https://unilag.edu.ng",
+   "admissionPortal": "https://applications.unilag.edu.ng",
+   "yearFounded": 1962,
+   "description": "Federal university established in 1962 under the University of Lagos Act. Its main campus is at Akoka, with the College of Medicine at Idi-Araba and a further campus at Yaba.",
+   "source": "unilag-about",
+   "evidence": "About page: established on 22nd October 1962 under the University of Lagos Act 1962; campuses Akoka (main), Yaba, Idi-Araba.",
+   "notes": "Post-UTME (2025/2026 and 2026/2027): UNILAG as first choice and UTME 200 or above; five O-level credits at one sitting including English and Mathematics; minimum age 16 by 30 September. Screening fee N2,000 plus application fee N3,500. Online registration, mock exams, then an online Post-UTME aptitude test; candidates who skip the test are not considered. 2026/2027 portal: applications.unilag.edu.ng; enquiries postutme@unilag.edu.ng. Departmental lists are published as Merit plus Catchment (Ekiti, Lagos, Ogun, Ondo, Osun, Oyo) cut-offs. Aggregate formula not confirmed on an official page opened (see gaps)."
+  },
+  {
+   "type": "UNIVERSITY",
+   "address": null,
+   "email": null,
+   "phone": null,
+   "name": "University of Ibadan",
+   "shortName": "UI",
+   "ownership": "FEDERAL",
+   "state": "Oyo",
+   "city": "Ibadan",
+   "website": "https://ui.edu.ng",
+   "admissionPortal": "https://admissions.ui.edu.ng",
+   "yearFounded": 1948,
+   "description": "Nigeria's oldest university, established in 1948 as a college of the University of London and a full independent university since 1962.",
+   "source": "ui-history",
+   "evidence": "History page: \"Established in 1948\" ... \"Until 1962 when it became a full-fledged independent University\".",
+   "notes": "2025/2026: only candidates with 200 or above in the 2025 UTME could register; portal open 21 July to 17 August 2025; CBT Post-UTME 25 to 27 August 2025; photocards printed from admissions.ui.edu.ng. College of Medicine and Faculty of Pharmacy require five O-level credits at one sitting; other programmes accept six credits from two results. Minimum age 16 by 30 September. 2026/2027: portal 22 June to 19 July 2026, exam 27 to 29 July 2026, portal access fee N3,000 plus screening fee N2,000. UI does not accept IJMB or JUPEP for Direct Entry. Cut-offs are published as Merit, Catchment and ELDS columns. Aggregate formula not on the official pages opened; Legit.ng reports UTME and Post-UTME weighted 50% each."
+  },
+  {
+   "type": "UNIVERSITY",
+   "address": null,
+   "email": null,
+   "phone": null,
+   "name": "Obafemi Awolowo University",
+   "shortName": "OAU",
+   "ownership": "FEDERAL",
+   "state": "Osun",
+   "city": "Ile-Ife",
+   "website": "https://oauife.edu.ng",
+   "admissionPortal": "https://eportal2.oauife.edu.ng/ug/admissions",
+   "yearFounded": null,
+   "description": "Federal university at Ile-Ife, formerly the University of Ife. Its College of Health Sciences includes the Faculties of Basic Medical Sciences and Clinical Sciences.",
+   "source": "oau-putme-2026",
+   "evidence": "2026 screening notice names \"Obafemi Awolowo University, Ile-Ife\" and gives portal https://eportal2.oauife.edu.ng/ug/admissions.",
+   "notes": "2025 (2025/2026): OAU as first choice and UTME 200 or above; registration 21 July to 24 August 2025; screening conducted online 1 to 5 September 2025; fee N2,000 excluding portal charges; portal admissions.oauife.edu.ng. 2026 (2026/2027): same 200 threshold; registration 16 June to 31 August 2026; screening 1 to 5 September 2026 in person at designated locations; enquiries postutme2026@oauife.edu.ng. No official aggregate formula or departmental cut-offs found."
+  },
+  {
+   "type": "UNIVERSITY",
+   "address": null,
+   "email": "mailsupport@lasu.edu.ng",
+   "phone": null,
+   "name": "Lagos State University",
+   "shortName": "LASU",
+   "ownership": "STATE",
+   "state": "Lagos",
+   "city": "Ojo",
+   "website": "https://lasu.edu.ng",
+   "admissionPortal": "https://services.lidc.lasu.edu.ng/admissionscreening/",
+   "yearFounded": 1983,
+   "description": "Lagos State-owned university established in 1983 by an enabling law of Lagos State; its College of Medicine is in Ikeja.",
+   "source": "lasu-fac-science",
+   "evidence": "LASU site text: \"Established in 1983 by the enabling law of Lagos State\".",
+   "notes": "Screening is online and mandatory. 2026/2027 portal: minimum 195 in the 2026 UTME, LASU as first choice, O-level results uploaded on JAMB CAPS; applications without LASU as first choice are not processed; support screeningsupport@lasu.edu.ng. 2025/2026 (per Legit.ng citing LASU): minimum 195 in the 2025 UTME, LASU first choice, age 16 by 1 October 2025, registration 30 June to 26 July 2025. No official departmental cut-offs or aggregate formula found."
+  }
+ ],
+ "offerings": [
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine & Surgery",
+   "faculty": "Faculty of Clinical Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF CLINICAL SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "localName": "Nursing Sciences",
+   "faculty": "Faculty of Health Professions",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF HEALTH PROFESSIONS in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "localName": "Pharmacy",
+   "faculty": "Faculty of Pharmacy",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF PHARMACY in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "localName": "Law",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF LAW in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Computing & Informatics",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF COMPUTING & INFORMATICS in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Faculty of Management Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF MANAGEMENT SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF SOCIAL SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "Faculty of Communication & Media Studies",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF COMMUNICATION & MEDIA STUDIES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical Engineering (Electrical/Electronics Engineering in 2025/2026)",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF ENGINEERING in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF ENGINEERING in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF ENGINEERING in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Life Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF LIFE SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Faculty of Life Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF LIFE SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF SOCIAL SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "localName": "Business Admin.",
+   "faculty": "Faculty of Management Sciences",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF MANAGEMENT SCIENCES in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "localName": "English",
+   "faculty": "Faculty of Arts",
+   "department": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Listed under FACULTY OF ARTS in the 2026/2027 UTME merit cut-off table."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery",
+   "faculty": "College of Medicine",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Medicine and Surgery\" listed under College of Medicine in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "localName": "Nursing Science",
+   "faculty": "College of Medicine",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Nursing Science\" listed under College of Medicine in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "localName": "Pharmacy",
+   "faculty": "Faculty of Pharmacy",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Pharmacy\" listed under Faculty of Pharmacy in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "localName": "Law",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Law\" listed under Faculty of Law in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Computing",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Computer Science\" listed under Faculty of Computing in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Faculty of Economics & Management Sciences",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Accounting\" listed under Faculty of Economics & Management Sciences in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Economics & Management Sciences",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Economics\" listed under Faculty of Economics & Management Sciences in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical and Electronics Engineering",
+   "faculty": "Faculty of Technology",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Electrical and Electronics Engineering\" listed under Faculty of Technology in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Technology",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Mechanical Engineering\" listed under Faculty of Technology in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Technology",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Civil Engineering\" listed under Faculty of Technology in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Science",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Microbiology\" listed under Faculty of Science in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "College of Medicine",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Biochemistry\" listed under College of Medicine in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of the Social Sciences",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"Political Science\" listed under Faculty of the Social Sciences in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "localName": "English",
+   "faculty": "Faculty of Arts",
+   "department": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "\"English\" listed under Faculty of Arts in the 2026/2027 cut-off marks list."
+  },
+  {
+   "institution": "OAU",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery (MB.ChB)",
+   "faculty": "Faculty of Clinical Sciences, College of Health Sciences",
+   "department": "Medicine",
+   "source": "oau-bms",
+   "evidence": "College of Health Sciences menu lists Faculty of Clinical Sciences with a Medicine department; Basic Medical Sciences page refers to the MB.ChB programme."
+  },
+  {
+   "institution": "OAU",
+   "course": "Nursing Science",
+   "localName": "Nursing Science",
+   "faculty": "Faculty of Basic Medical Sciences, College of Health Sciences",
+   "department": "Nursing Science",
+   "source": "oau-bms",
+   "evidence": "Faculty offers the Bachelor of Nursing Science; Senate approved upgrading Nursing to a full faculty on 26 Nov 2025 (pending Council ratification)."
+  },
+  {
+   "institution": "OAU",
+   "course": "Pharmacy",
+   "localName": "Pharmacy",
+   "faculty": "Faculty of Pharmacy",
+   "department": null,
+   "source": "oau-faculty-menu",
+   "evidence": "Faculties menu lists Faculty of Pharmacy with pharmacy departments."
+  },
+  {
+   "institution": "OAU",
+   "course": "Law",
+   "localName": "Law",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "oau-faculty-menu",
+   "evidence": "Faculties menu lists Faculty of Law (Business Law, International Law, Jurisprudence and Private Law, Public Law)."
+  },
+  {
+   "institution": "OAU",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Computing Science and Engineering",
+   "department": null,
+   "source": "oau-faculty-menu",
+   "evidence": "Menu lists Faculty of Computing Science and Engineering (incl. Computer Science and Cyber Security). Exact degree name not confirmed."
+  },
+  {
+   "institution": "OAU",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Faculty of Administration",
+   "department": "Accounting",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Administration menu lists Accounting."
+  },
+  {
+   "institution": "OAU",
+   "course": "Business Administration",
+   "localName": "Business Administration",
+   "faculty": "Faculty of Administration",
+   "department": "Business Administration",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Administration menu lists Business Administration."
+  },
+  {
+   "institution": "OAU",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Economics",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Social Sciences menu lists Economics."
+  },
+  {
+   "institution": "OAU",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Political Science",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Social Sciences menu lists Political Science."
+  },
+  {
+   "institution": "OAU",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electronic and Electrical Engineering",
+   "faculty": "Faculty of Technology",
+   "department": "Electronic and Electrical Engineering",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Technology lists Department of Electronic and Electrical Engineering."
+  },
+  {
+   "institution": "OAU",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Technology",
+   "department": "Mechanical Engineering",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Technology lists Department of Mechanical Engineering."
+  },
+  {
+   "institution": "OAU",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Technology",
+   "department": "Civil Engineering",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Technology lists Department of Civil Engineering."
+  },
+  {
+   "institution": "OAU",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Science",
+   "department": "Microbiology",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Science menu lists Microbiology."
+  },
+  {
+   "institution": "OAU",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Faculty of Science",
+   "department": "Biochemistry",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Science menu lists Biochemistry."
+  },
+  {
+   "institution": "OAU",
+   "course": "English",
+   "localName": "English",
+   "faculty": "Faculty of Arts",
+   "department": "English",
+   "source": "oau-faculty-menu",
+   "evidence": "Faculty of Arts menu lists English."
+  },
+  {
+   "institution": "LASU",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery",
+   "faculty": "Faculty of Clinical Sciences (LASU College of Medicine)",
+   "department": "Medicine",
+   "source": "lasu-fac-clinical",
+   "evidence": "Programme in LASU screening list; Faculty of Clinical Sciences (LASUCOM) lists Medicine department."
+  },
+  {
+   "institution": "LASU",
+   "course": "Nursing Science",
+   "localName": "Nursing",
+   "faculty": "Faculty of Clinical Sciences (LASU College of Medicine)",
+   "department": "Nursing",
+   "source": "lasu-fac-clinical",
+   "evidence": "\"Nursing\" in LASU screening programme list; Faculty of Clinical Sciences lists Nursing department."
+  },
+  {
+   "institution": "LASU",
+   "course": "Pharmacy",
+   "localName": "Pharmacy",
+   "faculty": null,
+   "department": null,
+   "source": "lasu-programmes",
+   "evidence": "\"Pharmacy\" appears in the LASU admission-screening programme list; faculty not confirmed."
+  },
+  {
+   "institution": "LASU",
+   "course": "Law",
+   "localName": "Common/Civil Law",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "lasu-fac-law",
+   "evidence": "\"Common/Civil Law\" in LASU screening programme list; Faculty of Law page."
+  },
+  {
+   "institution": "LASU",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Computing and Information Technology",
+   "department": "Computer Science",
+   "source": "lasu-fac-computing",
+   "evidence": "Programme in screening list; Computing and IT faculty page lists Computer Science (older Science faculty page also lists it)."
+  },
+  {
+   "institution": "LASU",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Faculty of Management Sciences",
+   "department": "Accounting",
+   "source": "lasu-fac-mgt",
+   "evidence": "Faculty has eight departments including Accounting and Business Administration."
+  },
+  {
+   "institution": "LASU",
+   "course": "Business Administration",
+   "localName": "Business Administration",
+   "faculty": "Faculty of Management Sciences",
+   "department": "Business Administration",
+   "source": "lasu-fac-mgt",
+   "evidence": "Faculty has eight departments including Accounting and Business Administration."
+  },
+  {
+   "institution": "LASU",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Economics",
+   "source": "lasu-fac-socsci",
+   "evidence": "Faculty houses five departments: Economics, Geography, Political Science, Psychology and Sociology."
+  },
+  {
+   "institution": "LASU",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Political Science",
+   "source": "lasu-fac-socsci",
+   "evidence": "Faculty houses five departments: Economics, Geography, Political Science, Psychology and Sociology."
+  },
+  {
+   "institution": "LASU",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "School of Communications",
+   "department": null,
+   "source": "lasu-soc",
+   "evidence": "School of Communications awards the B.Sc. Mass Communication; programme also in screening list."
+  },
+  {
+   "institution": "LASU",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Mechanical Engineering",
+   "source": "lasu-fac-eng",
+   "evidence": "Faculty of Engineering lists Mechanical Engineering Department and B.Sc. Mechanical Engineering."
+  },
+  {
+   "institution": "LASU",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "lasu-fac-eng",
+   "evidence": "Engineering page: Senate and Council recently approved Civil Engineering; also in screening programme list."
+  },
+  {
+   "institution": "LASU",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Science",
+   "department": "Microbiology",
+   "source": "lasu-fac-science",
+   "evidence": "Faculty of Science departments include Microbiology."
+  },
+  {
+   "institution": "LASU",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Faculty of Science",
+   "department": "Biochemistry",
+   "source": "lasu-fac-science",
+   "evidence": "Faculty of Science departments include Biochemistry."
+  },
+  {
+   "institution": "LASU",
+   "course": "English",
+   "localName": "English Language",
+   "faculty": "Faculty of Arts",
+   "department": "English",
+   "source": "lasu-fac-arts",
+   "evidence": "\"English Language\" in screening programme list; Faculty of Arts lists Department of English."
+  }
+ ],
+ "cutoffs": [
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "UNIVERSITY",
+   "session": "2024/2025",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 140,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2024-nuc",
+   "evidence": "JAMB \"approved 140 as the cut-off mark for 2024 admission into the nation's universities\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "POLYTECHNIC",
+   "session": "2024/2025",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2024-nuc",
+   "evidence": "\"100 for Polytechnics and Colleges of Education (COEs), respectively\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "COLLEGE_OF_EDUCATION",
+   "session": "2024/2025",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2024-nuc",
+   "evidence": "\"100 for Polytechnics and Colleges of Education (COEs), respectively\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "UNIVERSITY",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 150,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-businessday",
+   "evidence": "2025 policy meeting list: \"Federal/State Universities: 150\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "POLYTECHNIC",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-businessday",
+   "evidence": "2025 policy meeting list: \"Polytechnics: 100\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "COLLEGE_OF_EDUCATION",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-businessday",
+   "evidence": "2025 policy meeting list: \"Colleges of Agric/Education: 100\"."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "UNIVERSITY",
+   "session": "2026/2027",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 150,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-premiumtimes",
+   "evidence": "11 May 2026 policy meeting: \"no university can admit students below the agreed 150\"; Legit.ng agrees."
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "POLYTECHNIC",
+   "session": "2026/2027",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-legit",
+   "evidence": "For polytechnics \"the minimum cut-off mark has been fixed at 100\" (2026 policy meeting); Premium Times agrees."
+  },
+  {
+   "institution": "UNILAG",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "unilag-putme-2025",
+   "evidence": "First choice in the 2025/2026 UTME and \"scored 200 and above\" are eligible for Post-UTME."
+  },
+  {
+   "institution": "UNILAG",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "unilag-putme-2026",
+   "evidence": "Eligible candidates made UNILAG first choice and \"scored 200 and above\"."
+  },
+  {
+   "institution": "UI",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "ui-bulletin-4934",
+   "evidence": "\"Only candidates who scored 200 or above in the 2025 UTME are eligible\"."
+  },
+  {
+   "institution": "OAU",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "oau-putme-2025",
+   "evidence": "OAU first choice in the 2025 UTME \"and scored 200 and above\"."
+  },
+  {
+   "institution": "OAU",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "oau-putme-2026",
+   "evidence": "OAU first choice in the 2026 UTME \"and scored 200 and above\"."
+  },
+  {
+   "institution": "LASU",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 195,
+   "maxScore": 400,
+   "label": null,
+   "source": "lasu-screening-portal",
+   "evidence": "2026/2027 screening portal: minimum score of 195 in the 2026 UTME, LASU first choice."
+  },
+  {
+   "institution": "LASU",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 195,
+   "maxScore": 400,
+   "label": null,
+   "source": "lasu-putme-2025-legit",
+   "evidence": "Legit.ng (citing LASU): minimum 195 in the 2025 UTME with LASU as first choice."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 85.025,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Merit column = 85.025 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.975,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ekiti column = 79.975."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.75,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Lagos column = 79.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 83.8,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ogun column = 83.8."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 81.325,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ondo column = 81.325."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 81.775,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Osun column = 81.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 81.575,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Oyo column = 81.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 79.8,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Merit column = 79.8 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.2,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Ekiti column = 73.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.7,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Lagos column = 73.7."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.5,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Ogun column = 77.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.1,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Ondo column = 77.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.85,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Osun column = 77.85."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.65,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"NURSING\" Catchment Oyo column = 77.65."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 76.4,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Merit column = 76.4 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.175,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Ekiti column = 69.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.5,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Lagos column = 69.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.3,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Ogun column = 73.3."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.55,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Ondo column = 69.55."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.725,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Osun column = 73.725."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.275,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"PHARMACY\" Catchment Oyo column = 71.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 78.225,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Merit column = 78.225 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.625,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Ekiti column = 73.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.9,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Lagos column = 75.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.55,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Ogun column = 76.55."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.75,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Ondo column = 75.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.35,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Osun column = 76.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.525,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"LAW\" Catchment Oyo column = 74.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 83.425,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Merit column = 83.425 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 80.125,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ekiti column = 80.125."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.6,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Lagos column = 79.6."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 82.025,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ogun column = 82.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.5,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ondo column = 77.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.2,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Osun column = 79.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 78.1,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Oyo column = 78.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 75.7,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Merit column = 75.7 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.475,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ekiti column = 69.475."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.4,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Lagos column = 71.4."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.825,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ogun column = 73.825."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.8,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ondo column = 68.8."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.325,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Osun column = 72.325."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.0,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ACCOUNTING\" Catchment Oyo column = 71."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 73.475,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Merit column = 73.475 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 54.925,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Ekiti column = 54.925."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.575,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Lagos column = 66.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.575,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Ogun column = 71.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.625,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Ondo column = 63.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.45,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Osun column = 65.45."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.125,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ECONOMICS\" Catchment Oyo column = 66.125."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 74.074,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Merit column = 74.074 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.625,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ekiti column = 69.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.8,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Lagos column = 71.8."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.6,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ogun column = 72.6."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.65,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ondo column = 70.65."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.825,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Osun column = 70.825."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.45,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Oyo column = 70.45."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 79.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Merit column = 79.5 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.35,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Ekiti column = 63.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.775,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Lagos column = 69.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.1,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Ogun column = 77.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.525,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Ondo column = 68.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.1,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Osun column = 72.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.125,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ELECTRICAL /ELECTRONICS ENGINEERING\" Catchment Oyo column = 72.125."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 78.525,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Merit column = 78.525 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.6,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ekiti column = 71.6."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.825,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Lagos column = 73.825."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.85,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ogun column = 75.85."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.3,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ondo column = 66.3."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.5,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Osun column = 72.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.575,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Oyo column = 72.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 75.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Merit column = 75.625 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.525,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ekiti column = 65.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.5,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Lagos column = 74.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.075,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ogun column = 72.075."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.575,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ondo column = 65.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.375,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Osun column = 72.375."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.05,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Oyo column = 71.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 68.075,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Merit column = 68.075 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.2,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ekiti column = 61.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.95,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Lagos column = 65.95."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.9,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ogun column = 64.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.0,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ondo column = 62."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.175,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Osun column = 57.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 54.95,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Oyo column = 54.95."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 69.4,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Merit column = 69.4 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.775,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ekiti column = 64.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.275,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Lagos column = 66.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.275,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ogun column = 66.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.0,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ondo column = 65."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.375,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Osun column = 64.375."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.15,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Oyo column = 67.15."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 68.15,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Merit column = 68.15 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 58.325,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ekiti column = 58.325."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.75,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Lagos column = 62.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.275,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ogun column = 64.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 58.75,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ondo column = 58.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 52.075,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Osun column = 52.075."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 60.9,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Oyo column = 60.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 69.3,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Merit column = 69.3 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 52.725,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Ekiti column = 52.725."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 60.2,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Lagos column = 60.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.15,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Ogun column = 68.15."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.075,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Ondo column = 66.075."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.05,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Osun column = 64.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.025,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"BUSINESS ADMINISTRATION\" Catchment Oyo column = 67.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 68.175,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Merit column = 68.175 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.475,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Ekiti column = 57.475."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 59.2,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Lagos column = 59.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.05,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Ogun column = 65.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.025,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Ondo column = 62.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 55.675,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Osun column = 55.675."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.3,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2025",
+   "evidence": "Row \"ENGLISH\" Catchment Oyo column = 63.3."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 83.425,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Merit column = 83.425 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.425,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ekiti column = 79.425."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.1,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Lagos column = 79.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 81.75,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ogun column = 81.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 81.35,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Ondo column = 81.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.825,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Osun column = 79.825."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 80.05,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MEDICINE & SURGERY\" Catchment Oyo column = 80.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 77.925,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Merit column = 77.925 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.775,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Ekiti column = 72.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.95,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Lagos column = 73.95."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.275,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Ogun column = 76.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.875,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Ondo column = 74.875."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.2,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Osun column = 75.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.1,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"NURSING SCIENCES\" Catchment Oyo column = 74.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 78.325,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Merit column = 78.325 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.875,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Ekiti column = 72.875."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.175,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Lagos column = 72.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.3,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Ogun column = 76.3."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.275,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Ondo column = 75.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.85,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Osun column = 75.85."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.1,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"PHARMACY\" Catchment Oyo column = 74.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 79.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Merit column = 79.125 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.975,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Ekiti column = 75.975."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.15,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Lagos column = 75.15."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.275,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Ogun column = 77.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.55,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Ondo column = 75.55."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 75.25,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Osun column = 75.25."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.35,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"LAW\" Catchment Oyo column = 76.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 82.05,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Merit column = 82.05 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 78.4,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ekiti column = 78.4."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.225,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Lagos column = 73.225."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.175,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ogun column = 79.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.675,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Ondo column = 79.675."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 78.85,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Osun column = 78.85."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 79.875,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"COMPUTER SCIENCE\" Catchment Oyo column = 79.875."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 73.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Merit column = 73 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.6,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ekiti column = 61.6."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.275,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Lagos column = 65.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.35,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ogun column = 69.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.9,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Ondo column = 65.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.625,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Osun column = 68.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.85,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ACCOUNTING\" Catchment Oyo column = 67.85."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 73.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Merit column = 73.625 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.525,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Ekiti column = 62.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.9,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Lagos column = 64.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.05,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Ogun column = 68.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.175,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Ondo column = 62.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.35,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Osun column = 67.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.35,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ECONOMICS\" Catchment Oyo column = 69.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 74.6,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Merit column = 74.6 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.275,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ekiti column = 64.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 72.45,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Lagos column = 72.45."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.025,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ogun column = 73.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.9,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Ondo column = 71.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.775,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Osun column = 70.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mass Communication",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.725,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MASS COMMUNICATION\" Catchment Oyo column = 71.725."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 79.025,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Merit column = 79.025 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.925,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Ekiti column = 67.925."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.625,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Lagos column = 74.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 73.975,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Ogun column = 73.975."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.7,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Ondo column = 67.7."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.2,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Osun column = 69.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.3,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ELECTRICAL ENGINEERING\" Catchment Oyo column = 71.3."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 79.275,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Merit column = 79.275 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.625,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ekiti column = 67.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 76.35,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Lagos column = 76.35."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 77.05,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ogun column = 77.05."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.8,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Ondo column = 68.8."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.525,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Osun column = 70.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.325,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MECHANICAL ENGINEERING\" Catchment Oyo column = 74.325."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 74.35,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Merit column = 74.35 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.675,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ekiti column = 62.675."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.7,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Lagos column = 69.7."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.9,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ogun column = 71.9."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 67.775,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Ondo column = 67.775."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.55,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Osun column = 71.55."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.575,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"CIVIL ENGINEERING\" Catchment Oyo column = 68.575."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 67.6,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Merit column = 67.6 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 59.75,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ekiti column = 59.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.125,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Lagos column = 61.125."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 66.525,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ogun column = 66.525."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.475,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Ondo column = 61.475."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.75,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Osun column = 64.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.2,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"MICROBIOLOGY\" Catchment Oyo column = 65.2."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 67.9,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Merit column = 67.9 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 55.95,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ekiti column = 55.95."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.15,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Lagos column = 63.15."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.65,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ogun column = 63.65."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 60.625,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Ondo column = 60.625."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 64.025,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Osun column = 64.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.03,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BIOCHEMISTRY\" Catchment Oyo column = 57.03."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 65.65,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Merit column = 65.65 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 59.75,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ekiti column = 59.75."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 51.5,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Lagos column = 51.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.975,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ogun column = 61.975."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 58.825,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Ondo column = 58.825."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 51.5,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Osun column = 51.5."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 55.275,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"POLITICAL SCIENCE\" Catchment Oyo column = 55.275."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 66.725,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Merit column = 66.725 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 55.45,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Ekiti column = 55.45."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 60.025,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Lagos column = 60.025."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 62.7,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Ogun column = 62.7."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.1,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Ondo column = 57.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 60.25,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Osun column = 60.25."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "Business Administration",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.175,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"BUSINESS ADMIN.\" Catchment Oyo column = 57.175."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 68.15,
+   "maxScore": 100,
+   "label": null,
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Merit column = 68.15 (scale not stated; values read as aggregates out of 100)."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 56.65,
+   "maxScore": 100,
+   "label": "Ekiti",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Ekiti column = 56.65."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.475,
+   "maxScore": 100,
+   "label": "Lagos",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Lagos column = 63.475."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.7,
+   "maxScore": 100,
+   "label": "Ogun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Ogun column = 63.7."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 57.1,
+   "maxScore": 100,
+   "label": "Ondo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Ondo column = 57.1."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 53.475,
+   "maxScore": 100,
+   "label": "Osun",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Osun column = 53.475."
+  },
+  {
+   "institution": "UNILAG",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 61.325,
+   "maxScore": 100,
+   "label": "Oyo",
+   "source": "unilag-merit-2026",
+   "evidence": "Row \"ENGLISH\" Catchment Oyo column = 61.325."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 78.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Medicine and Surgery\" Merit column = 78.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 78.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Medicine and Surgery\" Catch column = 78.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 77.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Medicine and Surgery\" ELDS column = 77.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 71.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Nursing Science\" Merit column = 71.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Nursing Science\" Catch column = 71.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 67.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Nursing Science\" ELDS column = 67.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 69.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Pharmacy\" Merit column = 69.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Pharmacy\" Catch column = 69.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 62.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Pharmacy\" ELDS column = 62.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 70.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Law\" Merit column = 70.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Law\" Catch column = 70.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 67.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Law\" ELDS column = 67.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 63.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Computer Science\" Merit column = 63.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Computer Science\" Catch column = 63.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 53.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Computer Science\" ELDS column = 53.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 68.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Accounting\" Merit column = 68.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 68.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Accounting\" Catch column = 68.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 66.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Accounting\" ELDS column = 66.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 58.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Economics\" Merit column = 58.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 58.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Economics\" Catch column = 58.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 53.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Economics\" ELDS column = 53.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 70.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Electrical and Electronics Engineering\" Merit column = 70."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Electrical and Electronics Engineering\" Catch column = 70."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 58.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Electrical and Electronics Engineering\" ELDS column = 58.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 70.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Mechanical Engineering\" Merit column = 70.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Mechanical Engineering\" Catch column = 70.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 60.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Mechanical Engineering\" ELDS column = 60.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 63.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Civil Engineering\" Merit column = 63.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 63.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Civil Engineering\" Catch column = 63.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 57.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Civil Engineering\" ELDS column = 57."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 50.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Microbiology\" Merit column = 50.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 50.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Microbiology\" Catch column = 50.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 50.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Microbiology\" ELDS column = 50.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 53.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Biochemistry\" Merit column = 53.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 53.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Biochemistry\" Catch column = 53.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 53.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Biochemistry\" ELDS column = 53.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 55.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Political Science\" Merit column = 55.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 55.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Political Science\" Catch column = 55.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 55.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"Political Science\" ELDS column = 55.375."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 56.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"English\" Merit column = 56.5."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 56.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"English\" Catch column = 56.5."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 53.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2025",
+   "evidence": "Row \"English\" ELDS column = 53.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 80.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Medicine and Surgery\" Merit column = 80."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 80.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Medicine and Surgery\" Catch column = 80."
+  },
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 73.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Medicine and Surgery\" ELDS column = 73.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 74.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Nursing Science\" Merit column = 74.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Nursing Science\" Catch column = 74.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 67.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Nursing Science\" ELDS column = 67.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 70.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Pharmacy\" Merit column = 70.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.375,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Pharmacy\" Catch column = 70.375."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 68.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Pharmacy\" ELDS column = 68.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 71.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Law\" Merit column = 71."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Law\" Catch column = 71."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 69.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Law\" ELDS column = 69.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 74.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Computer Science\" Merit column = 74.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 74.125,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Computer Science\" Catch column = 74.125."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 60.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Computer Science\" ELDS column = 60."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 69.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Accounting\" Merit column = 69.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 69.5,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Accounting\" Catch column = 69.5."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 63.75,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Accounting\" ELDS column = 63.75."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 54.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Economics\" Merit column = 54.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 54.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Economics\" Catch column = 54.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 54.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Economics\" ELDS column = 54."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 71.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Electrical and Electronics Engineering\" Merit column = 71.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 71.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Electrical and Electronics Engineering\" Catch column = 71.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 54.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Electrical and Electronics Engineering\" ELDS column = 54.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 70.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Mechanical Engineering\" Merit column = 70."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 70.0,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Mechanical Engineering\" Catch column = 70."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 65.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Mechanical Engineering\" ELDS column = 65.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 65.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Civil Engineering\" Merit column = 65.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 65.875,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Civil Engineering\" Catch column = 65.875."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 51.75,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Civil Engineering\" ELDS column = 51.75."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 50.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Microbiology\" Merit column = 50.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 50.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Microbiology\" Catch column = 50.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 50.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Microbiology\" ELDS column = 50.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 51.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Biochemistry\" Merit column = 51.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 51.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Biochemistry\" Catch column = 51.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 51.25,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Biochemistry\" ELDS column = 51.25."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Political Science\" Merit column = 51.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Political Science\" Catch column = 51.625."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"Political Science\" ELDS column = 51.625."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "MERIT",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"English\" Merit column = 51.625."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "CATCHMENT",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"English\" Catch column = 51.625."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "ELDS",
+   "scoreType": "AGGREGATE",
+   "value": 51.625,
+   "maxScore": 100,
+   "label": null,
+   "source": "ui-cutoff-2026",
+   "evidence": "Row \"English\" ELDS column = 51.625."
+  }
+ ],
+ "requirements": [
+  {
+   "institution": "UI",
+   "course": "Medicine and Surgery",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five O-level credits must be at one sitting (College of Medicine rule in the Post-UTME notices)."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Physics, Chemistry and Biology; O-level: 5 credits in English, Maths, Physics, Chemistry, Biology."
+  },
+  {
+   "institution": "UI",
+   "course": "Nursing Science",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Two O-level sittings are not accepted."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Physics, Chemistry, Biology; O-level: 5 credits in English, Biology, Physics, Chemistry, Maths; remark: two sittings not accepted."
+  },
+  {
+   "institution": "UI",
+   "course": "Pharmacy",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "O-level credits must be at a single sitting."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Physics, Chemistry and Biology; O-level 5 credits incl. Physics, Chemistry, Biology \"at a single sitting\"."
+  },
+  {
+   "institution": "UI",
+   "course": "Biochemistry",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Listed under the College of Medicine, whose candidates need five credits at one sitting (Post-UTME notices)."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Physics, Chemistry and Biology; O-level: 5 credits in English, Maths, Physics, Chemistry, Biology."
+  },
+  {
+   "institution": "UI",
+   "course": "Law",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "LIT",
+      "GOV",
+      "HIS",
+      "CRS",
+      "IRS",
+      "ECO",
+      "GEO",
+      "YOR",
+      "FRE",
+      "MTH",
+      "BIO",
+      "CHM",
+      "PHY"
+     ],
+     "label": "any three subjects from Arts, Social Science and/or Science"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 3,
+     "from": [
+      "MTH",
+      "GOV",
+      "HIS",
+      "CRS",
+      "IRS",
+      "ECO",
+      "GEO",
+      "YOR",
+      "FRE",
+      "BIO",
+      "CHM",
+      "PHY"
+     ],
+     "minGrade": "C6",
+     "label": "any other subjects from Arts, Social Sciences or Science"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings.",
+    "Credit pass in Literature in English is required."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English and any three from Arts, Social Science or Science; O-level incl. English and Literature in English; credit in English Literature required."
+  },
+  {
+   "institution": "UI",
+   "course": "Computer Science",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "FMT",
+      "GEO",
+      "TDR"
+     ],
+     "minGrade": "C6",
+     "label": "one other Science subject (excluding Agricultural Science)"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Mathematics, Chemistry and Physics; O-level: English, Maths, Chemistry, Physics and one other science (not Agric)."
+  },
+  {
+   "institution": "UI",
+   "course": "Accounting",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "ECO",
+      "ACC",
+      "COM",
+      "GOV",
+      "GEO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "ECO",
+      "ACC"
+     ],
+     "minGrade": "C6",
+     "label": "Economics/Financial Accounting"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "COM",
+      "GOV",
+      "GEO",
+      "ACC",
+      "ECO",
+      "BKP",
+      "MKT"
+     ],
+     "minGrade": "C6",
+     "label": "any two or three from Social or Management Sciences subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Maths + two of Economics, Financial Accounting, Commerce, Government, Geography."
+  },
+  {
+   "institution": "UI",
+   "course": "Economics",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "ECO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "HIS",
+      "GEO",
+      "LIT",
+      "CRS",
+      "IRS"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "ECO"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GOV",
+      "HIS",
+      "GEO",
+      "LIT",
+      "CRS",
+      "IRS",
+      "COM",
+      "ACC",
+      "BIO",
+      "CHM",
+      "PHY"
+     ],
+     "minGrade": "C6",
+     "label": "any two/three of Arts, Social Sciences or Science subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Economics, Mathematics + one of Government, History, Geography, Lit-in-English, CRK/IRK."
+  },
+  {
+   "institution": "UI",
+   "course": "Electrical and Electronics Engineering",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "AGR",
+      "FMT",
+      "TDR",
+      "ECO",
+      "GEO"
+     ],
+     "minGrade": "C6",
+     "label": "any ONE or TWO of Biology, Agricultural Science, Further Mathematics, Technical Drawing, Economics, Geography, Metal Work and Wood Work"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings.",
+    "Knowledge of Further Mathematics is an advantage for all Engineering courses."
+   ],
+   "source": "ui-regulations",
+   "evidence": "\"As in Agric & Env. Engineering\": UTME English, Physics, Chemistry, Mathematics; O-level English, Physics, Chemistry, Maths + one or two listed subjects."
+  },
+  {
+   "institution": "UI",
+   "course": "Mechanical Engineering",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "AGR",
+      "FMT",
+      "TDR",
+      "ECO",
+      "GEO"
+     ],
+     "minGrade": "C6",
+     "label": "any ONE or TWO of Biology, Agricultural Science, Further Mathematics, Technical Drawing, Economics, Geography, Metal Work and Wood Work"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings.",
+    "Knowledge of Further Mathematics is an advantage for all Engineering courses."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Physics, Chemistry, Mathematics; O-level English, Physics, Chemistry, Maths + one or two listed subjects."
+  },
+  {
+   "institution": "UI",
+   "course": "Civil Engineering",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "AGR",
+      "FMT",
+      "TDR",
+      "ECO",
+      "GEO"
+     ],
+     "minGrade": "C6",
+     "label": "any ONE or TWO of Biology, Agricultural Science, Further Mathematics, Technical Drawing, Economics, Geography, Metal Work and Wood Work"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings.",
+    "Knowledge of Further Mathematics is an advantage for all Engineering courses."
+   ],
+   "source": "ui-regulations",
+   "evidence": "\"As in Agric & Env. Engineering\": UTME English, Physics, Chemistry, Mathematics."
+  },
+  {
+   "institution": "UI",
+   "course": "Microbiology",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY",
+      "GEO",
+      "MTH"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY",
+      "FMT",
+      "GEO"
+     ],
+     "minGrade": "C6",
+     "label": "any other Science subject (excluding Agricultural Science)"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Biology, Chemistry + Physics or Geography or Mathematics; O-level English, Biology, Chemistry, Maths + another science (not Agric)."
+  },
+  {
+   "institution": "UI",
+   "course": "Political Science",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "HIS"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "ECO",
+      "GEO",
+      "LIT",
+      "CRS",
+      "IRS",
+      "HIS",
+      "GOV",
+      "YOR",
+      "FRE"
+     ],
+     "label": "two other Social Science / Arts subjects"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "HIS"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 3,
+     "from": [
+      "ECO",
+      "GEO",
+      "LIT",
+      "CRS",
+      "IRS",
+      "COM",
+      "ACC",
+      "CIV",
+      "YOR",
+      "FRE"
+     ],
+     "minGrade": "C6",
+     "label": "three or four other subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings.",
+    "At least a pass in Mathematics is required."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English, Government or History plus two other Social Science/Arts subjects; at least a pass in Mathematics."
+  },
+  {
+   "institution": "UI",
+   "course": "English",
+   "session": "2025/2026",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "HIS",
+      "GOV",
+      "CRS",
+      "IRS",
+      "YOR",
+      "IGB",
+      "HAU",
+      "FRE",
+      "ARA",
+      "ART",
+      "MUS"
+     ],
+     "label": "one other Arts subject"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "HIS",
+      "GOV",
+      "CRS",
+      "IRS",
+      "ECO",
+      "GEO",
+      "YOR",
+      "FRE",
+      "ART",
+      "MUS",
+      "COM"
+     ],
+     "label": "any other one from Arts or Social Sciences"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "HIS",
+      "GOV",
+      "CRS",
+      "IRS",
+      "YOR",
+      "FRE",
+      "ART",
+      "MUS"
+     ],
+     "minGrade": "C6",
+     "label": "one other Arts subject"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "HIS",
+      "GOV",
+      "CRS",
+      "IRS",
+      "ECO",
+      "GEO",
+      "YOR",
+      "FRE",
+      "MTH",
+      "BIO",
+      "CHM",
+      "PHY"
+     ],
+     "minGrade": "C6",
+     "label": "any other two or three subjects from Arts, Social Sciences or Science"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Five credits at one sitting, or six credits across two sittings."
+   ],
+   "source": "ui-regulations",
+   "evidence": "UTME: English Language and two Arts subjects including Literature in English and any other one from Arts or Social Sciences."
+  }
+ ],
+ "gaps": [
+  "NATIONAL_MINIMUM 2026/2027 for Colleges of Education not recorded: Premium Times reports 100 but also says CoE applicants no longer need UTME (NCE candidates exempted); Legit.ng gives no CoE figure.",
+  "Colleges of Nursing minimums (2025: 140 per BusinessDay; 2026: 150 per Premium Times/Legit.ng) not recorded because institutionType has no nursing-college value.",
+  "jamb.gov.ng pages could not be opened (JAMBulletin 22-07-2024 PDF and the 2026 policy-meeting PDF returned 404); national minimums rely on NUC, BusinessDay, Premium Times and Legit.ng reports. Guardian pages returned 403.",
+  "National minimums for 2022/2023 and 2023/2024 were not researched.",
+  "UNILAG and UI departmental cut-off pages do not state the scale; recorded as AGGREGATE out of 100 because every value is below 100 and sits at or above a 50 floor.",
+  "UNILAG aggregate weighting (search snippet: JAMB 50%, O-level 20%, Post-UTME 30%, Post-UTME minimum 12) is on admissions.unilag.edu.ng/notices.html, which failed with an expired TLS certificate, so it is NOT recorded.",
+  "UI aggregate formula is not on any official page opened; only Legit.ng reports UTME and Post-UTME weighted 50% each.",
+  "UNILAG 2026/2027 lists \"Electrical Engineering\" (2025/2026: \"Electrical /Electronics Engineering\"); mapped to Electrical and Electronics Engineering on the assumption it is the same programme renamed.",
+  "UNILAG catchment cells marked NIL were skipped. UNILAG does not publish ELDS columns.",
+  "UI 2026/2027 INSTITUTION_MINIMUM not recorded: the 2026/2027 notice opened does not state a UTME threshold. 2024/2025 and earlier institution cut-offs were not researched for any of the four.",
+  "UI offers neither Mass Communication (it has Communication and Language Arts, not mapped) nor Business Administration. LASU offers Electronics and Computer Engineering, not Electrical and Electronics Engineering, so no EEE offering is recorded for LASU. OAU Mass Communication was not found in its faculty menu.",
+  "OAU: no official departmental cut-offs or aggregate formula found (blog figures not used). The OAU admission-guidelines portal is a JS app and several oauife.edu.ng pages are behind a bot check (not bypassed), so OAU yearFounded (search snippets say 1962 as University of Ife, renamed 1987) is left null. OAU Computer Science department name is uncertain (faculty lists \"Computer Science and Cyber Security\").",
+  "LASU: no official departmental cut-offs found; the 2025/2026 minimum (195) comes from Legit.ng citing LASU, since the official 2025/2026 notice was not found. LASU course requirements need a form submission on the screening portal, which was not done. LASU Pharmacy faculty not confirmed.",
+  "Requirements recorded only for UI, from its undated Regulation.pdf linked from both the 2025/2026 and 2026/2027 notices. No UNILAG, OAU or LASU subject requirements were found on pages that could be opened.",
+  "UI requirement \"from\" lists for open-ended wording (e.g. \"any three subjects from Arts, Social Science or Science\") are plausible subject sets; the original wording is in each label."
+ ]
+}

@@ -1,0 +1,2197 @@
+{
+ "batch": "C",
+ "sources": [
+  {
+   "key": "abu-putme-2025-notice",
+   "title": "Ahmadu Bello University 2025/2026 Post-UTME/DE Screening Exercise (repost of Registrar's notice)",
+   "url": "https://medicalworldnigeria.com/post/Ahmadu-Bello-University-20252026-Post-UTMEDirect-Entry-DE-Screening-Exercise?pid=75533",
+   "sourceType": "OTHER",
+   "publisher": "MedicalWorldNigeria",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog repost of ABU Registrar notice dated 28-07-2025. ABU's own bulletin (https://abu.edu.ng/update-on-registration-for-2025-post-utme-de-screening-exercise/) is image-only and could not be read."
+  },
+  {
+   "key": "abu-putme-2024-notice",
+   "title": "Ahmadu Bello University, Registration for 2024 Post UTME/DE Screening Exercise (repost)",
+   "url": "https://medicalworldnigeria.com/post/AHMADU-BELLO-UNIVERSITY-REGISTRATION-FOR-2024-POST-UTMEDE-SCREENING-EXERCISE?pid=71145",
+   "sourceType": "OTHER",
+   "publisher": "MedicalWorldNigeria",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog repost of ABU Registrar notice posted 20-08-2024."
+  },
+  {
+   "key": "abu-programmes",
+   "title": "ABU Programmes Catalogue - Undergraduate (114 records)",
+   "url": "https://programmes.abu.edu.ng/programmes_list.php?tab=6&page=list",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Ahmadu Bello University",
+   "accessedAt": "2026-12-09",
+   "notes": "Lists programme name, duration, faculty and department."
+  },
+  {
+   "key": "abu-63-years",
+   "title": "ABU is 63 years old today",
+   "url": "https://abu.edu.ng/abu-is-63-years-old-today/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Ahmadu Bello University",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "abu-contact",
+   "title": "ABU Contact Us",
+   "url": "https://abu.edu.ng/contact-us",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Ahmadu Bello University",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "abu-admissions",
+   "title": "ABU Admissions page",
+   "url": "https://abu.edu.ng/admissions/admissions",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Ahmadu Bello University",
+   "accessedAt": "2026-12-09",
+   "notes": "Links to PUTME portal https://portal.abu.edu.ng/forms/putme"
+  },
+  {
+   "key": "jamb-2026-inst-list-leadership",
+   "title": "Full List: Nigerian universities' UTME cut-off marks for 2026 admissions",
+   "url": "https://leadership.ng/full-list-nigerian-universities-utme-cut-off-marks-for-2026-admissions/",
+   "sourceType": "NEWS",
+   "publisher": "Leadership Newspaper",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 11 May 2026; list released at JAMB 2026 Policy Meeting. Cross-checked with legit.ng list (https://www.legit.ng/education/1709563-full-list-emerges-jamb-releases-2026-utme-cut-marks-nigerian-universities/), same values for ABU 180, Ilorin 180, Covenant 200."
+  },
+  {
+   "key": "jamb-2025-national-nairametrics",
+   "title": "JAMB sets 150 as minimum cut-off for universities, 100 for polytechnics and 140 colleges of nursing",
+   "url": "https://nairametrics.com/2025/07/08/jamb-sets-150-as-minimum-cut-off-for-universities-100-for-polytechnics-and-140-colleges-of-nursing/",
+   "sourceType": "NEWS",
+   "publisher": "Nairametrics",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 8 July 2025; 2025/2026 session."
+  },
+  {
+   "key": "jamb-2026-national-pulse",
+   "title": "JAMB releases 2026 cut-off marks & new admission rules",
+   "url": "https://www.pulse.ng/story/jamb-2026-cut-off-marks-new-admission-rules-2026051209041047564",
+   "sourceType": "NEWS",
+   "publisher": "Pulse Nigeria",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 12 May 2026; 2026/2027 session. ThisDay (https://www.thisdaylive.com/2026/05/12/admissions-cut-off-varsities-nursing-schools-get-150-polytechnics-100/) confirms 150 universities, 100 polytechnics."
+  },
+  {
+   "key": "unilorin-2025-post-utme",
+   "title": "2025 POST-UTME (University of Ilorin news)",
+   "url": "https://www.unilorin.edu.ng/2025-post-utme/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-portal-open-2025",
+   "title": "UNILORIN opens portal for Post-UTME screening Registration",
+   "url": "https://www.unilorin.edu.ng/unilorin-opens-portal-for-post-utme-screening-registration/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": "Posted 28 July 2025."
+  },
+  {
+   "key": "unilorin-preadmission-2025",
+   "title": "2025/2026 Pre-Admission Screening Registration instructions",
+   "url": "https://www.unilorin.edu.ng/events/2025-2026-pre-admission-screening-registration/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-preadmission-2024",
+   "title": "University of Ilorin 2024/2025 Pre-Admission Screening Registration Instructions (PDF)",
+   "url": "https://unilorin.edu.ng/wp-content/uploads/2024/08/Unilorin-Pre-admission-screening-Advert-2024-2.pdf",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": "No minimum UTME score stated in this document."
+  },
+  {
+   "key": "unilorin-about",
+   "title": "About Us - University of Ilorin",
+   "url": "https://www.unilorin.edu.ng/about-us/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-arts",
+   "title": "Faculty of Arts",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-arts/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-cis",
+   "title": "Faculty of Communication and Information Sciences",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-communication-and-information-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-eng",
+   "title": "Faculty of Engineering and Technology",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-engineering-and-technology/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-law",
+   "title": "Faculty of Law",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-law/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-life",
+   "title": "Faculty of Life Sciences",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-life-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-mgmt",
+   "title": "Faculty of Management Sciences",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-management-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-pharm",
+   "title": "Faculty of Pharmaceutical Sciences",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-pharmaceutical-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-fac-soc",
+   "title": "Faculty of Social Sciences",
+   "url": "https://www.unilorin.edu.ng/faculties/faculty-of-social-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-clinical-history",
+   "title": "Faculty of Clinical Sciences - History",
+   "url": "https://clinicalsciences.unilorin.edu.ng/about/history/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin, College of Health Sciences",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "unilorin-nursing-criteria",
+   "title": "Department of Nursing Science - Application Criteria",
+   "url": "https://ns.clinicalsciences.unilorin.edu.ng/?p=252",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Ilorin, Department of Nursing Science",
+   "accessedAt": "2026-12-09",
+   "notes": "Undated page."
+  },
+  {
+   "key": "futa-putme-2025",
+   "title": "Apply: Federal University of Technology Akure 2025/2026 Post-UTME Admission Screening",
+   "url": "https://www.nigeriastartupact.ng/apply-federal-university-of-technology-akure-2025-2026-post-utme-admission-screening/?amp=1",
+   "sourceType": "OTHER",
+   "publisher": "Nigeria Startup Act (blog)",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 23 July 2025; reports a FUTA Registrar statement. FUTA's own site (futa.edu.ng) is behind a bot-check and could not be read."
+  },
+  {
+   "key": "futa-putme-2024-legit",
+   "title": "FUTA Announces Registration Date For 2024/2025 Post-UTME, Releases Guidelines For Admission",
+   "url": "https://www.legit.ng/education/1607158-futa-announces-registration-date-20242025-post-utme-releases-guidelines-admission",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 9 Aug 2024."
+  },
+  {
+   "key": "futa-putme-2026-msg",
+   "title": "FUTA Post UTME / DE Form for 2026/2027 Admission",
+   "url": "https://www.myschoolgist.com/ng/futa-post-utme-de-form",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolgist",
+   "accessedAt": "2026-12-09",
+   "notes": "Last updated 2 July 2026."
+  },
+  {
+   "key": "futa-courses-legit",
+   "title": "FUTA courses and admission requirements (Federal University of Technology Akure)",
+   "url": "https://www.legit.ng/education/1619603-futa-courses-admission-requirements-federal-university-technology-akure",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 21 Oct 2024; headings mix undergraduate/postgraduate, so used only for school names of courses also listed for FUTA in the JAMB brochure."
+  },
+  {
+   "key": "jamb-brochure-med",
+   "title": "JAMB UTME Brochure - Faculty of Medical/Pharmaceutical/Health Sciences (reproduction)",
+   "url": "https://myschoolgist.com/wp-content/uploads/2026/01/JAMB-Brochure-University-Faculty-of-Medical.pdf",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolgist (reproducing JAMB brochure)",
+   "accessedAt": "2026-12-09",
+   "notes": "Edition year not printed; file uploaded Jan 2026, presumed brochure for UTME 2026 (2026/2027)."
+  },
+  {
+   "key": "jamb-brochure-law",
+   "title": "JAMB UTME Brochure - Faculty of Law (reproduction)",
+   "url": "https://myschoolgist.com/wp-content/uploads/2026/01/JAMB-Brochure-University-Faculty-of-Law.pdf",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolgist (reproducing JAMB brochure)",
+   "accessedAt": "2026-12-09",
+   "notes": "Edition year not printed; uploaded Jan 2026."
+  },
+  {
+   "key": "jamb-brochure-sci",
+   "title": "JAMB UTME Brochure - Faculty of Science (reproduction)",
+   "url": "https://myschoolgist.com/wp-content/uploads/2026/01/JAMB-Brochure-University-Faculty-of-Science.pdf",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolgist (reproducing JAMB brochure)",
+   "accessedAt": "2026-12-09",
+   "notes": "Used only to confirm which institutions are listed for a programme."
+  },
+  {
+   "key": "jamb-brochure-eng",
+   "title": "JAMB UTME Brochure - Faculty of Engineering/Environmental Sciences (reproduction)",
+   "url": "https://myschoolgist.com/wp-content/uploads/2026/01/JAMB-Brochure-University-Faculty-of-Engineering.pdf",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolgist (reproducing JAMB brochure)",
+   "accessedAt": "2026-12-09",
+   "notes": "Used only to confirm which institutions are listed for a programme."
+  },
+  {
+   "key": "cu-admissions-site",
+   "title": "Covenant University Undergraduate Admissions (FAQ)",
+   "url": "https://admissions.covenantuniversity.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Covenant University",
+   "accessedAt": "2026-12-09",
+   "notes": "FAQ states cut-off for 'this year's admission cycle'; same page refers to age as of 30 Sept 2025, so the cycle year is not explicit."
+  },
+  {
+   "key": "cu-prospectus-2026",
+   "title": "Covenant University 2026 Undergraduate Prospectus (July 17)",
+   "url": "https://admissions.covenantuniversity.edu.ng/wp-content/uploads/2026/07/2026_Undergraduate_Prospectus_July_17.pdf",
+   "sourceType": "OFFICIAL_BROCHURE",
+   "publisher": "Covenant University",
+   "accessedAt": "2026-12-09",
+   "notes": "Section 'Our Programmes: O' Level & UTME Combinations'."
+  },
+  {
+   "key": "cu-history",
+   "title": "Covenant University - Our History",
+   "url": "https://covenantuniversity.edu.ng/about-us/overview/our-history",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Covenant University",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "cu-contact",
+   "title": "Covenant University - Contact",
+   "url": "https://covenantuniversity.edu.ng/about-us/overview/contact",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Covenant University",
+   "accessedAt": "2026-12-09",
+   "notes": null
+  },
+  {
+   "key": "cu-notice-2025-msn",
+   "title": "Covenant University Issues Urgent Notice on 2025/2026 Admission Exercise",
+   "url": "https://myschoolnews.ng/covenant-university-issues-urgent-notice-on-20252026-admission-exercise",
+   "sourceType": "OTHER",
+   "publisher": "Myschoolnews",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 10 Sept 2025; reports a Covenant University notice."
+  },
+  {
+   "key": "cu-college-law-news",
+   "title": "New College of Law ... (Covenant University news)",
+   "url": "https://covenantuniversity.edu.ng/information/more/covenant-news/864-new-college-of-law-to-address-critical-gaps-and-restore-dignity-to-nigeria-s-legal-profession-chancellor-underscoring-its-importance-in-advancing-nigeria-s-legal-education-and-professional-standards",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Covenant University",
+   "accessedAt": "2026-12-09",
+   "notes": "Feb 2026: groundbreaking of College of Law; not yet in 2026 prospectus programme list."
+  }
+ ],
+ "institutions": [
+  {
+   "name": "Ahmadu Bello University, Zaria",
+   "shortName": "ABU",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Kaduna",
+   "city": "Zaria",
+   "website": "https://abu.edu.ng",
+   "admissionPortal": "https://portal.abu.edu.ng/forms/putme",
+   "yearFounded": 1962,
+   "description": "Federal university in Zaria, Kaduna State, opened in October 1962. The university reports 18 faculties and 110 academic departments.",
+   "address": "Senate Building, Ahmadu Bello University, Samaru Campus, Zaria, Kaduna State, Nigeria",
+   "email": "ugadmissions@abu.edu.ng",
+   "phone": null,
+   "source": "abu-63-years",
+   "evidence": "Anniversary article: Sir Ahmadu Bello 'performed its opening ceremony on 4th October, 1962'; 18 faculties, 110 departments. Address/email from https://abu.edu.ng/contact-us.",
+   "notes": "2025/2026 Post-UTME/DE (Registrar's notice, via repost): candidates with UTME 180 and above who chose ABU first; online registration 4-21 Aug 2025 at https://portal.abu.edu.ng/forms; fee N2,000. Physical screening for 2025 UTME candidates was scheduled by faculty: 18 Aug 2025 Veterinary Medicine and Pharmaceutical Sciences; 20 Aug Allied Health Sciences; 21 Aug Basic Medical Sciences, Clinical Sciences (MBBS) and Dentistry, at the IAIICT, Distance Learning Centre and CBT Centre. Candidates who fail to register are not eligible for admission. 2024 exercise: same 180 threshold and N2,000 fee. No aggregate formula found."
+  },
+  {
+   "name": "University of Ilorin",
+   "shortName": "UNILORIN",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Kwara",
+   "city": "Ilorin",
+   "website": "https://www.unilorin.edu.ng",
+   "admissionPortal": "https://portal.unilorin.edu.ng/ug/candidate",
+   "yearFounded": 1975,
+   "description": "Federal university in Ilorin, Kwara State, established in 1975. Undergraduate programmes run through faculties and a College of Health Sciences.",
+   "address": null,
+   "email": "unilorinhelpdesk@unilorin.edu.ng",
+   "phone": "+234 805 087 8080",
+   "source": "unilorin-about",
+   "evidence": "About page: 'The University of Ilorin (Unilorin), established in 1975'. Helpdesk email/phone listed on the 2025/2026 pre-admission screening page.",
+   "notes": "2025/2026 Post-UTME: minimum UTME 180; registration 28 Jul - 10 Aug 2025 on https://portal.unilorin.edu.ng/ug/candidate; fee N2,000; CBT screening 28 Aug - 4 Sep 2025 at the University CBT Centre with biometric verification. Offer of admission = UTME/DE score 50% + Post-UTME score 30% + five relevant O'level grades 20% (same weighting in the 2024/2025 instructions). Only ONE-sitting O'level is considered for MBBS, Pharmacy, Optometry & Vision Science and Computer Engineering. 2026 screening held 13-15 Aug 2026 (15,344 registered) per https://unilorin.edu.ng/38835-2."
+  },
+  {
+   "name": "Federal University of Technology, Akure",
+   "shortName": "FUTA",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Ondo",
+   "city": "Akure",
+   "website": "https://www.futa.edu.ng",
+   "admissionPortal": null,
+   "yearFounded": null,
+   "description": "Federal university of technology in Akure, Ondo State, organised into schools (e.g. Engineering and Engineering Technology, Computing, Life Sciences) and a College of Health Sciences.",
+   "address": null,
+   "email": null,
+   "phone": null,
+   "source": "futa-courses-legit",
+   "evidence": "Legit.ng course list names School of Engineering and Engineering Technology, School of Computing, School of Life Sciences, College of Health Sciences.",
+   "notes": "2025/2026 Post-UTME (secondary report of Registrar statement): minimum 180 in 2025 UTME with FUTA as first choice; registration 25 Jul - 28 Aug 2025; N2,000 via Remita; at least five O'level credits incl. English and Mathematics in not more than two sittings; O'level results must be uploaded to JAMB CAPS by the closing date. 2024/2025: same 180 minimum, five credits in max two sittings, age 16+. Screening test format and aggregate formula not found. Official site futa.edu.ng blocks automated access, so nothing here is from FUTA directly."
+  },
+  {
+   "name": "Covenant University",
+   "shortName": "CU",
+   "type": "UNIVERSITY",
+   "ownership": "PRIVATE",
+   "state": "Ogun",
+   "city": "Ota",
+   "website": "https://covenantuniversity.edu.ng",
+   "admissionPortal": "https://admportal.covenantuniversity.edu.ng/",
+   "yearFounded": 2002,
+   "description": "Private Christian university in Ota, Ogun State, which admitted its first students in October 2002. Programmes are run through colleges (Engineering, Science and Technology, Management and Social Sciences, Leadership and Development Studies).",
+   "address": "Km. 10 Idiroko Road, Canaan Land, Ota, Ogun State, Nigeria",
+   "email": null,
+   "phone": "+234 201 227 3500",
+   "source": "cu-history",
+   "evidence": "History page: first batch of about 1500 students inaugurated in October 2002. Address/phone from site contact footer.",
+   "notes": "Post-UTME is the Covenant University Scholastic Aptitude Screening (CUSAS), booked after applying on the admission portal and taken virtually or physically. Official FAQ: cut-off (RIAMUS) is 200; minimum entry is five O'level credits incl. English and Mathematics in not more than two sittings; maximum admission age 20. Prospectus: a minimum credit pass in all O'level subjects is mandatory."
+  }
+ ],
+ "offerings": [
+  {
+   "institution": "ABU",
+   "course": "Medicine and Surgery",
+   "localName": "MBBS",
+   "faculty": "Clinical Sciences",
+   "department": "Medicine",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: MBBS | 6 | Clinical Sciences | Medicine"
+  },
+  {
+   "institution": "ABU",
+   "course": "Nursing Science",
+   "localName": "BNSc. Nursing Science",
+   "faculty": "Allied Health Sciences",
+   "department": "Nursing Science",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: BNSc. Nursing Science | 5 | Allied Health Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Pharmacy",
+   "localName": "B. Pharmacy",
+   "faculty": "Pharmaceutical Sciences",
+   "department": "Pharmacy",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B. Pharmacy | 5 | Pharmaceutical Sciences | Pharmacy"
+  },
+  {
+   "institution": "ABU",
+   "course": "Law",
+   "localName": "LLB Civil Law",
+   "faculty": "Law",
+   "department": "Civil Law",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: LLB Civil Law | 5 | Law | Civil Law (also LLB Islamic Law)"
+  },
+  {
+   "institution": "ABU",
+   "course": "Computer Science",
+   "localName": "B.Sc Computer Science",
+   "faculty": "Physical Sciences",
+   "department": "Computer Science",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Computer Science | 4 | Physical Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Accounting",
+   "localName": "B.Sc Accounting",
+   "faculty": "ABU Business School",
+   "department": "Accounting",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Accounting | 4 | ABU Business School | Accounting"
+  },
+  {
+   "institution": "ABU",
+   "course": "Economics",
+   "localName": "B.Sc Economics",
+   "faculty": "ABU Business School",
+   "department": "Economics",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Economics | 4 | ABU Business School | Economics"
+  },
+  {
+   "institution": "ABU",
+   "course": "Mass Communication",
+   "localName": "B.Sc Mass Communication",
+   "faculty": "Social Sciences",
+   "department": "Mass Communication",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Mass Communication | 4 | Social Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "B.Eng. Electrical Engineering",
+   "faculty": "Engineering",
+   "department": "Electrical Engineering",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Eng. Electrical Engineering | 5 | Engineering (separate B.Eng. Electronics & Telecommunications Engineering also listed)"
+  },
+  {
+   "institution": "ABU",
+   "course": "Mechanical Engineering",
+   "localName": "B.Eng. Mechanical Engineering",
+   "faculty": "Engineering",
+   "department": "Mechanical Engineering",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Eng. Mechanical Engineering | 5 | Engineering"
+  },
+  {
+   "institution": "ABU",
+   "course": "Civil Engineering",
+   "localName": "B.Eng. Civil Engineering",
+   "faculty": "Engineering",
+   "department": "Civil Engineering",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Eng. Civil Engineering | 5 | Engineering"
+  },
+  {
+   "institution": "ABU",
+   "course": "Microbiology",
+   "localName": "B.Sc Microbiology",
+   "faculty": "Life Sciences",
+   "department": "Microbiology",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Microbiology | 4 | Life Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Biochemistry",
+   "localName": "B.Sc Biochemistry",
+   "faculty": "Life Sciences",
+   "department": "Biochemistry",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Biochemistry | 4 | Life Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Political Science",
+   "localName": "B.Sc Political Science",
+   "faculty": "Social Sciences",
+   "department": "Political Science",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Political Science | 4 | Social Sciences"
+  },
+  {
+   "institution": "ABU",
+   "course": "Business Administration",
+   "localName": "B.Sc Business Administration",
+   "faculty": "ABU Business School",
+   "department": "Business Administration",
+   "source": "abu-programmes",
+   "evidence": "Catalogue row: B.Sc Business Administration | 4 | ABU Business School"
+  },
+  {
+   "institution": "ABU",
+   "course": "English",
+   "localName": "B.A English (Language)",
+   "faculty": "Arts",
+   "department": "English",
+   "source": "abu-programmes",
+   "evidence": "Catalogue rows: B.A English (Language) and B.A English (Literature) | Arts | English"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Medicine and Surgery",
+   "localName": "MBBS",
+   "faculty": "Faculty of Clinical Sciences (College of Health Sciences)",
+   "department": null,
+   "source": "unilorin-clinical-history",
+   "evidence": "Faculty history: involved in MBBS and Bachelor of Nursing Sciences programmes"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Nursing Science",
+   "localName": "B.N.Sc Nursing Science",
+   "faculty": "Faculty of Clinical Sciences (College of Health Sciences)",
+   "department": "Nursing Science",
+   "source": "unilorin-nursing-criteria",
+   "evidence": "Page of Department of Nursing Science, Faculty of Clinical Sciences, gives BSc entry rules"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Pharmacy",
+   "localName": "Pharmaceutical Sciences (Pharmacy)",
+   "faculty": "Pharmaceutical Sciences",
+   "department": null,
+   "source": "unilorin-fac-pharm",
+   "evidence": "Faculty of Pharmaceutical Sciences page with six pharmacy departments; 2025 screening notice names 'Pharmacy' as a one-sitting course"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Law",
+   "localName": "Common Law (LL.B)",
+   "faculty": "Law",
+   "department": null,
+   "source": "unilorin-fac-law",
+   "evidence": "Faculty of Law page (departments incl. Public Law, Islamic Law); JAMB brochure lists ILORIN under 'Common Law'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Communication and Information Sciences",
+   "department": "Computer Science",
+   "source": "unilorin-fac-cis",
+   "evidence": "Faculty page lists 'Department Of Computer Science'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Management Sciences",
+   "department": "Accounting",
+   "source": "unilorin-fac-mgmt",
+   "evidence": "Faculty page lists 'Department Of Accounting'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Social Sciences",
+   "department": "Economics",
+   "source": "unilorin-fac-soc",
+   "evidence": "Faculty page lists 'Department Of Economics'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "Communication and Information Sciences",
+   "department": "Mass Communication",
+   "source": "unilorin-fac-cis",
+   "evidence": "Faculty page lists 'Department of Mass Communication'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical & Electronics Engineering",
+   "faculty": "Engineering and Technology",
+   "department": "Electrical & Electronics Engineering",
+   "source": "unilorin-fac-eng",
+   "evidence": "Faculty page lists 'Department Of Electrical & Electronics Engineering'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Engineering and Technology",
+   "department": "Mechanical Engineering",
+   "source": "unilorin-fac-eng",
+   "evidence": "Faculty page lists 'Department of Mechanical Engineering'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Engineering and Technology",
+   "department": "Civil Engineering",
+   "source": "unilorin-fac-eng",
+   "evidence": "Faculty page lists 'Department Of Civil Engineering'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Life Sciences",
+   "department": "Microbiology",
+   "source": "unilorin-fac-life",
+   "evidence": "Faculty page lists 'Department Of Microbiology'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Life Sciences",
+   "department": "Biochemistry",
+   "source": "unilorin-fac-life",
+   "evidence": "Faculty page lists 'Department Of Biochemistry'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Social Sciences",
+   "department": "Political Science",
+   "source": "unilorin-fac-soc",
+   "evidence": "Faculty page lists 'Department Of Political Science'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Business Administration",
+   "localName": "Business Administration",
+   "faculty": "Management Sciences",
+   "department": "Business Administration",
+   "source": "unilorin-fac-mgmt",
+   "evidence": "Faculty page lists 'Department Of Business Administration'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "English",
+   "localName": "English",
+   "faculty": "Arts",
+   "department": "English",
+   "source": "unilorin-fac-arts",
+   "evidence": "Faculty page lists 'Department of English'"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery",
+   "faculty": "School of Basic Medical Sciences (College of Health Sciences)",
+   "department": null,
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists 'Medicine and Surgery (Pre-Clinical)' under SBMS; JAMB brochure lists FUTA under Medicine and Surgery"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "School of Computing",
+   "department": "Computer Science",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists Computer Science under School of Computing; FUTA listed under Computer Science in JAMB science brochure"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical & Electronics Engineering",
+   "faculty": "School of Engineering and Engineering Technology",
+   "department": "Electrical & Electronics Engineering",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists 'Electrical & Electronics Engr'; FUTA listed under Electrical/Electronics Engineering in JAMB engineering brochure"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "School of Engineering and Engineering Technology",
+   "department": "Mechanical Engineering",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists Mechanical Engineering; FUTA listed under Mechanical Engineering in JAMB engineering brochure"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "School of Engineering and Engineering Technology",
+   "department": "Civil Engineering",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists Civil Engineering; FUTA listed under Civil Engineering in JAMB engineering brochure"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "School of Life Sciences",
+   "department": "Microbiology",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists Microbiology under School of Life Sciences; FUTA listed under Microbiology in JAMB science brochure"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "School of Life Sciences",
+   "department": "Biochemistry",
+   "source": "futa-courses-legit",
+   "evidence": "Legit lists Biochemistry under School of Life Sciences (also under Physical Sciences); FUTA listed under Biochemistry in JAMB science brochure"
+  },
+  {
+   "institution": "CU",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "College of Science and Technology",
+   "department": "Computer and Information Sciences",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Computer Science under College of Science and Technology"
+  },
+  {
+   "institution": "CU",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "College of Science and Technology",
+   "department": "Biological Sciences",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Microbiology under College of Science and Technology"
+  },
+  {
+   "institution": "CU",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "College of Science and Technology",
+   "department": "Biochemistry",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Biochemistry under College of Science and Technology"
+  },
+  {
+   "institution": "CU",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "College of Management and Social Sciences",
+   "department": "Accounting",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Accounting under College of Management and Social Sciences"
+  },
+  {
+   "institution": "CU",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "College of Management and Social Sciences",
+   "department": "Economics & Development Studies",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Economics under College of Management and Social Sciences"
+  },
+  {
+   "institution": "CU",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "College of Management and Social Sciences",
+   "department": "Mass Communication",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Mass Communication under College of Management and Social Sciences"
+  },
+  {
+   "institution": "CU",
+   "course": "Business Administration",
+   "localName": "Business Administration",
+   "faculty": "College of Management and Social Sciences",
+   "department": "Business Management",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Business Administration under College of Management and Social Sciences"
+  },
+  {
+   "institution": "CU",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical and Electronics Engineering",
+   "faculty": "College of Engineering",
+   "department": "Electrical and Information Engineering",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Electrical and Electronics Engineering under College of Engineering"
+  },
+  {
+   "institution": "CU",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "College of Engineering",
+   "department": "Mechanical Engineering",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Mechanical Engineering under College of Engineering"
+  },
+  {
+   "institution": "CU",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "College of Engineering",
+   "department": "Civil Engineering",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Civil Engineering under College of Engineering"
+  },
+  {
+   "institution": "CU",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "College of Leadership and Development Studies",
+   "department": "Political Science and International Relations",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists Political Science under College of Leadership and Development Studies"
+  },
+  {
+   "institution": "CU",
+   "course": "English",
+   "localName": "English",
+   "faculty": "College of Leadership and Development Studies",
+   "department": "Languages and General Studies",
+   "source": "cu-prospectus-2026",
+   "evidence": "2026 prospectus 'Our Current Programmes' lists English under College of Leadership and Development Studies"
+  }
+ ],
+ "cutoffs": [
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "UNIVERSITY",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 150,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-national-nairametrics",
+   "evidence": "'fixed at 150 for universities, 100 for polytechnics, 100 for colleges of education'"
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "POLYTECHNIC",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-national-nairametrics",
+   "evidence": "'fixed at 150 for universities, 100 for polytechnics, 100 for colleges of education'"
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "COLLEGE_OF_EDUCATION",
+   "session": "2025/2026",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2025-national-nairametrics",
+   "evidence": "'fixed at 150 for universities, 100 for polytechnics, 100 for colleges of education'"
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "UNIVERSITY",
+   "session": "2026/2027",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 150,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-national-pulse",
+   "evidence": "'150 for Universities/Nursing and 100 for Polytechnics/Colleges of Education'"
+  },
+  {
+   "institution": null,
+   "course": null,
+   "institutionType": "POLYTECHNIC",
+   "session": "2026/2027",
+   "kind": "NATIONAL_MINIMUM",
+   "scoreType": "UTME",
+   "value": 100,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-national-pulse",
+   "evidence": "'150 for Universities/Nursing and 100 for Polytechnics/Colleges of Education'"
+  },
+  {
+   "institution": "ABU",
+   "course": null,
+   "institutionType": null,
+   "session": "2024/2025",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "abu-putme-2024-notice",
+   "evidence": "Registrar's 2024 notice (repost): 'UTME Score of 180 and above' may register"
+  },
+  {
+   "institution": "ABU",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "abu-putme-2025-notice",
+   "evidence": "Registrar's notice (repost, 28-07-2025): 'Candidates with UTME Score of 180 and above'"
+  },
+  {
+   "institution": "ABU",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-inst-list-leadership",
+   "evidence": "JAMB 2026 policy meeting list: Ahmadu Bello University - 180"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "unilorin-portal-open-2025",
+   "evidence": "'UTME candidates must have scored at least 180 in the UTME examination' (28 Jul 2025)"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "jamb-2026-inst-list-leadership",
+   "evidence": "JAMB 2026 policy meeting list: University of Ilorin - 180"
+  },
+  {
+   "institution": "FUTA",
+   "course": null,
+   "institutionType": null,
+   "session": "2024/2025",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "futa-putme-2024-legit",
+   "evidence": "Candidates must have 'scored a minimum of 180 in the 2024 UTME'"
+  },
+  {
+   "institution": "FUTA",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "futa-putme-2025",
+   "evidence": "'Candidates who scored a minimum of 180 in the 2025 UTME' (23 Jul 2025)"
+  },
+  {
+   "institution": "FUTA",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": null,
+   "source": "futa-putme-2026-msg",
+   "evidence": "Blog page for 2026/2027: 'Minimum UTME score is 180' (blog source only)"
+  },
+  {
+   "institution": "CU",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "cu-notice-2025-msn",
+   "evidence": "Report of CU notice: applicants 'with JAMB scores below 200 are not eligible' (10 Sep 2025)"
+  },
+  {
+   "institution": "CU",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "cu-admissions-site",
+   "evidence": "Official FAQ: cut-off 'for this year's admission cycle into Covenant University is 200'; JAMB 2026 list also gives 200"
+  }
+ ],
+ "requirements": [
+  {
+   "institution": "ABU",
+   "course": "Medicine and Surgery",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "JAMB brochure remark: ABU requires Use of English, Physics, Chemistry and Biology",
+    "Number of O'level sittings not stated for ABU"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Brochure: 'ABU requires Five O level credit passes in English Language, Mathematics, Physics, Chemistry and Biology'"
+  },
+  {
+   "institution": "ABU",
+   "course": "Nursing Science",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Number of O'level sittings not stated for ABU"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Nursing remarks: ABU requires five O'level credits in Eng, Maths, Phy, Chem, Bio; UTME Use of English, Phy, Chem, Bio"
+  },
+  {
+   "institution": "ABU",
+   "course": "Pharmacy",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Number of O'level sittings not stated for ABU"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Pharmacy remarks: ABU requires five O'level credits in Eng, Maths, Bio, Chem, Phy; UTME Use of English, Biology, Chemistry and Physics"
+  },
+  {
+   "institution": "ABU",
+   "course": "Law",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GOV",
+      "CRS",
+      "IRS",
+      "HIS",
+      "ECO",
+      "GEO",
+      "FRE",
+      "ARA",
+      "HAU",
+      "YOR",
+      "IGB"
+     ],
+     "label": "any other two Arts or Social Science subjects"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "LIT",
+      "MTH"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "General Law requirement: five O'level credits to include English Language, Literature in English and Mathematics",
+    "ABU offers Law as LLB Civil Law"
+   ],
+   "source": "jamb-brochure-law",
+   "evidence": "Remark (xv): 'ABU requires Use of English, Literature in English and any other two Arts or Social Science subjects'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Medicine and Surgery",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "UNILORIN 2025/2026 screening instructions: only ONE SITTING O'level considered for MB;BS"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Brochure: 'ILORIN requires five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology at one sitting'; UTME Physics, Chemistry and Biology"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Nursing Science",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Department of Nursing Science (official page): the five credits incl. Mathematics and English must be at one sitting"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Brochure UTME subjects: 'ILORIN requires Physics, Chemistry and Biology'; O'level English, Maths, Physics, Chemistry, Biology"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Pharmacy",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 1,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "UNILORIN 2025/2026 screening instructions: only ONE SITTING O'level considered for Pharmacy (brochure remark says not more than two sittings; official university rule used)"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "Brochure: ILORIN requires credits in Eng, Maths, Phy, Chem, Bio; UTME 'Physics Chemistry and Biology'"
+  },
+  {
+   "institution": "UNILORIN",
+   "course": "Law",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GOV",
+      "CRS",
+      "IRS",
+      "HIS",
+      "ECO",
+      "GEO",
+      "FRE",
+      "ARA",
+      "HAU",
+      "YOR",
+      "IGB"
+     ],
+     "label": "Arts or Social Science subjects including Literature in English"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "LIT",
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "LIT",
+      "GOV",
+      "CRS",
+      "IRS",
+      "HIS",
+      "ECO",
+      "GEO",
+      "FRE",
+      "ARA",
+      "HAU",
+      "YOR",
+      "IGB",
+      "CIV",
+      "COM",
+      "ACC"
+     ],
+     "minGrade": "C6",
+     "label": "other Arts/Social Sciences/Commercial subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Programme listed as Common Law in the JAMB brochure"
+   ],
+   "source": "jamb-brochure-law",
+   "evidence": "Common Law remark: ILORIN accepts five O'level credits incl. English, Literature in English and Mathematics"
+  },
+  {
+   "institution": "FUTA",
+   "course": "Medicine and Surgery",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "PHY",
+      "CHM",
+      "BIO"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 5,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM",
+      "BIO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "General JAMB requirement; no FUTA-specific UTME remark found (FUTA remarks cover Direct Entry only)"
+   ],
+   "source": "jamb-brochure-med",
+   "evidence": "General: five SSC credits in English, Maths, Physics, Chemistry, Biology; UTME Physics, Chemistry and Biology"
+  },
+  {
+   "institution": "CU",
+   "course": "Computer Science",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "MTH",
+      "CHM",
+      "PHY"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 4,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "CMP"
+     ],
+     "minGrade": "C6",
+     "label": "any from Biology, Computer Science or Computer Studies"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: English, Mathematics, Chemistry and Physics; O'level adds Biology/Computer option"
+  },
+  {
+   "institution": "CU",
+   "course": "Accounting",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "MTH",
+      "ECO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GEO",
+      "GOV",
+      "ACC",
+      "COM"
+     ],
+     "label": "A social science or commercial subject"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "MTH",
+      "ECO"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GEO",
+      "GOV",
+      "ACC",
+      "BKP",
+      "COM",
+      "MKT"
+     ],
+     "minGrade": "C6",
+     "label": "two from Geography/Government or Commercial subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required",
+    "UTME subjects as the prospectus words them: Social Science (Geography or Government) or Commercial (Accounts, Book Keeping, Business Management, Business Studies, Commerce, Insurance, Marketing, Office Practice, Financial Accounting, Store Management, Typewriting)"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Mathematics, Economics, and any other from' Social Science or Commercial"
+  },
+  {
+   "institution": "CU",
+   "course": "Economics",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "MTH",
+      "ECO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GEO",
+      "GOV",
+      "ACC",
+      "COM"
+     ],
+     "label": "A social science or commercial subject"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "MTH",
+      "ECO"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GEO",
+      "GOV",
+      "ACC",
+      "BKP",
+      "COM",
+      "MKT"
+     ],
+     "minGrade": "C6",
+     "label": "two from Geography/Government or Commercial subjects"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required",
+    "UTME subjects as the prospectus words them: Social Science (Geography or Government) or Commercial (Accounts, Book Keeping, Business Management, Business Studies, Commerce, Insurance, Marketing, Office Practice, Financial Accounting)"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Mathematics, Economics, and any other Subject from' Social Science or Commercial"
+  },
+  {
+   "institution": "CU",
+   "course": "Mass Communication",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "CRS",
+      "ART",
+      "HIS",
+      "IGB",
+      "IRS",
+      "YOR",
+      "GEO",
+      "GOV",
+      "COM"
+     ],
+     "label": "Art (CRS, Civic Education, Fine Art, History, Igbo, Islamic Studies, Yoruba) or Social Science (Geography, Government) or Commerce"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "MTH",
+      "LIT"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "CRS",
+      "CIV",
+      "ART",
+      "HIS",
+      "IGB",
+      "IRS",
+      "MUS",
+      "YOR",
+      "GEO",
+      "GOV",
+      "COM"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Literature in English, and any other two from' Art/Social Science/Commerce"
+  },
+  {
+   "institution": "CU",
+   "course": "Electrical and Electronics Engineering",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "MTH",
+      "PHY",
+      "CHM"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 4,
+     "from": [
+      "ENG",
+      "MTH",
+      "CHM",
+      "PHY"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "CMP",
+      "FMT",
+      "TDR"
+     ],
+     "minGrade": "C6",
+     "label": "any of Applied Electricity, Basic Electronics, Biology, Computer Studies, Information Technology, Further Mathematics or Technical Drawing"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: English, Mathematics, Physics and Chemistry"
+  },
+  {
+   "institution": "CU",
+   "course": "Mechanical Engineering",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "MTH",
+      "PHY",
+      "CHM"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 4,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "FMT",
+      "TDR"
+     ],
+     "minGrade": "C6",
+     "label": "any of Auto Mechanics, Biology, Further Mathematics, Metal Works or Technical Drawing"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: English, Mathematics, Physics and Chemistry"
+  },
+  {
+   "institution": "CU",
+   "course": "Civil Engineering",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "MTH",
+      "PHY",
+      "CHM"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 4,
+     "from": [
+      "ENG",
+      "MTH",
+      "PHY",
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO",
+      "FMT",
+      "TDR"
+     ],
+     "minGrade": "C6",
+     "label": "any of Biology, Building Construction, Further Mathematics, Technical Drawing or woodwork"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: English, Mathematics, Physics and Chemistry"
+  },
+  {
+   "institution": "CU",
+   "course": "Microbiology",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 3,
+     "from": [
+      "BIO",
+      "PHY",
+      "CHM"
+     ]
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 4,
+     "from": [
+      "ENG",
+      "MTH",
+      "BIO",
+      "CHM"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "FDN",
+      "PHY"
+     ],
+     "minGrade": "C6",
+     "label": "any other from Food and Nutrition, Integrated Science, Nutrition Science or Physics"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Biology, Physics, and Chemistry'"
+  },
+  {
+   "institution": "CU",
+   "course": "Biochemistry",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "BIO",
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY",
+      "MTH"
+     ],
+     "label": "either Physics or Mathematics"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 2,
+     "from": [
+      "ENG",
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 3,
+     "from": [
+      "AGR",
+      "BIO",
+      "CHM",
+      "FDN",
+      "PHY"
+     ],
+     "minGrade": "C6",
+     "label": "three from Agricultural Science, Biology, Chemistry, Food and Nutrition, Health/General Science or Physics"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Biology, Chemistry either Physics or Mathematics'"
+  },
+  {
+   "institution": "CU",
+   "course": "Political Science",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "HIS"
+     ],
+     "label": "Civic Education, Government or History"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "CRS",
+      "LIT",
+      "ACC",
+      "COM",
+      "ECO",
+      "GEO"
+     ],
+     "label": "Art (CRS or Literature), Commercial (Accounting, Business Studies, Commerce), Social Science (Economics or Geography)"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 2,
+     "from": [
+      "ENG",
+      "MTH"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CIV",
+      "GOV",
+      "HIS"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "CRS",
+      "LIT",
+      "ACC",
+      "COM",
+      "ECO",
+      "GEO"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, (Civic Education, Government or History) and any other two from'"
+  },
+  {
+   "institution": "CU",
+   "course": "English",
+   "session": "2026/2027",
+   "minUtmeScore": null,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "CRS",
+      "GOV",
+      "ARA",
+      "ART",
+      "HIS",
+      "IGB",
+      "IRS",
+      "MUS",
+      "YOR",
+      "GEO",
+      "ECO"
+     ],
+     "label": "Two arts or social science subjects"
+    }
+   ],
+   "olevelRules": [
+    {
+     "pick": 3,
+     "from": [
+      "ENG",
+      "MTH",
+      "LIT"
+     ],
+     "minGrade": "C6"
+    },
+    {
+     "pick": 2,
+     "from": [
+      "ARA",
+      "CRS",
+      "CIV",
+      "ART",
+      "HIS",
+      "IGB",
+      "IRS",
+      "MUS",
+      "YOR",
+      "GEO",
+      "GOV"
+     ],
+     "minGrade": "C6"
+    }
+   ],
+   "olevelMinCredits": 5,
+   "olevelMaxSittings": 2,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "CU admissions FAQ: five credits incl. English and Mathematics at not more than two sittings; CUSAS screening required",
+    "UTME subjects as the prospectus words them: prospectus text: 'CRS and Government' / Art (Arabic, CRS, Civic Education, Fine Art, History, Igbo, Islamic Studies, Music or Yoruba) or Social Science (Geography or Economics)"
+   ],
+   "source": "cu-prospectus-2026",
+   "evidence": "UTME: 'English, Literature in English, CRS and Government' (layout ambiguous); O'level Eng, Maths, Lit + two Arts/Social"
+  }
+ ],
+ "gaps": [
+  "No departmental, merit, catchment or ELDS cut-offs found for ABU, UNILORIN, FUTA or CU for 2024/2025 or 2025/2026 on official sites; only blog estimates (e.g. Medicine 250+, Law 240), which conflict and were not recorded.",
+  "UNILORIN 2024/2025 minimum UTME score: the official 2024/2025 instructions PDF, Legit.ng and Pulse do not state it; only blogs say 180. Not recorded.",
+  "CU 2024/2025 minimum not found/verified. CU official FAQ gives 200 for 'this year's admission cycle' but the same page cites age as of 30 Sept 2025, so the cycle year is ambiguous; recorded as 2026/2027 (JAMB 2026 list also says 200). 2025/2026 value 200 comes from a blog report of a CU notice; some blogs say 180 for 2025/2026 (conflict, lower-tier).",
+  "FUTA: futa.edu.ng is behind a Cloudflare bot check, so no FUTA-official data was read. All FUTA figures come from news/blog reports. yearFounded, address and admission portal not recorded. JAMB 2026 list has an ambiguous 'Federal University of Technology - 160' entry that is not identified as Akure; not used.",
+  "FUTA Accounting/Economics: Legit.ng lists such departments under School of Logistics and Innovation Technology, but FUTA is not listed for these in the JAMB Social/Management brochure; not recorded. FUTA Nursing, Pharmacy, Law, Mass Communication, Political Science, Business Administration, English not found.",
+  "CU: Law not recorded as offered: College of Law groundbreaking was Feb 2026 and Law is absent from the 2026 prospectus programme list. CU Medicine, Nursing, Pharmacy not in the 2026 prospectus list.",
+  "CU Business Administration requirements not recorded: the prospectus lists 'Business Administration' but the subject table is headed 'B.Sc. in Business Management'.",
+  "JAMB brochure used for ABU/UNILORIN/FUTA requirements is a myschoolgist reproduction (OTHER) with no edition year printed; recorded as session 2026/2027 based on its Jan 2026 upload. jamb.gov.ng policy PDFs returned HTTP 503.",
+  "Requirements for Computer Science, Engineering, Social Science and Arts courses at ABU/UNILORIN/FUTA not recorded: the brochure remarks for those tables span many related programmes and could not be attributed to a course reliably.",
+  "UNILORIN Pharmacy sittings conflict: JAMB brochure remark says not more than two sittings; UNILORIN 2025/2026 and 2024/2025 screening instructions say one sitting only. Recorded 1 (official).",
+  "ABU 2025/2026 official bulletin is image-only; 180 threshold taken from a blog repost of the Registrar's notice. ABU aggregate formula not found.",
+  "ABU Electrical and Electronics Engineering mapped to 'B.Eng. Electrical Engineering' (ABU also runs Electronics & Telecommunications Engineering).",
+  "Left out the 2026/2027 college of education national minimum: reports conflict on whether NCE applicants still need a UTME score."
+ ]
+}

@@ -1,0 +1,1491 @@
+{
+ "batch": "B",
+ "sources": [
+  {
+   "key": "unn-mission",
+   "title": "Mission & Vision Statement - University of Nigeria",
+   "url": "https://www.unn.edu.ng/mission-vision-statement",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09",
+   "notes": "Founding/opening dates, campuses, list of 17 faculties, campus addresses."
+  },
+  {
+   "key": "unn-advert-2025",
+   "title": "Application for Advertised Courses/shopping for 2025/2026 Admissions (Office of the Registrar, Admissions)",
+   "url": "https://www.unn.edu.ng/wp-content/uploads/2025/10/2025-2026-ADVERT-SHOPPING-LIST-UPDATE-1.docx",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09",
+   "notes": "Word document signed by the Registrar (Dr. Mrs. C.N. Nnebedum). Lists departments by faculty with UTME subject combinations; application 20-24 Oct 2025; N10,000 fee."
+  },
+  {
+   "key": "unn-screening-2025-repost",
+   "title": "UNN announces 2025/2026 screening exercise (blog repost of Registrar's notice)",
+   "url": "https://olusolaogundeko.blogspot.com/2025/07/unn-announces-20252026-screening.html",
+   "sourceType": "OTHER",
+   "publisher": "Blog (olusolaogundeko.blogspot.com)",
+   "accessedAt": "2026-12-09",
+   "notes": "Third-party repost of the Registrar's 2025/2026 notice. The official page https://www.unn.edu.ng/?p=56388 redirected to the homepage when fetched."
+  },
+  {
+   "key": "unn-screening-2026",
+   "title": "2026/2027 Screening Exercise for Admission",
+   "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-registry-admissions",
+   "title": "Admissions Unit - UNN Registry",
+   "url": "https://registry.unn.edu.ng/admissions",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09",
+   "notes": "Undated general admissions description (says minimum UTME for Post-UTME has been 180 in the last three sessions; average of UTME and Post-UTME >= 200 normally required)."
+  },
+  {
+   "key": "unn-medicine-programmes",
+   "title": "Faculty Programmes - Faculty of Medical Sciences, UNN",
+   "url": "https://medicalsc.unn.edu.ng/?p=150",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-health",
+   "title": "Faculty of Health Sciences and Technology, UNN",
+   "url": "http://healthscs.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-pharmacy",
+   "title": "Faculty of Pharmaceutical Sciences, UNN",
+   "url": "http://pharmacy.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-law",
+   "title": "Faculty of Law, UNN",
+   "url": "http://law.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-physical",
+   "title": "Faculty of Physical Sciences, UNN",
+   "url": "http://physicalscs.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-busadmin",
+   "title": "Faculty of Business Administration, UNN",
+   "url": "http://businessadmin.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-social",
+   "title": "Faculty of Social Sciences, UNN",
+   "url": "http://socialscs.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-arts",
+   "title": "Faculty of Arts, UNN",
+   "url": "http://arts.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-engineering",
+   "title": "Faculty of Engineering, UNN",
+   "url": "http://engineering.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unn-fac-biological",
+   "title": "Faculty of Biological Sciences, UNN",
+   "url": "http://biologicalscs.unn.edu.ng",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Nigeria, Nsukka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-screening-2025",
+   "title": "2025/2026 Post-UTME & Direct Entry Screening Exercise",
+   "url": "https://unizik.edu.ng/2025-2026-post-utme-direct-entry-screening-exercise",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09",
+   "notes": "Dated 25 July 2025, signed by Mr. Victor I.O. Modebelu, Ag. Registrar. UTME pass marks by faculty/programme."
+  },
+  {
+   "key": "unizik-home",
+   "title": "Nnamdi Azikiwe University homepage",
+   "url": "https://unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-admissions",
+   "title": "Admissions - Nnamdi Azikiwe University",
+   "url": "https://unizik.edu.ng/admissions",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09",
+   "notes": "Generic O'Level rule: 5 credits at one sitting or 6 at two sittings incl. English and Mathematics. Page looks templated (see gaps)."
+  },
+  {
+   "key": "unizik-fac-medicine",
+   "title": "Faculty of Medicine, UNIZIK",
+   "url": "https://medicine.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-pharmacy",
+   "title": "Faculty of Pharmaceutical Sciences, UNIZIK",
+   "url": "https://pharmacy.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-law-llb",
+   "title": "Law (LL.B.) programme page, Faculty of Law, UNIZIK",
+   "url": "https://law.unizik.edu.ng/private-law/llb",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-cs-bsc",
+   "title": "B.Sc Computer Science programme page, Faculty of Physical Sciences, UNIZIK",
+   "url": "https://physicalsciences.unizik.edu.ng/computer-science/bsc-computer-science",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-management",
+   "title": "Faculty of Management Sciences, UNIZIK",
+   "url": "https://managementsciences.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-social",
+   "title": "Faculty of Social Sciences, UNIZIK",
+   "url": "https://socialsciences.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-engineering",
+   "title": "Faculty of Engineering, UNIZIK",
+   "url": "https://engineering.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-biosciences",
+   "title": "Faculty of Bio-Sciences, UNIZIK",
+   "url": "https://biosciences.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-fac-arts",
+   "title": "Faculty of Arts, UNIZIK",
+   "url": "https://arts.unizik.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "Nnamdi Azikiwe University, Awka",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "unizik-cutoff-2026-legit",
+   "title": "UNIZIK finally announces 2026/2027 UTME cut-off mark for admission, releases screening guidelines",
+   "url": "https://www.legit.ng/people/1711906-unizik-finally-announces-20262027-utme-cut-mark-admission-releases-screening-guidelines/",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 27 May 2026; reports a release signed by Registrar Dr Chinenye Gloria Okeke."
+  },
+  {
+   "key": "unizik-formula-2025-blog",
+   "title": "Nnamdi Azikiwe University Awka Unveils 2025/2026 Post-UTME Admission Screening Formula",
+   "url": "https://myschoolnews.ng/nnamdi-azikiwe-university-awka-unveils-20252026-post-utme-admission-screening-formula",
+   "sourceType": "OTHER",
+   "publisher": "MySchoolNews",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog, 30 Aug 2025. Formula as printed is ambiguous; not found on unizik.edu.ng."
+  },
+  {
+   "key": "uniben-courses-legit",
+   "title": "University of Benin courses, admission requirements and how to apply",
+   "url": "https://www.legit.ng/education/1684706-university-benin-courses-admission-requirements-how-apply",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 2 Dec 2025. Used because uniben.edu and its faculty subdomains returned HTTP 403 to automated fetches."
+  },
+  {
+   "key": "uniben-putme-2025-studyplace",
+   "title": "UNIBEN Post-UTME / Direct Entry Screening Exercise - 2025/2026 Admission",
+   "url": "https://studyplace.ng/?p=3708",
+   "sourceType": "OTHER",
+   "publisher": "StudyPlace.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog, 4 Aug 2025; summarises the UNIBEN notice but does not reproduce it or name a signatory."
+  },
+  {
+   "key": "uniben-results-2025-legit",
+   "title": "UNIBEN Post-UTME Results Released as Admission Process Begins",
+   "url": "https://www.legit.ng/education/1673343-uniben-post-utme-results-released-admission-process-begins",
+   "sourceType": "NEWS",
+   "publisher": "Legit.ng",
+   "accessedAt": "2026-12-09",
+   "notes": "Published 9 Sep 2025; quotes UNIBEN PRO Dr Benedicta Ehanire via NAN."
+  },
+  {
+   "key": "uniben-putme-2026-blog",
+   "title": "University of Benin Announces 2026/2027 Post-UTME and Direct Entry Screening Exercise",
+   "url": "https://myschoolnews.ng/university-of-benin-announces-20262027-post-utme-and-direct-entry-screening-exercise",
+   "sourceType": "OTHER",
+   "publisher": "MySchoolNews",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog, 2 Jun 2026; no named signatory."
+  },
+  {
+   "key": "uniport-home",
+   "title": "University of Port Harcourt homepage",
+   "url": "https://www.uniport.edu.ng/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-supp-2026",
+   "title": "Advertisement for Supplementary Admission for 2026/2027 Academic Session",
+   "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-supplimentary-admission-for-2026-2027-academic-session/",
+   "sourceType": "OFFICIAL_ANNOUNCEMENT",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09",
+   "notes": "Signed by Registrar Mrs. Gloria O. Chindah, PhD; applications close 28 Aug 2026."
+  },
+  {
+   "key": "uniport-advert-2025-repost",
+   "title": "University of Port Harcourt, Choba, Nigeria 2025/2026 Direct Entry and Post-UTME Admission",
+   "url": "https://medicalworldnigeria.com/post/University-of-Port-Harcourt-Choba-Nigeria-20252026-Direct-Entry-and-Post-UTME-Admission?pid=75335",
+   "sourceType": "OTHER",
+   "publisher": "Medical World Nigeria",
+   "accessedAt": "2026-12-09",
+   "notes": "Third-party repost (14 Jul 2025) of the Registrar's notice signed by Mrs. Gloria O. Chindah PhD. Official copy not found on uniport.edu.ng."
+  },
+  {
+   "key": "uniport-putme-cutoff-2025-blog",
+   "title": "UNIPORT Post UTME Cut Off Mark for 2025/2026 Admission",
+   "url": "https://myschoolgist.com/ng/uniport-post-utme-cut-off-mark",
+   "sourceType": "OTHER",
+   "publisher": "MySchoolGist",
+   "accessedAt": "2026-12-09",
+   "notes": "Blog, 2 Sep 2025; reports decision of the Committee of Provost and Deans at an emergency meeting on 28 Aug 2025."
+  },
+  {
+   "key": "uniport-de-medicine-2017-blog",
+   "title": "UNIPORT Approves Guidelines For Direct Entry Into Medicine, Dentistry",
+   "url": "https://myschoolgist.com/news/uniport-approves-guidelines-for-direct-entry-into-medicine-dentistry/",
+   "sourceType": "OTHER",
+   "publisher": "MySchoolGist",
+   "accessedAt": "2026-12-09",
+   "notes": "Feb 2017 report of UNIPORT Senate decision on DE into MB.BS and BDS; used only to confirm the MBBS degree exists."
+  },
+  {
+   "key": "uniport-fac-clinical",
+   "title": "Faculty of Clinical Sciences, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-clinical-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-pharmacy",
+   "title": "Faculty of Pharmaceutical Sciences, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-pharmaceutical-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-law",
+   "title": "Faculty of Law, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-law/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-computing",
+   "title": "Faculty of Computing, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-computing/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-management",
+   "title": "Faculty of Management Sciences, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-management-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-social",
+   "title": "Faculty of Social Sciences, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-social-sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-engineering",
+   "title": "Faculty of Engineering, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-engineering/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-science",
+   "title": "Faculty of Science, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/sciences/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  },
+  {
+   "key": "uniport-fac-humanities",
+   "title": "Faculty of Humanities, UNIPORT",
+   "url": "https://www.uniport.edu.ng/faculty/faculty-of-humanities/",
+   "sourceType": "OFFICIAL_WEBSITE",
+   "publisher": "University of Port Harcourt",
+   "accessedAt": "2026-12-09"
+  }
+ ],
+ "institutions": [
+  {
+   "name": "University of Nigeria, Nsukka",
+   "shortName": "UNN",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Enugu",
+   "city": "Nsukka",
+   "website": "https://www.unn.edu.ng",
+   "admissionPortal": "https://unnportal.unn.edu.ng",
+   "yearFounded": 1960,
+   "description": "Federal university founded by Nnamdi Azikiwe and formally opened on 7 October 1960. It has campuses at Nsukka, Enugu and Ituku-Ozalla in Enugu State and 17 faculties.",
+   "address": "UNN Main campus, Nsukka Road, Ihe Nsukka 410001, Nsukka, Enugu State, Nigeria",
+   "email": null,
+   "phone": null,
+   "source": "unn-mission",
+   "evidence": "Mission page: 'Founded by Nnamdi Azikiwe in 1955 and formally opened on 7 October 1960'; lists 17 faculties and three Enugu State campuses. yearFounded uses the 1960 opening (establishing law passed 18 May 1955).",
+   "notes": "2025/2026: Registrar's notice (blog repost, unn-screening-2025-repost) invited first-choice 2025 UTME candidates scoring 160+; registration 14 Jul - 15 Aug 2025 (later extended), N2,000 via Remita; online registration with O'Level upload; DE candidates also register (A'Level verified by NIPEDS); minimum age 16 by 30 Sep 2025. Advert/shopping (Oct 20-24, 2025; N10,000) open to non-admitted candidates with 160+ UTME and 160+ in Screening (unn-advert-2025). 2026/2027 (official): first-choice 2026 UTME 160+, registration 15 Jul - 5 Aug 2026, application fee N2,000 + processing fee N3,300 via Remita, O'Level must be uploaded to JAMB CAPS and UNN portal. Registry page (undated) says UNN normally considers only candidates whose average of UTME and Post-UTME is 200 or above. Aggregate formula not published on pages opened."
+  },
+  {
+   "name": "University of Benin",
+   "shortName": "UNIBEN",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Edo",
+   "city": "Benin City",
+   "website": "https://uniben.edu",
+   "admissionPortal": null,
+   "yearFounded": 1970,
+   "description": "Federal university in Benin City, Edo State, formerly the Midwest Institute of Technology, with campuses at Ugbowo (Benin City) and Ekehuan. It has a teaching hospital (UBTH).",
+   "address": null,
+   "email": null,
+   "phone": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng (2 Dec 2025): university 'was founded on 23rd November 1970', formerly Midwest Institute of Technology; Benin City and Ekehuan campuses. Official site blocked automated fetches (HTTP 403).",
+   "notes": "2025/2026 (blog, uniben-putme-2025-studyplace): first-choice candidates with 200+ in 2025 UTME; N2,000 via Remita; portal opened 4 Aug 2025, deadline 22 Aug 2025 (later extended); in-person CBT 1-6 Sep 2025 at Ugbowo campus, grouped by faculty. Results (Legit.ng, 9 Sep 2025): PRO Dr Benedicta Ehanire said candidates scoring 50% and above in the screening are eligible for consideration. 2026/2027 (blog, uniben-putme-2026-blog): 200+ UTME, first choice; N2,000; applications 5 Jun - 3 Jul 2026; CBT 27 Jul - 1 Aug 2026 at Ugbowo. O'Level (Legit.ng): five credits incl. English and Mathematics in no more than two sittings; MBBS five credits at one sitting. Admission portal reported by blogs as uniben.waeup.org but its TLS certificate did not match when fetched, so left null."
+  },
+  {
+   "name": "University of Port Harcourt",
+   "shortName": "UNIPORT",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Rivers",
+   "city": "Choba, Port Harcourt",
+   "website": "https://www.uniport.edu.ng",
+   "admissionPortal": "https://utmedetails.uniport.edu.ng",
+   "yearFounded": 1975,
+   "description": "Federal university at Choba, Port Harcourt, Rivers State, established in 1975. It has 16 faculties and schools, including Computing, Clinical Sciences and Communication & Media Studies.",
+   "address": "University of Port Harcourt, East/West Road, PMB 5323, Choba, Rivers State, Nigeria",
+   "email": "registrar@uniport.edu.ng",
+   "phone": null,
+   "source": "uniport-home",
+   "evidence": "Homepage gives 1975, the East/West Road PMB 5323 Choba address and registrar@uniport.edu.ng; faculties page lists 16 faculties/schools. Phone omitted because the homepage shows two conflicting numbers.",
+   "notes": "2025/2026 (Registrar's notice as reposted by Medical World Nigeria): first-choice 2025 UTME candidates with 150+; N2,000 via Remita; Post-UTME registration 11-18 Jul 2025 at utmedetails.uniport.edu.ng (blogs report later extension to 14 Aug 2025); in-person screening at designated venue; minimum age 16. Committee of Provost and Deans (28 Aug 2025, per MySchoolGist) fixed 120 as minimum Post-UTME score for 2025/2026. 2026/2027 supplementary admission (official): first-choice screened candidates with UTME 160+ and Post-UTME 112+, five relevant O'Level credits, close 28 Aug 2026. 2026 Post-UTME mop-up held 27 Jul 2026 (official schedule). Post-UTME maximum score not stated on any page opened."
+  },
+  {
+   "name": "Nnamdi Azikiwe University, Awka",
+   "shortName": "UNIZIK",
+   "type": "UNIVERSITY",
+   "ownership": "FEDERAL",
+   "state": "Anambra",
+   "city": "Awka",
+   "website": "https://unizik.edu.ng",
+   "admissionPortal": "https://apply.unizik.edu.ng",
+   "yearFounded": 1992,
+   "description": "Federal university with its main campus in Awka, Anambra State, established by Decree No. 34 of 1991. It has 19 faculties, including separate faculties of Nursing Sciences and Medical Laboratory Science.",
+   "address": null,
+   "email": null,
+   "phone": null,
+   "source": "unizik-home",
+   "evidence": "Homepage footer lists 19 faculties and gives 1992 'established by Decree No. 34 of 1991'; only 'Main Campus, Awka' given as address. Portal apply.unizik.edu.ng is named in the 2025/2026 screening notice.",
+   "notes": "2025/2026 (official notice, 25 Jul 2025): UTME pass marks 200 / 180 / 160 by programme group (see cutoffs); 150 for all affiliate institutions; first-choice UNIZIK/affiliate candidates who meet the pass mark are eligible, others must change institution at a JAMB CBT centre by 9 Aug 2025; N2,000; registration 28 Jul - 16 Aug 2025; O'Level must be uploaded to the portal and JAMB CAPS by 16 Aug 2025; screening format not stated. A blog (unizik-formula-2025-blog) reports a 2025/2026 formula of UTME 70% + O'Level 30% (best four subjects incl. English; A1=90 ... C6=50; +10 bonus for one sitting) - not verified on unizik.edu.ng. 2026/2027 (Legit.ng, citing Registrar Dr Chinenye Gloria Okeke): UTME cut-off 160, N2,000, registration 27 May - 21 Jun 2026. Current admissions page says 5 O'Level credits at one sitting or 6 at two sittings, incl. English and Mathematics."
+  }
+ ],
+ "offerings": [
+  {
+   "institution": "UNN",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery (MB;BS)",
+   "faculty": "Faculty of Medical Sciences (College of Medicine)",
+   "department": null,
+   "source": "unn-medicine-programmes",
+   "evidence": "Undergraduate programme 'leads to the award of MB;BS'; 6-year UTME route (90%) and 5-year direct entry (10%)."
+  },
+  {
+   "institution": "UNN",
+   "course": "Nursing Science",
+   "localName": "Nursing Science",
+   "faculty": "Faculty of Health Sciences and Technology",
+   "department": "Nursing Science",
+   "source": "unn-fac-health",
+   "evidence": "Faculty site lists Nursing Science among its five departments."
+  },
+  {
+   "institution": "UNN",
+   "course": "Pharmacy",
+   "localName": "Pharmacy (B.Pharm; Pharm.D newly approved)",
+   "faculty": "Faculty of Pharmaceutical Sciences",
+   "department": null,
+   "source": "unn-fac-pharmacy",
+   "evidence": "Faculty has produced 'more than 4,000 pharmacy (B.Pharm) graduates'; Pharm.D recently given NUC approval."
+  },
+  {
+   "institution": "UNN",
+   "course": "Law",
+   "localName": "Law",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "unn-fac-law",
+   "evidence": "Faculty of Law site (Enugu campus) says it offers undergraduate and postgraduate courses; seven law departments listed. LL.B not named explicitly on the page."
+  },
+  {
+   "institution": "UNN",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Physical Sciences",
+   "department": "Computer Science",
+   "source": "unn-fac-physical",
+   "evidence": "Faculty history lists 'Department of Computer Science' among seven departments."
+  },
+  {
+   "institution": "UNN",
+   "course": "Accounting",
+   "localName": "Accountancy",
+   "faculty": "Faculty of Business Administration",
+   "department": "Accountancy",
+   "source": "unn-fac-busadmin",
+   "evidence": "Departments menu: Accountancy, Marketing, Banking & Finance, Management."
+  },
+  {
+   "institution": "UNN",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Economics",
+   "source": "unn-fac-social",
+   "evidence": "Faculty of Social Sciences lists Economics among nine departments; also in 2025/2026 advert list."
+  },
+  {
+   "institution": "UNN",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "Faculty of Arts",
+   "department": "Mass Communication",
+   "source": "unn-fac-arts",
+   "evidence": "Faculty of Arts lists Mass Communication among nine departments."
+  },
+  {
+   "institution": "UNN",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Electrical Engineering",
+   "source": "unn-fac-engineering",
+   "evidence": "Engineering lists Electrical Engineering and a separate Electronic & Computer Engineering department."
+  },
+  {
+   "institution": "UNN",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Mechanical Engineering",
+   "source": "unn-fac-engineering",
+   "evidence": "Mechanical Engineering listed among nine engineering departments."
+  },
+  {
+   "institution": "UNN",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Civil Engineering",
+   "source": "unn-fac-engineering",
+   "evidence": "Civil Engineering listed among nine engineering departments; also in 2025/2026 advert list."
+  },
+  {
+   "institution": "UNN",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Biological Sciences",
+   "department": "Microbiology",
+   "source": "unn-fac-biological",
+   "evidence": "Biological Sciences lists Biochemistry, Microbiology, Plant Science & Biotechnology, Genetics & Biotechnology, Zoology."
+  },
+  {
+   "institution": "UNN",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Faculty of Biological Sciences",
+   "department": "Biochemistry",
+   "source": "unn-fac-biological",
+   "evidence": "Biochemistry listed among five departments of the faculty."
+  },
+  {
+   "institution": "UNN",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Political Science",
+   "source": "unn-fac-social",
+   "evidence": "Political Science listed among Social Sciences departments."
+  },
+  {
+   "institution": "UNN",
+   "course": "Business Administration",
+   "localName": "Business Management",
+   "faculty": "Faculty of Business Administration",
+   "department": "Management",
+   "source": "unn-advert-2025",
+   "evidence": "2025/2026 advert list: 'BUSINESS MANAGEMENT' under Faculty of Business Administration; faculty site lists department of Management."
+  },
+  {
+   "institution": "UNN",
+   "course": "English",
+   "localName": "English and Literary Studies",
+   "faculty": "Faculty of Arts",
+   "department": "English & Literary Studies",
+   "source": "unn-fac-arts",
+   "evidence": "Faculty of Arts lists English & Literary Studies."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery",
+   "faculty": "Faculty of Medicine",
+   "department": "Medicine and Surgery",
+   "source": "unizik-fac-medicine",
+   "evidence": "Faculty of Medicine site lists a 'Medicine and Surgery' department; 2025/2026 screening notice puts MEDICINE in the 200 pass-mark group. Degree name (MBBS) not shown on the faculty page."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Nursing Science",
+   "localName": "Nursing Sciences",
+   "faculty": "Faculty of Nursing Sciences",
+   "department": null,
+   "source": "unizik-screening-2025",
+   "evidence": "2025/2026 notice lists 'Nursing Sciences' in the 200 pass-mark group; homepage lists a Faculty of Nursing Sciences (nursing.unizik.edu.ng)."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Pharmacy",
+   "localName": "Pharmacy (Pharm.D)",
+   "faculty": "Faculty of Pharmaceutical Sciences",
+   "department": "Pharmacy/Pharm D",
+   "source": "unizik-fac-pharmacy",
+   "evidence": "Department list includes 'Pharmacy/Pharm D'; 2025/2026 notice lists Pharmacy under Pharmaceutical Sciences (200 pass mark)."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Law",
+   "localName": "Law (LL.B.)",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "unizik-law-llb",
+   "evidence": "Programme page: Degree LL.B., Duration 5 Years, Full-time."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Computer Science",
+   "localName": "B.Sc Computer Science",
+   "faculty": "Faculty of Physical Sciences",
+   "department": "Computer Science",
+   "source": "unizik-cs-bsc",
+   "evidence": "Programme page: Degree B.Sc., Duration 4 Years."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Accounting",
+   "localName": "Accountancy",
+   "faculty": "Faculty of Management Sciences",
+   "department": "Accounting",
+   "source": "unizik-fac-management",
+   "evidence": "Faculty lists department 'Accounting'; 2025/2026 notice calls the programme 'Accountancy' (180 group)."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Economics",
+   "source": "unizik-fac-social",
+   "evidence": "Social Sciences lists Economics; in 180 group of 2025/2026 notice."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Mass Communication",
+   "localName": "Mass Communication",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Mass Communication",
+   "source": "unizik-screening-2025",
+   "evidence": "2025/2026 notice lists Mass Communication under Social Sciences (180). Arts faculty site also lists it, and a new Faculty of Communication and Media Studies exists."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical & Electronic Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Electrical & Electronic Engineering",
+   "source": "unizik-fac-engineering",
+   "evidence": "Engineering faculty lists 'Electrical & Electronic Engineering'; 2025/2026 notice lists Electrical and Electronics separately (180 group)."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Mechanical Engineering",
+   "source": "unizik-fac-engineering",
+   "evidence": "Mechanical Engineering listed among six departments."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Civil Engineering",
+   "localName": "Civil Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Civil Engineering",
+   "source": "unizik-fac-engineering",
+   "evidence": "Civil Engineering listed among six departments."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Microbiology",
+   "localName": "Applied Microbiology and Brewing",
+   "faculty": "Faculty of Bio-Sciences",
+   "department": "Applied Microbiology and Brewing",
+   "source": "unizik-fac-biosciences",
+   "evidence": "Bio-Sciences lists 'Applied Microbiology and Brewing'; notice calls it Applied Microbiology (180)."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Biochemistry",
+   "localName": "Applied Biochemistry",
+   "faculty": "Faculty of Bio-Sciences",
+   "department": "Applied Biochemistry",
+   "source": "unizik-fac-biosciences",
+   "evidence": "Bio-Sciences lists 'Applied Biochemistry'."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Political Science",
+   "localName": "Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Political Science",
+   "source": "unizik-fac-social",
+   "evidence": "Social Sciences lists Political Science."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "Business Administration",
+   "localName": "Business Administration",
+   "faculty": "Faculty of Management Sciences",
+   "department": "Business Administration",
+   "source": "unizik-fac-management",
+   "evidence": "Management Sciences lists Business Administration."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": "English",
+   "localName": "English Language & Literature",
+   "faculty": "Faculty of Arts",
+   "department": "English & Literary Studies",
+   "source": "unizik-fac-arts",
+   "evidence": "Arts lists English & Literary Studies (programme 'English Language & Literature'); notice lists 'English Language' (180)."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Medicine and Surgery",
+   "localName": "Medicine and Surgery (MB.BS)",
+   "faculty": "Faculty of Clinical Sciences (College of Health Sciences)",
+   "department": "Medicine",
+   "source": "uniport-fac-clinical",
+   "evidence": "Clinical Sciences lists Medicine, Surgery etc. at 6 years; MB.BS degree confirmed only by a 2017 report of a Senate decision on DE into MB.BS (uniport-de-medicine-2017-blog)."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Nursing Science",
+   "localName": "Nursing Science",
+   "faculty": "Faculty of Clinical Sciences",
+   "department": "Nursing Science",
+   "source": "uniport-fac-clinical",
+   "evidence": "Nursing Science listed among Clinical Sciences departments (page shows 6 years for all departments)."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Pharmacy",
+   "localName": "Bachelor of Pharmacy (B.Pharm.)",
+   "faculty": "Faculty of Pharmaceutical Sciences",
+   "department": null,
+   "source": "uniport-fac-pharmacy",
+   "evidence": "Page: candidates 'proceed to the Degree of Bachelor of Pharmacy (B. Pharm.)', five years."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Law",
+   "localName": "Bachelor of Law (LL.B)",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "uniport-fac-law",
+   "evidence": "Faculty 'runs regular undergraduate programs in law leading to the award of Bachelor of Law degree (LL.B)'."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Computer Science",
+   "localName": "Computer Science",
+   "faculty": "Faculty of Computing",
+   "department": "Computer Science",
+   "source": "uniport-fac-computing",
+   "evidence": "Faculty of Computing lists Department of Computer Science (4 years)."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Accounting",
+   "localName": "Accounting",
+   "faculty": "Faculty of Management Sciences",
+   "department": "Accounting",
+   "source": "uniport-fac-management",
+   "evidence": "Department of Accounting (4 years) listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Economics",
+   "localName": "Economics",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Economics",
+   "source": "uniport-fac-social",
+   "evidence": "Department of Economics (4 years) listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "Electrical/Electronics Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Electrical/Electronics Engineering",
+   "source": "uniport-fac-engineering",
+   "evidence": "Department of Electrical/Electronics Engineering listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Mechanical Engineering",
+   "localName": "Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Mechanical Engineering",
+   "source": "uniport-fac-engineering",
+   "evidence": "Department of Mechanical Engineering listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Civil Engineering",
+   "localName": "Civil and Environmental Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": "Civil and Environmental Engineering",
+   "source": "uniport-fac-engineering",
+   "evidence": "Department of Civil and Environmental Engineering listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Microbiology",
+   "localName": "Microbiology",
+   "faculty": "Faculty of Science",
+   "department": "Microbiology",
+   "source": "uniport-fac-science",
+   "evidence": "Department of Microbiology (4 years) listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Biochemistry",
+   "localName": "Biochemistry",
+   "faculty": "Faculty of Science",
+   "department": "Biochemistry",
+   "source": "uniport-fac-science",
+   "evidence": "Department of Biochemistry (4 years) listed."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "Political Science",
+   "localName": "Political & Administrative Studies",
+   "faculty": "Faculty of Social Sciences",
+   "department": "Political & Administrative Studies",
+   "source": "uniport-fac-social",
+   "evidence": "No department named Political Science; closest is Department of Political & Administrative Studies (4 years). Mapping is an assumption - see gaps."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": "English",
+   "localName": "English Studies",
+   "faculty": "Faculty of Humanities",
+   "department": "English Studies",
+   "source": "uniport-fac-humanities",
+   "evidence": "Department of English Studies (four years) listed."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Medicine and Surgery",
+   "localName": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+   "faculty": "School of Medicine",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists MBBS under the School of Medical Sciences/Medicine."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Nursing Science",
+   "localName": "B.Sc. Nursing Science",
+   "faculty": "Faculty of Basic Medical Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Nursing Science under Basic Medical Sciences."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Pharmacy",
+   "localName": "Doctor of Pharmacy (Pharm.D.)",
+   "faculty": "Faculty of Pharmacy",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists 'Bachelor of Pharmacy (Pharm.D.)' under Faculty of Pharmacy."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Law",
+   "localName": "Bachelor of Laws (LL.B.)",
+   "faculty": "Faculty of Law",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists LL.B. under Faculty of Law."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Computer Science",
+   "localName": "B.Sc. Computer Science",
+   "faculty": "Faculty of Physical Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Computer Science (also mentions a Faculty of Computing); faculty placement not confirmed officially."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Accounting",
+   "localName": "B.Sc. Accounting",
+   "faculty": "Faculty of Management Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Accounting under Management Sciences."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Business Administration",
+   "localName": "B.Sc. Business Administration",
+   "faculty": "Faculty of Management Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Business Administration under Management Sciences."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Mass Communication",
+   "localName": "B.A. Mass Communication",
+   "faculty": "Faculty of Arts",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.A. Mass Communication under Faculty of Arts."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "English",
+   "localName": "B.A. English and Literature",
+   "faculty": "Faculty of Arts",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.A. English and Literature under Faculty of Arts."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Electrical and Electronics Engineering",
+   "localName": "B.Eng. Electrical/Electronic Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Eng. Electrical/Electronic Engineering."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Mechanical Engineering",
+   "localName": "B.Eng. Mechanical Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Eng. Mechanical Engineering."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Civil Engineering",
+   "localName": "B.Eng. Civil Engineering",
+   "faculty": "Faculty of Engineering",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Eng. Civil Engineering."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Microbiology",
+   "localName": "B.Sc. Microbiology",
+   "faculty": "Faculty of Life Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Microbiology under Life Sciences."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": "Biochemistry",
+   "localName": "B.Sc. Biochemistry",
+   "faculty": "Faculty of Life Sciences",
+   "department": null,
+   "source": "uniben-courses-legit",
+   "evidence": "Legit.ng lists B.Sc. Biochemistry under Life Sciences."
+  }
+ ],
+ "cutoffs": [
+  {
+   "institution": "UNN",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 160,
+   "maxScore": 400,
+   "label": null,
+   "source": "unn-advert-2025",
+   "evidence": "Official advert doc: candidates with 'aggregate score of 160 and above in UTME'; Registrar's July 2025 notice (blog repost) also says 160 and above."
+  },
+  {
+   "institution": "UNN",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 160,
+   "maxScore": 400,
+   "label": null,
+   "source": "unn-screening-2026",
+   "evidence": "Official notice invites first-choice 2026 UTME candidates who scored 160 and above."
+  },
+  {
+   "institution": "UNIZIK",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": "Programmes with a 200 minimum",
+   "source": "unizik-screening-2025",
+   "evidence": "Heading 'Faculties/Programmes With PASS Mark of 200' lists these faculties/programmes.",
+   "publicNote": "Applies to: Law; Medical Laboratory Science; Medicine; Health Science & Technology (Environmental Health, Human Nutrition & Dietetics, Medical Rehabilitation/Physiotherapy, Nursing Sciences, Radiography); Pharmaceutical Sciences (Pharmacy, Forensic Science)"
+  },
+  {
+   "institution": "UNIZIK",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 180,
+   "maxScore": 400,
+   "label": "Programmes with a 180 minimum",
+   "source": "unizik-screening-2025",
+   "evidence": "Programmes listed under the 180 UTME pass-mark group in the 25 Jul 2025 notice.",
+   "publicNote": "Applies to: Arts (incl. English Language); Engineering (incl. Civil, Electrical, Electronics, Mechanical, Computer); Social Sciences (Economics, Mass Communication, Political Science, Psychology, Sociology); Applied Biochemistry; Applied Microbiology; Management Sciences (Accountancy, Business Administration, Public Administration); Physical Sciences (Computer Science, Cyber Security, IT, Software Engineering); Anatomy; Physiology"
+  },
+  {
+   "institution": "UNIZIK",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 160,
+   "maxScore": 400,
+   "label": "Programmes with a 160 minimum",
+   "source": "unizik-screening-2025",
+   "evidence": "Programmes listed under the 160 UTME pass-mark group in the 25 Jul 2025 notice.",
+   "publicNote": "Applies to: Agriculture; Environmental Sciences; Education; Technology & Vocational Education; some Arts, Bio-Sciences, Engineering, Management and Physical Sciences programmes (e.g. Igbo, Music, Botany, Zoology, Banking & Finance, Marketing, Mathematics, Physics, Statistics)"
+  },
+  {
+   "institution": "UNIZIK",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 160,
+   "maxScore": 400,
+   "label": null,
+   "source": "unizik-cutoff-2026-legit",
+   "evidence": "Legit.ng (27 May 2026): UNIZIK 2026/2027 UTME cut-off is 160, per Registrar's release; no per-programme breakdown given."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "uniben-putme-2025-studyplace",
+   "evidence": "Blog summary of 2025/2026 PUTME/DE: UTME candidates needed 200 or above with UNIBEN as first choice. Legit.ng courses guide also gives 200 as the general minimum."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "POST_UTME",
+   "value": 50,
+   "maxScore": 100,
+   "label": "Minimum screening score (50%) to be considered for admission",
+   "source": "uniben-results-2025-legit",
+   "evidence": "PRO Benedicta Ehanire: candidates who scored 50 per cent and above in the screening are eligible for consideration."
+  },
+  {
+   "institution": "UNIBEN",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 200,
+   "maxScore": 400,
+   "label": null,
+   "source": "uniben-putme-2026-blog",
+   "evidence": "Blog (2 Jun 2026): eligibility is a JAMB UTME score of 200 or above with UNIBEN as first choice."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": null,
+   "institutionType": null,
+   "session": "2025/2026",
+   "kind": "INSTITUTION_MINIMUM",
+   "scoreType": "UTME",
+   "value": 150,
+   "maxScore": 400,
+   "label": null,
+   "source": "uniport-advert-2025-repost",
+   "evidence": "Reposted Registrar's notice: first-choice 2025 UTME candidates who scored at least 150 may apply for Post-UTME."
+  },
+  {
+   "institution": "UNIPORT",
+   "course": null,
+   "institutionType": null,
+   "session": "2026/2027",
+   "kind": "SUPPLEMENTARY",
+   "scoreType": "UTME",
+   "value": 160,
+   "maxScore": 400,
+   "label": "Supplementary admission",
+   "source": "uniport-supp-2026",
+   "evidence": "Official supplementary advert requires at least 160 in UTME (page text says '2025 UTME', likely a typo for 2026) plus correct subject combination."
+  }
+ ],
+ "requirements": [
+  {
+   "institution": "UNN",
+   "course": "Microbiology",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY",
+      "MTH"
+     ],
+     "label": "either Physics or Mathematics"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "UTME combination taken from UNN 2025/2026 advertised-courses list; O'Level subjects not stated there"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: MICROBIOLOGY - 'ENG, BIO, CHM & EIGHER PHYS OR MATHS'."
+  },
+  {
+   "institution": "UNN",
+   "course": "Biochemistry",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "BIO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY",
+      "MTH"
+     ],
+     "label": "Physics or Mathematics"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "The advert list names only three UTME subjects for Biochemistry; the fourth subject is not stated",
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: BIOCHEMISTRY - 'ENG, BIO, PHYS OR MATHS'."
+  },
+  {
+   "institution": "UNN",
+   "course": "Civil Engineering",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "PHY"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "CHM"
+     ]
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: CIVIL ENGINEERING - 'ENG, MATH, PHYS & CHEM.'"
+  },
+  {
+   "institution": "UNN",
+   "course": "Economics",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "ECO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "HIS",
+      "GEO",
+      "LIT",
+      "FRE",
+      "CRS",
+      "IRS"
+     ],
+     "label": "any 1 of Gov/History, Geography, Literature, French, CRK/IRK"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: ECONOMICS - 'ENG, ECO, MTHS & ANY 1 OF GOV/HISTORY, GEO, ENGL. LITERATURE, FRENCH & CRK/IRK'."
+  },
+  {
+   "institution": "UNN",
+   "course": "Political Science",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "ECO",
+      "HIS",
+      "LIT",
+      "GEO",
+      "CRS",
+      "IRS",
+      "FRE",
+      "IGB",
+      "COM",
+      "ACC"
+     ],
+     "label": "2 other Arts or Social Science subjects"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: POLITICAL SCIENCE - 'ENG, GOV & 2 OTHER ARTS OR SOCIAL SC SUBJECTS'."
+  },
+  {
+   "institution": "UNN",
+   "course": "Business Administration",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "MTH"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "ECO"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "GOV",
+      "GEO",
+      "COM",
+      "ACC",
+      "HIS",
+      "CRS",
+      "IRS",
+      "LIT"
+     ],
+     "label": "any other Social Science subject"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Applies to UNN's Business Management programme",
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: BUSINESS MANAGEMENT - 'ENG, MATH, ECON & ANY OTHER SOCIAL SC SUBJECTS'."
+  },
+  {
+   "institution": "UNN",
+   "course": "English",
+   "session": "2025/2026",
+   "minUtmeScore": 160,
+   "utmeRules": [
+    {
+     "pick": 1,
+     "from": [
+      "ENG"
+     ]
+    },
+    {
+     "pick": 1,
+     "from": [
+      "LIT"
+     ]
+    },
+    {
+     "pick": 2,
+     "from": [
+      "GOV",
+      "HIS",
+      "ECO",
+      "CRS",
+      "IRS",
+      "FRE",
+      "IGB",
+      "GEO",
+      "ART",
+      "MUS"
+     ],
+     "label": "2 other Arts or Social Science subjects"
+    }
+   ],
+   "olevelRules": [],
+   "olevelMinCredits": null,
+   "olevelMaxSittings": null,
+   "postUtmeRequired": true,
+   "otherConditions": [
+    "Applies to English and Literary Studies",
+    "O'Level subjects not stated in the advert list"
+   ],
+   "source": "unn-advert-2025",
+   "evidence": "Advert list: ENGLISH AND LITERARY STUDIES - 'ENG, LIT & 2 OTHER ARTS OR SOCIAL SC SUBJECTS'."
+  }
+ ],
+ "gaps": [
+  "UNIBEN: uniben.edu and all faculty subdomains (eng., lifesci., physci., repository.) returned HTTP 403, and the portal hosts waeup.uniben.edu / uniben.waeup.org had TLS certificate mismatches, so no official UNIBEN page could be opened. All UNIBEN data comes from Legit.ng (NEWS) and education blogs (OTHER). A curl retry was blocked by the environment and not pursued.",
+  "UNIBEN: Economics and Political Science could not be confirmed as offered (Legit.ng course list only shows Education variants), so no offering rows were recorded. UNIBEN departmental cut-offs for 2025/2026 not published; Legit.ng gives unsourced figures (e.g. Medicine 240, Mass Communication ~220), which were not recorded.",
+  "UNN: The official 2025/2026 screening page (unn.edu.ng/?p=56388 and slug URL) redirected to the homepage when fetched; the 160 figure is from the official Oct 2025 advert document plus a blog repost of the Registrar's notice. The UNN Registry admissions page (undated) says the minimum for Post-UTME 'has been 180 in the last three sessions', which conflicts with 160 for 2025/2026 and 2026/2027; 180 was not recorded for any session because no year was given.",
+  "UNN: No official departmental cut-offs found for any session. Blogs give conflicting figures (e.g. Law 297, Medicine 314 or 295, Nursing 290 or 268) without sources; not recorded. UNN aggregate formula not found (Registry only says average of UTME and Post-UTME must normally be 200+). UNN Medicine, Nursing, Pharmacy, Law, Computer Science, Accountancy, Mass Communication, Electrical and Mechanical Engineering UTME subject combinations were not in the advert list and were not found elsewhere.",
+  "UNN Law: faculty site does not name the LL.B explicitly; offering recorded from the faculty's undergraduate programmes statement.",
+  "UNIZIK: Official 2025/2026 notice lists pass marks by faculty/programme but no screening format or formula; the 70% UTME / 30% O'Level formula is from blogs only and printed ambiguously; not recorded as data. The 150 pass mark applies only to UNIZIK affiliate institutions and was not recorded. 2026/2027 cut-off (160) comes from Legit.ng; official 2026/2027 notice not found on unizik.edu.ng.",
+  "UNIZIK: The current unizik.edu.ng admissions pages appear to be a templated new site (e.g. Post-UTME CBT 'April 2026', faculty-level O'Level subject lists like 'Engineering: Physics, Chemistry, Mathematics, English, plus one Science'); these were not converted into course requirements. Faculty/programme pages show no entry requirements. Mass Communication appears under both Social Sciences and Arts faculty sites, and a new Faculty of Communication and Media Studies exists with no departments listed yet.",
+  "UNIZIK Medicine and Surgery: the Faculty of Medicine site lists a 'Medicine and Surgery' department but shows 0 undergraduate programmes; MBBS degree name not confirmed on an official page.",
+  "UNIPORT: Official 2025/2026 Post-UTME advert was not found on uniport.edu.ng; the 150 UTME figure is from a repost of the Registrar's notice (Medical World Nigeria). Some blogs instead describe 120 as a UTME threshold; the more consistent reading (and the source opened) is 120 as the minimum Post-UTME score. The Post-UTME maximum score is not stated anywhere opened, so maxScore is null for UNIPORT POST_UTME rows (and UNN's screening-score row).",
+  "UNIPORT: Mass Communication not recorded - the Faculty of Communication & Media Studies has unbundled departments (Broadcasting, Film & Multimedia, Journalism & Media Studies, Public Relations & Advertising) and no Mass Communication department. Business Administration not recorded - Management Sciences has a 'Department of Management' but no Business Administration. Political Science mapped to 'Political & Administrative Studies' (closest match; verify). MBBS degree name confirmed only via a 2017 blog report of a Senate decision; Nursing Science sits under Clinical Sciences per the faculty page (listed as 6 years, which may be a page error).",
+  "UNIPORT 2026/2027 supplementary advert says '160 in the 2025 UTME' - probably a typo for 2026; recorded under 2026/2027 with a note. UNIPORT departmental cut-offs and course-specific UTME/O'Level requirements for the 16 target courses were not found on official pages (supplementary advert only covers courses outside the target list).",
+  "No 2024/2025 cut-offs recorded for any of the four institutions: no official or news source for that session was opened.",
+  "Left out UNN 2025/2026 Post-UTME threshold 160: the source does not say what it is out of.",
+  "Left out UNIPORT 2025/2026 Post-UTME threshold 120: the source does not say what it is out of.",
+  "Left out UNIPORT 2026/2027 Post-UTME threshold 112: the source does not say what it is out of."
+ ]
+}
