@@ -11,9 +11,12 @@ import {
   getProgress,
   isIncomplete,
   sameTopics,
+  saveAnswers,
   startAttempt,
   submitAttempt,
 } from './quiz.service';
+import { examDateProblem, jambSubjectsProblem } from '../student/student.service';
+import { chooseMission, sendDayTwoMissions } from '../reminders/day-two-mission';
 
 /*
  * The Week 0 exam and quiz rules, run against a real database:
@@ -39,6 +42,27 @@ describe('quiz rules that need no database', () => {
     assert.equal(isIncomplete(18, 180), false);
     assert.equal(isIncomplete(0, 10), true);
     assert.equal(isIncomplete(1, 10), false);
+  });
+
+  test('JAMB alone needs Use of English plus exactly three subjects', () => {
+    const four = ['use-of-english', 'mathematics', 'physics', 'chemistry'];
+    assert.equal(jambSubjectsProblem(['JAMB UTME'], four), null);
+    assert.match(jambSubjectsProblem(['JAMB UTME'], [...four, 'biology'])!, /exactly 3.*chose 4/);
+    assert.match(jambSubjectsProblem(['JAMB UTME'], ['mathematics', 'physics', 'chemistry', 'biology'])!, /Use of English/);
+    // Also writing WAEC: more subjects are normal, so the list is left alone.
+    assert.equal(jambSubjectsProblem(['JAMB UTME', 'WAEC'], [...four, 'biology', 'economics']), null);
+    // Post-UTME is not JAMB.
+    assert.equal(jambSubjectsProblem(['Post-UTME'], ['mathematics']), null);
+  });
+
+  test('an exam date must be today or later, and not absurdly far away', () => {
+    const now = new Date('2026-12-11T10:00:00Z');
+    assert.match(examDateProblem('2020-05-01', now)!, /already passed/);
+    assert.match(examDateProblem('2026-12-10', now)!, /already passed/);
+    assert.equal(examDateProblem('2026-12-11', now), null);
+    assert.equal(examDateProblem('2027-04-20', now), null);
+    assert.match(examDateProblem('2031-01-01', now)!, /too far/);
+    assert.equal(examDateProblem(null, now), null);
   });
 
   test('topic sets match regardless of order', () => {
@@ -251,5 +275,76 @@ describe('quiz integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_U
 
     const again = await beginAttempt(user, started.attempt.id);
     assert.equal(again.attempt.expiresAt!.getTime(), begun.attempt.expiresAt!.getTime());
+  });
+  test('opening a quiz and leaving uses no free quiz; the first answer does', async () => {
+    const user = await makeUser('STUDENT');
+    const quizzesToday = async () => (await getMyBilling(user as Parameters<typeof getMyBilling>[0])).usage.quizzesToday;
+    const started = await startAttempt(user, { subjectId: ids.subject, examId: ids.jamb, count: 10, mode: 'PRACTICE' });
+    assert.equal(await quizzesToday(), 0, 'opened, nothing answered');
+
+    const first = started.questions[0];
+    assert.deepEqual(await saveAnswers(user, started.attempt.id, { answers: { [first.id]: 'A' } }), { saved: true });
+    assert.equal(await quizzesToday(), 1, 'counted from the first answer');
+  });
+
+  test('starting the same quiz again reopens the unfinished one, with its answers', async () => {
+    const user = await makeUser('STUDENT');
+    const choice = { subjectId: ids.subject, examId: ids.jamb, count: 10, mode: 'PRACTICE' as const };
+    const started = await startAttempt(user, choice);
+    assert.equal(started.resumed, false);
+    const first = started.questions[0];
+    await saveAnswers(user, started.attempt.id, { answers: { [first.id]: 'B', 'not-a-question': 'A' } });
+
+    const again = await startAttempt(user, choice);
+    assert.equal(again.resumed, true);
+    assert.equal(again.attempt.id, started.attempt.id);
+    assert.deepEqual(again.savedAnswers, { [first.id]: 'B' }, 'answers for other questions are dropped');
+
+    // A reload gets the saved answers back too.
+    const reloaded = await getAttempt(user, started.attempt.id);
+    assert.ok('savedAnswers' in reloaded);
+    assert.deepEqual(reloaded.savedAnswers, { [first.id]: 'B' });
+
+    // A different length is a different quiz.
+    const other = await startAttempt(user, { ...choice, count: 5 });
+    assert.notEqual(other.attempt.id, started.attempt.id);
+
+    // Once handed in, the same choice starts a fresh quiz, and saving is refused.
+    await submitAttempt(user, started.attempt.id, { answers: allRight(started.questions) });
+    assert.deepEqual(await saveAnswers(user, started.attempt.id, { answers: {} }), { saved: false });
+    const fresh = await startAttempt(user, choice);
+    assert.notEqual(fresh.attempt.id, started.attempt.id);
+  });
+
+  test('the day-2 mission goes once, to yesterday\'s sign-ups who have not practised today', async () => {
+    const now = new Date();
+    const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const idle = await makeUser('STUDENT');
+    const busy = await makeUser('STUDENT');
+    const old = await makeUser('STUDENT');
+    await prisma.user.updateMany({ where: { id: { in: [idle.id, busy.id] } }, data: { createdAt: yesterday } });
+    await prisma.user.update({ where: { id: old.id }, data: { createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000) } });
+
+    // "idle" got Matrices wrong yesterday; "busy" has practised today.
+    const drill = await startAttempt(idle, { subjectId: ids.subject, topicIds: [ids.matrices], count: 6, mode: 'PRACTICE' });
+    await submitAttempt(idle, drill.attempt.id, { answers: allWrong(drill.questions) });
+    await prisma.quizAttempt.update({ where: { id: drill.attempt.id }, data: { submittedAt: yesterday } });
+    const todays = await startAttempt(busy, { subjectId: ids.subject, count: 10, mode: 'PRACTICE' });
+    await submitAttempt(busy, todays.attempt.id, { answers: allRight(todays.questions) });
+
+    assert.deepEqual(await chooseMission(idle.id), { focus: 'Matrices', path: `/student/practice?mission=topic:${ids.matrices}` });
+
+    const mine = [idle.id, busy.id, old.id];
+    const sentTo = async () =>
+      (await prisma.notification.findMany({ where: { userId: { in: mine }, title: { startsWith: "Today's mission" } } })).map((n) => n.userId);
+
+    const dry = await sendDayTwoMissions({ now, dryRun: true });
+    assert.ok(dry.planned.some((plan) => plan.title === "Today's mission: 5 questions on Matrices"));
+    assert.deepEqual(await sentTo(), [], 'a dry run sends nothing');
+
+    await sendDayTwoMissions({ now });
+    assert.deepEqual(await sentTo(), [idle.id]);
+    await sendDayTwoMissions({ now });
+    assert.deepEqual(await sentTo(), [idle.id], 'never twice');
   });
 });

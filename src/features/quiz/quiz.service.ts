@@ -651,14 +651,86 @@ async function startMistakesReview(user: QuizUser, input: StartAttemptInput) {
   return {
     attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
     questions: questions.map(playableQuestion),
+    savedAnswers: {} as Record<string, string>,
     shortened: null,
+    resumed: false,
   };
 }
 
+/** The answers saved so far for an open attempt, limited to its own questions. */
+function savedAnswersOf(attempt: { answers: unknown; questionIds: string[] }) {
+  const stored = attempt.answers;
+  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return {};
+  const served = new Set(attempt.questionIds);
+  return Object.fromEntries(
+    Object.entries(stored as Record<string, unknown>).filter(
+      (entry): entry is [string, string] => served.has(entry[0]) && typeof entry[1] === 'string',
+    ),
+  );
+}
+
+/**
+ * An unfinished quiz with exactly this choice of subjects, exam, topics, mode
+ * and length, if the learner still has time on it. Starting "the same quiz
+ * again" reopens it instead of creating another.
+ */
+async function findUnfinishedAttempt(
+  user: QuizUser,
+  choice: {
+    studentId: string | null;
+    examId: string | null;
+    subjectIds: string[];
+    topicIds: string[];
+    mode: QuizMode;
+    utme: boolean;
+    count: number;
+  },
+) {
+  const now = Date.now();
+  const candidates = await prisma.quizAttempt.findMany({
+    where: {
+      userId: user.id,
+      studentId: choice.studentId,
+      status: QuizAttemptStatus.IN_PROGRESS,
+      isReview: false,
+      isDaily: false,
+      arenaEntry: { is: null },
+      retakeOfAttemptId: null,
+      examId: choice.examId,
+      subjectId: choice.subjectIds[0],
+      mode: choice.mode,
+      isUtme: choice.utme,
+      startedAt: { gte: new Date(now - STALE_ATTEMPT_MS) },
+    },
+    orderBy: { startedAt: 'desc' },
+    take: 5,
+    include: { subject: { select: { id: true, name: true } } },
+  });
+
+  return (
+    candidates.find((attempt) => {
+      const sameSubjects =
+        attempt.subjectIds.length === (choice.subjectIds.length > 1 ? choice.subjectIds.length : 0) &&
+        attempt.subjectIds.every((id, i) => id === choice.subjectIds[i]);
+      if (!sameSubjects || !sameTopics(attempt.topicIds, choice.topicIds)) return false;
+      if (!choice.utme && attempt.totalQuestions !== choice.count) return false;
+      if (attempt.timeLimitSecs === null) return true;
+      // Timed: either the clock has not started and still can, or it is running
+      // with at least a minute left.
+      return attempt.begunAt === null
+        ? now - attempt.startedAt.getTime() <= BEGIN_WINDOW_MS - 5 * 60 * 1000
+        : attempt.expiresAt !== null && attempt.expiresAt.getTime() - now > 60_000;
+    }) ?? null
+  );
+}
+
 export async function startAttempt(user: QuizUser, requested: StartAttemptInput) {
-  // Free accounts: a few quizzes a day and one full UTME paper a month.
-  await assertCanStartQuiz(user, { utme: requested.utme === true && !requested.reviewMistakes });
-  if (requested.reviewMistakes) return startMistakesReview(user, requested);
+  const utmeAsked = requested.utme === true && !requested.reviewMistakes;
+  if (requested.reviewMistakes) {
+    // Free accounts: a few quizzes a day and one full UTME paper a month.
+    await assertCanStartQuiz(user, { utme: utmeAsked });
+    return startMistakesReview(user, requested);
+  }
 
   const retake = requested.retakeOfAttemptId ? await retakePlan(user, requested) : null;
   const input = retake?.input ?? requested;
@@ -694,6 +766,34 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
   const studentId = input.studentId
     ? await assertOwnsStudent(user, input.studentId)
     : null;
+
+  // An unfinished quiz with the same choices is reopened, not duplicated. It
+  // needs no free-plan check: it only uses a free quiz once it has an answer.
+  if (!retake) {
+    const unfinished = await findUnfinishedAttempt(user, {
+      studentId,
+      examId: input.examId ?? null,
+      subjectIds,
+      topicIds: [...topicIds].sort(),
+      mode: utme ? QuizMode.MOCK : input.mode,
+      utme,
+      count: input.count,
+    });
+    if (unfinished) {
+      const questions = await loadQuestionsInOrder(unfinished.questionIds, false);
+      if (questions.length === unfinished.totalQuestions) {
+        return {
+          attempt: attemptSummary(unfinished, await attemptSubjects(unfinished)),
+          questions: questions.map(playableQuestion),
+          savedAnswers: savedAnswersOf(unfinished),
+          shortened: null,
+          resumed: true,
+        };
+      }
+    }
+  }
+
+  await assertCanStartQuiz(user, { utme: utmeAsked });
 
   const pools = await Promise.all(
     subjectIds.map(async (subjectId) => {
@@ -797,8 +897,27 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
   return {
     attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
     questions: questions.map(playableQuestion),
+    savedAnswers: {} as Record<string, string>,
     shortened: questions.length < asked ? { requested: asked, available: questions.length } : null,
+    resumed: false,
   };
+}
+
+/**
+ * Saves the answers chosen so far, so a reload, a dead battery or another
+ * device never loses work. The whole map is sent each time, which makes a
+ * repeated or late request harmless. Nothing is graded here.
+ */
+export async function saveAnswers(user: QuizUser, attemptId: string, input: SubmitAttemptInput) {
+  const attempt = await findOwnAttempt(user.id, attemptId);
+  if (attempt.status !== QuizAttemptStatus.IN_PROGRESS) return { saved: false };
+
+  const answers = savedAnswersOf({ answers: input.answers, questionIds: attempt.questionIds });
+  const { count } = await prisma.quizAttempt.updateMany({
+    where: { id: attempt.id, userId: user.id, status: QuizAttemptStatus.IN_PROGRESS },
+    data: { answers },
+  });
+  return { saved: count > 0 };
 }
 
 /**
@@ -876,6 +995,7 @@ export async function getAttempt(user: QuizUser, attemptId: string) {
   return {
     attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
     questions: questions.map(playableQuestion),
+    savedAnswers: savedAnswersOf(attempt),
   };
 }
 

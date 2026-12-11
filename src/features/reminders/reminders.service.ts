@@ -195,6 +195,8 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
       role: { in: [Role.STUDENT, Role.PARENT] },
       status: AccountStatus.ACTIVE,
       emailRemindersOff: false,
+      // The day after sign-up belongs to the day-2 mission (day-two-mission.ts).
+      createdAt: { lt: new Date(startOfToday.getTime() - DAY_MS) },
       OR: [{ lastReminderAt: null }, { lastReminderAt: { lt: startOfToday } }],
       quizAttempts: { some: { status: QuizAttemptStatus.SUBMITTED, submittedAt: { gte: recent } } },
     },

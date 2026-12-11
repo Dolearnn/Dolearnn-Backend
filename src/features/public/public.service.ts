@@ -1,5 +1,6 @@
 import { LeadSource } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
+import { createTtlCache } from '../../lib/ttl-cache';
 import { createAdminNotifications } from '../notifications/notification.service';
 import type {
   CreateNewsletterLeadInput,
@@ -79,4 +80,21 @@ export async function createNewsletterLead(input: CreateNewsletterLeadInput) {
   });
 
   return { ok: true, leadId: lead.id };
+}
+
+const statsCache = createTtlCache<{ questions: number }>(60 * 60 * 1000, 1);
+
+/**
+ * Figures for the public site. `questions` counts published questions by
+ * wording, so a question stored once per exam (JAMB, WAEC, NECO) counts once:
+ * the number a learner would actually meet.
+ */
+export function getPublicStats() {
+  return statsCache.get('stats', async () => {
+    const rows = await prisma.$queryRaw<{ count: bigint }[]>`
+      SELECT COUNT(DISTINCT lower(regexp_replace(btrim("text"), '\\s+', ' ', 'g'))) AS count
+      FROM "Question" WHERE "status" = 'PUBLISHED'
+    `;
+    return { questions: Number(rows[0]?.count ?? 0) };
+  });
 }

@@ -27,6 +27,7 @@ import {
   getWeakTopics,
   listAttempts,
   beginAttempt,
+  saveAnswers,
   startAttempt,
   submitAttempt,
 } from './quiz.service';
@@ -95,6 +96,23 @@ quizRoutes.post(
     const attemptId = getRouteParam(req.params.attemptId, 'attempt id');
     const result = await beginAttempt(req.user!, attemptId);
     res.json(result);
+  }),
+);
+
+// Autosave: the answers chosen so far. Sent a moment after each choice.
+quizRoutes.put(
+  '/attempts/:attemptId/answers',
+  rateLimit({
+    keyPrefix: 'quiz-autosave',
+    windowMs: 10 * 60 * 1000,
+    max: 600,
+    message: 'Too many saves. Your answers are still kept on this device.',
+    keyGenerator: (req) => req.user?.id ?? 'anonymous',
+  }),
+  asyncHandler(async (req, res) => {
+    const attemptId = getRouteParam(req.params.attemptId, 'attempt id');
+    const input = submitAttemptSchema.parse(req.body);
+    res.json(await saveAnswers(req.user!, attemptId, input));
   }),
 );
 

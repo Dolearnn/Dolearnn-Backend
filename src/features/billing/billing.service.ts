@@ -81,6 +81,9 @@ async function getUsage(userId: string) {
         isDaily: false,
         isUtme: false,
         arenaEntry: { is: null },
+        // A quiz uses a free one from its first answer (answers are saved as
+        // they are chosen), so opening a quiz and leaving costs nothing.
+        answers: { not: Prisma.DbNull },
         // An Incomplete quiz is handed back: it does not use up a free one.
         status: { not: QuizAttemptStatus.INCOMPLETE },
       },
@@ -89,6 +92,7 @@ async function getUsage(userId: string) {
       where: {
         userId,
         isUtme: true,
+        answers: { not: Prisma.DbNull },
         startedAt: { gte: lagosMonthStart() },
         status: { not: QuizAttemptStatus.INCOMPLETE },
       },

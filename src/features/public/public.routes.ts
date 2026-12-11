@@ -10,6 +10,7 @@ import {
 import {
   createNewsletterLead,
   createWaitlistEntry,
+  getPublicStats,
 } from './public.service';
 
 const turnOffRemindersSchema = z.object({
@@ -18,6 +19,15 @@ const turnOffRemindersSchema = z.object({
 });
 
 export const publicRoutes = Router();
+
+// Live figures for the homepage. Cached on the server for an hour.
+publicRoutes.get(
+  '/stats',
+  asyncHandler(async (_req, res) => {
+    res.set('Cache-Control', 'public, max-age=600');
+    res.json(await getPublicStats());
+  }),
+);
 
 publicRoutes.post(
   '/waitlist',
