@@ -92,6 +92,27 @@ async function main() {
       added += result.count;
     }
     inserted += added;
+
+    // A diagram redrawn since an earlier run: point the question that is
+    // already in the database at the new file and, if it was a draft waiting
+    // for that, give it the status it would get today.
+    const withDiagram = new Map(data.filter((row) => row.imageUrl).map((row) => [row.sourceKey, row]));
+    const stored = await prisma.question.findMany({
+      where: { sourceKey: { in: [...withDiagram.keys()] } },
+      select: { id: true, sourceKey: true, imageUrl: true, status: true },
+    });
+    let redrawn = 0;
+    for (const row of stored) {
+      const next = withDiagram.get(row.sourceKey);
+      if (row.imageUrl === next.imageUrl) continue;
+      await prisma.question.update({
+        where: { id: row.id },
+        data: { imageUrl: next.imageUrl, ...(row.status === QuestionStatus.DRAFT ? { status: next.status } : {}) },
+      });
+      redrawn += 1;
+    }
+    if (redrawn) console.log(`  ${pack.file}: ${redrawn} existing questions switched to their redrawn diagram`);
+
     const onHold = pack.questions.filter((row) => row.hold).length;
     console.log(
       `  ${pack.file} -> ${pack.subject.name} [${exam.name}]: ${added} new / ${data.length - added} already present` +
