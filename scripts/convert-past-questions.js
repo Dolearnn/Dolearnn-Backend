@@ -130,6 +130,48 @@ const SUBJECTS = {
       '99': ['general-chemistry', 'General Chemistry'],
     },
   },
+  biology: {
+    name: 'Biology',
+    sortOrder: 5,
+    topics: {
+      evolution: ['evolution-adaptation', 'Evolution and Adaptation'],
+      genetics: ['heredity-variation', 'Heredity and Variation'],
+      ecology: ['ecology', 'Ecology'],
+      reproduction: ['reproduction-growth', 'Reproduction and Growth'],
+      coordination: ['coordination-senses', 'Coordination, Hormones and Senses'],
+      nutrition: ['nutrition-digestion', 'Nutrition and Digestion'],
+      transport: ['transport-respiration-excretion', 'Transport, Respiration and Excretion'],
+      support: ['support-movement', 'Support and Movement'],
+      cells: ['cell-biology', 'Cell Biology'],
+      variety: ['variety-of-organisms', 'Variety of Organisms'],
+    },
+    // The question is tried first, then its options (diagram questions such as
+    // "the part labelled IV is" only name the topic in their options).
+    classify(wording, hasPassage, optionWording = '') {
+      return this.pick(wording) || this.pick(optionWording) || 'variety';
+    },
+    // The first rule that matches wins, so the narrower topics come first.
+    pick(text) {
+      const has = (pattern) => pattern.test(text);
+      if (has(/evolution|darwin|lamarck|natural selection|survival of the fittest|fossil|use and disuse|vestigial|homologous|analogous|adaptive radiation|mimicry|camouflage|adaptation/i)) return 'evolution';
+      if (has(/heredit|inherit|gene\b|genes\b|genetic|genotype|phenotype|allele|dominant|recessive|chromosom|mendel|crossing|cross between|offspring|\bF[12]\b|hybrid|homozygous|heterozygous|sex-linked|sex linkage|blood group|mutation|variation|\bDNA\b|\bRNA\b|codon|haemophilia|colour blind|sickle|twins/i)) return 'genetics';
+      if (has(/\b(kingdom|phylum|phyla|class(ify|ified|ification)|taxonom|binomial|monera|protist|protoctist|bryophyt|pteridophyt|spermatophyt|gymnosperm|angiosperm|monocot|dicot|thallophyt|chordat|arthropod|annelid|mollus|coelenterat|platyhelminth|nematod|echinoderm|crustacea|arachnid|myriapod|amphibia|reptil|mammal(s|ia)\b|aves\b|pisces|insecta)\b/i)) return 'variety';
+      if (has(/disease|malaria|cholera|typhoid|tubercul|polio|bilharz|schistosom|onchocerc|river blindness|dracuncul|guinea worm|sleeping sickness|trypanosom|leprosy|gonorrh|syphilis|\bAIDS\b|\bHIV\b|vaccin|immuni[sz]|causative agent|pathogen|epiphyte|saprophyt|feeding relationship|omnivore|herbivore|carnivore|detritus|hygrometer|photometer|anemometer|rain ?gauge|secchi|wind vane|instrument (used )?for measuring|salinity|turbidity|humidity|global warming|greenhouse|ozone|nitrif|denitrif|rhizobium|nitrobacter|azotobacter|social insects|caste|termite|\bpests?\b|economic importance/i)) return 'ecology';
+      if (has(/ecolog|ecosystem|habitat|population|community|food chain|food web|trophic|producer|consumer|decomposer|predat|prey|parasit|symbio|mutualism|commensal|biome|savanna|rain ?forest|mangrove|desert|pollut|nitrogen cycle|carbon cycle|water cycle|succession|quadrat|transect|abundance|density|conserv|deforest|erosion|\bsoil\b|humus|leaching|climate|rainfall|pyramid of|niche|competition|biotic|abiotic|epidemic|disease vector|vector of|zonation/i)) return 'ecology';
+      if (has(/reproduc|pollinat|fertili[sz]|zygote|embryo|\bovary\b|ovule|ovum|\bova\b|sperm|testes|testis|gamete|menstrua|placenta|pregnan|uterus|womb|seed|germinat|fruit|flower|stamen|carpel|pistil|anther|stigma|style\b|petal|sepal|budding|binary fission|spore|vegetative propagation|metamorphosis|larva|pupa|nymph|growth|meiosis|mitosis|cell division|dormancy|cotyledon|epigeal|hypogeal/i)) return 'reproduction';
+      if (has(/nerv|neuron|brain|cerebr|cerebellum|medulla|spinal|reflex|synapse|hormone|endocrine|gland|insulin|adrenalin|thyroxin|pituitary|auxin|tropism|tactic|taxis|nastic|stimul|\beye\b|retina|lens|cornea|\bear\b|cochlea|sense organ|receptor|homeostasis|coordinat|response/i)) return 'coordination';
+      if (has(/nutri|digest|enzyme|food test|benedict|fehling|biuret|iodine solution|starch|protein|vitamin|mineral|carbohydrate|lipid|\bfats?\b|\bdiet\b|deficiency|teeth|tooth|dental|stomach|intestine|duoden|ileum|liver|bile|pancrea|saliva|alimentary|photosynthe|chlorophyll|holozoic|saprophyt|autotroph|heterotroph|carnivorous plant|insectivorous|dentition|mouth ?parts?|absorption of food/i)) return 'nutrition';
+      if (has(/transport|blood|heart|arter|vein|capillar|circulat|lymph|plasma|red cells|white cells|platelet|haemoglobin|xylem|phloem|transpir|osmosis|diffusion|turgor|plasmolys|root hair|respirat|breath|lungs?|alveol|trachea|bronch|gills?|spiracle|anaerobic|aerobic|ferment|\bATP\b|glycolysis|excret|kidney|nephron|urine|urea|sweat|skin|stomata|lenticel|contractile vacuole|malpighian|flame cell|nephridi/i)) return 'transport';
+      if (has(/skelet|bone|vertebra|joint|muscle|cartilage|ligament|tendon|movement|locomotion|limb|girdle|skull|femur|humerus|scapula|pelvi|atlas|axis|exoskeleton|endoskeleton|support/i)) return 'support';
+      if (has(/\bcells?\b|nucleus|cytoplasm|organelle|mitochondri|ribosome|chloroplast|vacuole|cell wall|cell membrane|endoplasmic|golgi|lysosome|protoplasm|tissue|organ system|unicellular|multicellular|colon(y|ial)|levels of organi[sz]ation|organi[sz]ation of life/i)) return 'cells';
+      if (has(/cerebellum|hypothalamus|epididymis|oviduct|gall bladder|ptyalin|amylase|pepsin|trypsin|lipase|dental formula|\bi\d\/\d|incisor|molar|canine/i)) {
+        if (/cerebellum|hypothalamus/i.test(text)) return 'coordination';
+        if (/epididymis|oviduct/i.test(text)) return 'reproduction';
+        return 'nutrition';
+      }
+      return null;
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -403,7 +445,8 @@ function collectedSources(file, subject, drop) {
     bodyHtml = bodyHtml.replace(/(<img[^>]*src=")\/(?!\/)/gi, `$1${COLLECTED_SITE}/`);
     if (row.image) bodyHtml += `<img src="${/^https?:/.test(row.image) ? row.image : `${COLLECTED_SITE}/storage/classroom/${row.image}`}">`;
     if (passageText) bodyHtml = `${row.passage.description}<p></p>${bodyHtml}`;
-    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText))];
+    const optionWording = row.options.map((option) => plain(option.text || '')).join(' / ');
+    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording)];
     if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
     sources.push({
       topic,
