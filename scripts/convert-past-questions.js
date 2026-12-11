@@ -20,8 +20,11 @@
  * With --images each diagram is saved into that folder (the frontend serves
  * it from /question-images/jamb/), so questions never depend on another site.
  * Without it, questions that have a diagram are left out. A diagram listed in
- * scripts/data/past/held-images.json (another site's watermark) marks its
- * question "hold", and seed-past.js imports that question as a draft.
+ * scripts/data/past/held-images.json (another site's watermark) is never
+ * served: the file is moved out of the images folder into
+ * scripts/data/past/raw/to-redraw/ and its question waits there, listed in
+ * to-redraw/<subject>.json, until our own drawing is saved in the images
+ * folder as <same name>.svg. The next run then uses the drawing.
  */
 const crypto = require('crypto');
 const fs = require('fs');
@@ -320,6 +323,8 @@ async function main() {
   };
   const seen = new Set();
   const questions = [];
+  const redrawDir = path.join(__dirname, 'data', 'past', 'raw', 'to-redraw');
+  const toRedraw = [];
   const topicDir = path.join(packDir, 'By-Topic');
 
   for (const file of fs.readdirSync(topicDir).filter((name) => name.endsWith('.html')).sort()) {
@@ -366,12 +371,18 @@ async function main() {
         image = imagesDir ? await saveImage(body.images[0], imagesDir) : null;
         if (!image) { drop(imagesDir ? 'diagram could not be saved' : 'has a diagram (run with --images)'); continue; }
       }
+      if (image && held.has(image)) {
+        fs.mkdirSync(redrawDir, { recursive: true });
+        fs.renameSync(path.join(imagesDir, image), path.join(redrawDir, image));
+        toRedraw.push({ image, redrawAs: image.replace(/\.\w+$/, '.svg'), year: raw.year, topic: topic[0], text: body.text });
+        drop('watermarked diagram removed; waiting for our own drawing');
+        continue;
+      }
       seen.add(key);
 
       const row = { year: raw.year, topic: topic[0], text: body.text, options: optionTexts, answer: raw.options.findIndex((option) => option.correct) };
       if (explanation) row.explanation = explanation;
       if (image) row.image = IMAGE_BASE + image;
-      if (image && held.has(image)) row.hold = 'watermark';
       questions.push(row);
     }
   }
@@ -391,6 +402,10 @@ async function main() {
       )
       .join(',\n')}\n}\n`,
   );
+
+  const redrawFile = path.join(redrawDir, `${subjectSlug}.json`);
+  if (toRedraw.length) fs.writeFileSync(redrawFile, `${JSON.stringify(toRedraw, null, 2)}\n`);
+  else if (fs.existsSync(redrawFile)) fs.unlinkSync(redrawFile);
 
   const total = questions.length + Object.values(dropped).reduce((sum, count) => sum + count, 0);
   console.log(`${subject.name}: kept ${questions.length} of ${total} -> ${path.relative(process.cwd(), outFile)}`);

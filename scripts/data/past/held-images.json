@@ -1,4 +1,4 @@
 {
-  "note": "Diagrams that carry another site's watermark. Questions using them import as DRAFT. To release one, save a redrawn <same name>.svg in Dolearnn-Frontend/public/question-images/jamb, delete the watermarked file, remove it from this list and re-run the converter and seed-past.js.",
+  "note": "Diagrams that carry another site's watermark, by saved file name. They are never served: the converter moves the file to scripts/data/past/raw/to-redraw/ and holds its question back until our own drawing is saved as <same name>.svg in Dolearnn-Frontend/public/question-images/jamb. Then remove the name from this list and re-run the converter and seed-past.js.",
   "watermarked": []
 }
