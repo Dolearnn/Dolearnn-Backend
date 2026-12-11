@@ -22,13 +22,24 @@ const prisma = new PrismaClient();
 const PAST_DIR = path.join(__dirname, 'data', 'past');
 const OPTION_IDS = ['A', 'B', 'C', 'D', 'E'];
 
-function sourceKey(pack, row) {
-  const hash = crypto
+function rowHash(row) {
+  return crypto
     .createHash('sha1')
     .update([row.year, row.text, ...row.options].join('|'))
     .digest('hex')
     .slice(0, 14);
-  return `past-${pack.exam}-${pack.subject.slug}-${hash}`;
+}
+
+function sourceKey(pack, row) {
+  return `past-${pack.exam}-${pack.subject.slug}-${rowHash(row)}`;
+}
+
+// The packs came without explanations. Ours are kept beside them, in
+// explanations/<exam>-<subject>.json, as { "<row hash>": "explanation" }, so
+// re-running the converter never loses them.
+function loadExplanations(file) {
+  const target = path.join(PAST_DIR, 'explanations', file);
+  return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : {};
 }
 
 function assertValid(file, pack) {
@@ -72,6 +83,7 @@ async function main() {
       topicIds.set(topic.slug, topicRow.id);
     }
 
+    const explanations = loadExplanations(pack.file);
     const data = pack.questions.map((row) => ({
       sourceKey: sourceKey(pack, row),
       examId: examRow.id,
@@ -82,7 +94,7 @@ async function main() {
       imageUrl: row.image ?? null,
       options: row.options.map((text, i) => ({ id: OPTION_IDS[i], text })),
       correctOptionId: OPTION_IDS[row.answer],
-      explanation: row.explanation ?? null,
+      explanation: row.explanation ?? explanations[rowHash(row)] ?? null,
       status: row.hold ? QuestionStatus.DRAFT : status,
     }));
 
@@ -112,6 +124,22 @@ async function main() {
       redrawn += 1;
     }
     if (redrawn) console.log(`  ${pack.file}: ${redrawn} existing questions switched to their redrawn diagram`);
+
+    // An explanation written since an earlier run: add it to the question
+    // already in the database, unless that one has an explanation of its own.
+    const explained = new Map(data.filter((row) => row.explanation).map((row) => [row.sourceKey, row.explanation]));
+    const unexplained = await prisma.question.findMany({
+      where: { subjectId: subjectRow.id, examId: examRow.id, explanation: null, sourceKey: { startsWith: 'past-' } },
+      select: { id: true, sourceKey: true },
+    });
+    let filled = 0;
+    for (const row of unexplained) {
+      const explanation = explained.get(row.sourceKey);
+      if (!explanation) continue;
+      await prisma.question.update({ where: { id: row.id }, data: { explanation } });
+      filled += 1;
+    }
+    if (filled) console.log(`  ${pack.file}: ${filled} existing questions given an explanation`);
 
     const onHold = pack.questions.filter((row) => row.hold).length;
     console.log(
