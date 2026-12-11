@@ -127,6 +127,8 @@ enum PaymentGateway {
 // What a learner can buy for themselves (see src/features/billing/plans.ts).
 enum PlanProduct {
   PRO_MONTH
+  PRO_3M
+  // No longer sold; kept for learners who bought one.
   EXAM_PASS
 }
 
@@ -134,6 +136,8 @@ enum PlanPurchaseStatus {
   PENDING
   PAID
   FAILED
+  // The entry that cancels a refunded payment: a negative amount, no Pro time.
+  REVERSAL
 }
 
 enum PayoutStatus {
@@ -670,9 +674,19 @@ model PlanPurchase {
   startsAt     DateTime?
   endsAt       DateTime?
   paidAt       DateTime?
-  // The admin who recorded an offline payment, and their note.
+  // The admin who recorded an offline payment (or a refund), and their note.
   recordedById String?
   note         String?
+  // How many days of Pro this payment bought, as the plan stood when paid.
+  days          Int?
+  // Offline payments: the bank's reference for the transfer. One payment can
+  // only be recorded once.
+  bankReference String?  @unique
+  // Set on a payment that was refunded; its Pro time ends at that moment.
+  refundedAt    DateTime?
+  refundReason  String?
+  // Set on a REVERSAL entry: the payment it cancels.
+  reversalOfId  String?  @unique
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
 
@@ -680,6 +694,31 @@ model PlanPurchase {
 
   @@index([userId, status, endsAt])
   @@index([status, paidAt])
+}
+
+// What can be bought. `product` is a PlanProduct value, kept as text so a new
+// plan can be added with one SQL insert. Prices are naira.
+model Plan {
+  product        String    @id
+  name           String
+  price          Int
+  days           Int
+  active         Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  foundingPrice  Int?
+  foundingEndsAt DateTime?
+  updatedAt      DateTime  @default(now()) @updatedAt
+}
+
+// One row ("default"): the free plan's limits and the subscription rules.
+model BillingSettings {
+  id                 String    @id @default("default")
+  quizzesPerDay      Int       @default(5)
+  utmePapersPerMonth Int       @default(1)
+  graceDays          Int       @default(3)
+  // First class cycle. A plan paid for before this date starts on it.
+  cycleStartsAt      DateTime?
+  updatedAt          DateTime  @default(now()) @updatedAt
 }
 
 model TeacherPayout {

@@ -13,7 +13,8 @@ import { prisma } from '../../lib/prisma';
 import { naira } from '../../lib/pricing';
 import { applyConsultationTransaction, isAdmissionsReference } from '../admissions/consult.service';
 import { createAdminNotifications, createNotification } from '../notifications/notification.service';
-import { FREE_LIMITS, PRODUCTS, addMonths, listProducts, priceOf } from './plans';
+import { AuditCategory, recordActivity } from '../audit/audit.service';
+import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
   paystackEnabled,
@@ -48,23 +49,72 @@ function lagosDate(date: Date) {
 // Plan status and free-plan limits
 // ---------------------------------------------------------------------------
 
-/** Pro when a paid purchase covers now; `proUntil` is the end of the last one. */
+export type SubscriptionStatus = 'NONE' | 'ACTIVE' | 'GRACE' | 'EXPIRED' | 'CANCELLED';
+
+type PaidPurchase = {
+  product: PlanProduct;
+  startsAt: Date | null;
+  endsAt: Date | null;
+  paidAt: Date | null;
+  refundedAt: Date | null;
+};
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Where a learner's subscription stands, worked out from their payments:
+ *   ACTIVE     a payment covers today
+ *   GRACE      the last one ran out less than `graceDays` ago: still Pro
+ *   EXPIRED    it ran out longer ago: back on the free plan
+ *   CANCELLED  the latest payment was refunded
+ *   NONE       never paid
+ * Nothing is deleted when a plan ends: scores and history stay as they are.
+ */
+export function subscriptionOf(purchases: PaidPurchase[], graceDays: number, now = new Date()) {
+  const live = purchases.filter(
+    (purchase): purchase is PaidPurchase & { startsAt: Date; endsAt: Date } =>
+      !purchase.refundedAt && purchase.startsAt !== null && purchase.endsAt !== null,
+  );
+  const lastEnd = (rows: typeof live) =>
+    rows.reduce<Date | null>((latest, row) => (!latest || row.endsAt > latest ? row.endsAt : latest), null);
+
+  const active = live.find((purchase) => purchase.startsAt <= now && purchase.endsAt > now);
+  if (active) {
+    return {
+      plan: 'PRO' as const,
+      status: 'ACTIVE' as SubscriptionStatus,
+      product: active.product,
+      // The end of everything paid for, including a plan queued after this one.
+      proUntil: lastEnd(live.filter((purchase) => purchase.endsAt > now)),
+      graceUntil: null as Date | null,
+    };
+  }
+
+  const ended = live.filter((purchase) => purchase.endsAt <= now);
+  const endedAt = lastEnd(ended);
+  const graceUntil = endedAt ? new Date(endedAt.getTime() + graceDays * DAY_MS) : null;
+  if (endedAt && graceUntil && now < graceUntil) {
+    const last = ended.find((purchase) => purchase.endsAt.getTime() === endedAt.getTime())!;
+    return { plan: 'PRO' as const, status: 'GRACE' as SubscriptionStatus, product: last.product, proUntil: endedAt, graceUntil };
+  }
+
+  const latest = [...purchases].sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0))[0];
+  const status: SubscriptionStatus = !latest ? 'NONE' : latest.refundedAt ? 'CANCELLED' : endedAt ? 'EXPIRED' : 'NONE';
+  return { plan: 'FREE' as const, status, product: null, proUntil: null as Date | null, graceUntil: null as Date | null };
+}
+
+/** The learner's plan right now. Pro includes the grace days after a plan ends. */
 export async function getPlan(userId: string, now = new Date()) {
-  const [active, last] = await Promise.all([
-    prisma.planPurchase.findFirst({
-      where: { userId, status: PlanPurchaseStatus.PAID, startsAt: { lte: now }, endsAt: { gt: now } },
-      select: { product: true },
-    }),
-    prisma.planPurchase.aggregate({
-      where: { userId, status: PlanPurchaseStatus.PAID, endsAt: { gt: now } },
-      _max: { endsAt: true },
+  const [rules, purchases] = await Promise.all([
+    getRules(),
+    prisma.planPurchase.findMany({
+      where: { userId, status: PlanPurchaseStatus.PAID },
+      orderBy: { paidAt: 'desc' },
+      take: 30,
+      select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
     }),
   ]);
-  return {
-    plan: active ? ('PRO' as const) : ('FREE' as const),
-    product: active?.product ?? null,
-    proUntil: active ? last._max.endsAt : null,
-  };
+  return subscriptionOf(purchases, rules.graceDays, now);
 }
 
 // Only learner accounts have limits; teachers and admins try quizzes freely.
@@ -110,18 +160,18 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
   const { plan } = await getPlan(user.id);
   if (plan === 'PRO') return;
 
-  const usage = await getUsage(user.id);
-  if (options.utme && usage.utmePapersThisMonth >= FREE_LIMITS.utmePapersPerMonth) {
+  const [usage, rules] = await Promise.all([getUsage(user.id), getRules()]);
+  if (options.utme && usage.utmePapersThisMonth >= rules.utmePapersPerMonth) {
     throw new AppError(
       402,
       'You have used this month’s free UTME paper. Upgrade to Pro for unlimited full papers, or try again next month.',
       'PLAN_LIMIT',
     );
   }
-  if (!options.utme && usage.quizzesToday >= FREE_LIMITS.quizzesPerDay) {
+  if (!options.utme && usage.quizzesToday >= rules.quizzesPerDay) {
     throw new AppError(
       402,
-      `You have used your ${FREE_LIMITS.quizzesPerDay} free quizzes for today. Upgrade to Pro for unlimited practice, or come back tomorrow.`,
+      `You have used your ${rules.quizzesPerDay} free quizzes for today. Upgrade to Pro for unlimited practice, or come back tomorrow.`,
       'PLAN_LIMIT',
     );
   }
@@ -129,9 +179,11 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
 
 /** Everything the learner's Plan page needs. */
 export async function getMyBilling(user: BillingUser) {
-  const [plan, usage, purchases] = await Promise.all([
+  const [plan, usage, rules, products, purchases] = await Promise.all([
     getPlan(user.id),
     getUsage(user.id),
+    getRules(),
+    listProducts(),
     prisma.planPurchase.findMany({
       where: { userId: user.id, status: PlanPurchaseStatus.PAID },
       orderBy: { paidAt: 'desc' },
@@ -146,15 +198,17 @@ export async function getMyBilling(user: BillingUser) {
         paidAt: true,
         startsAt: true,
         endsAt: true,
+        refundedAt: true,
       },
     }),
   ]);
   return {
     ...plan,
     limited: hasLimits(user.role) && plan.plan === 'FREE',
-    limits: FREE_LIMITS,
+    limits: { quizzesPerDay: rules.quizzesPerDay, utmePapersPerMonth: rules.utmePapersPerMonth },
+    graceDays: rules.graceDays,
     usage,
-    products: listProducts(),
+    products,
     onlinePayment: paystackEnabled(),
     purchases,
   };
@@ -177,12 +231,18 @@ export async function startCheckout(user: BillingUser, product: PlanProduct) {
     throw new AppError(503, 'Online payment is not switched on yet. Please contact us on WhatsApp to pay.');
   }
 
-  const amount = priceOf(product);
+  const plan = await getPlanRow(product);
+  if (!plan.active) {
+    throw new AppError(400, `${plan.name} is no longer on sale. Please choose one of the current plans.`);
+  }
+  // The amount always comes from the plan, never from the request.
+  const amount = priceOf(plan);
   const purchase = await prisma.planPurchase.create({
     data: {
       userId: user.id,
       product,
       amount,
+      days: plan.days,
       reference: newReference('DL'),
       gateway: PaymentGateway.PAYSTACK,
     },
@@ -219,12 +279,22 @@ async function activatePurchase(
     if (!fresh || fresh.status === PlanPurchaseStatus.PAID) return { purchase: fresh, activated: false };
 
     const now = new Date();
-    const current = await db.planPurchase.aggregate({
-      where: { userId: fresh.userId, status: PlanPurchaseStatus.PAID, endsAt: { gt: now } },
-      _max: { endsAt: true },
-    });
+    const [current, plan, rules] = await Promise.all([
+      db.planPurchase.aggregate({
+        where: { userId: fresh.userId, status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: now } },
+        _max: { endsAt: true },
+      }),
+      getPlanRow(fresh.product),
+      getRules(),
+    ]);
+    const days = fresh.days ?? plan.days;
+    // A renewal (monthly to 3-month, say) starts when the current period ends.
     const startsAt = current._max.endsAt ?? now;
-    const endsAt = addMonths(startsAt, PRODUCTS[fresh.product].months);
+    // Paid before the first class cycle: Pro is on at once, and the days are
+    // counted from the cycle start.
+    const countFrom =
+      !current._max.endsAt && rules.cycleStartsAt && rules.cycleStartsAt > now ? rules.cycleStartsAt : startsAt;
+    const endsAt = addDays(countFrom, days);
 
     const updated = await db.planPurchase.update({
       where: { id: purchaseId },
@@ -234,6 +304,7 @@ async function activatePurchase(
         paidAt: paid.paidAt ?? now,
         startsAt,
         endsAt,
+        days,
       },
     });
     return { purchase: updated, activated: true };
@@ -246,7 +317,7 @@ async function announce(purchaseId: string) {
     include: { user: { select: { id: true, name: true, email: true, role: true } } },
   });
   if (!purchase?.endsAt) return;
-  const { name } = PRODUCTS[purchase.product];
+  const { name } = await getPlanRow(purchase.product);
   await createNotification({
     userId: purchase.user.id,
     role: purchase.user.role,
@@ -325,37 +396,143 @@ export async function handlePaystackEvent(event: { event?: string; data?: { refe
 // Admin
 // ---------------------------------------------------------------------------
 
-/** A bank transfer, cash or lesson-centre sale, confirmed by an admin. */
+/** A bank reference as stored: capitals, no spaces, so the same one always matches. */
+export function normaliseBankReference(reference: string) {
+  return reference.replace(/\s+/g, '').toUpperCase();
+}
+
+/**
+ * A bank transfer, cash or lesson-centre sale, confirmed by an admin. The
+ * bank's reference is required and can only ever be recorded once.
+ */
 export async function recordOfflinePurchase(
   admin: BillingUser,
-  input: { email: string; product: PlanProduct; amount?: number; note?: string },
+  input: { email: string; product: PlanProduct; bankReference: string; amount?: number; note?: string },
 ) {
   const learner = await prisma.user.findUnique({
     where: { email: input.email.trim().toLowerCase() },
-    select: { id: true, role: true },
+    select: { id: true, role: true, name: true },
   });
   if (!learner || !hasLimits(learner.role)) {
     throw new AppError(404, 'No learner account uses that email.');
   }
 
-  const purchase = await prisma.planPurchase.create({
-    data: {
-      userId: learner.id,
-      product: input.product,
-      amount: input.amount ?? priceOf(input.product),
-      reference: newReference('OFF'),
-      gateway: PaymentGateway.OFFLINE,
-      recordedById: admin.id,
-      note: input.note?.trim() || null,
-    },
-  });
+  const bankReference = normaliseBankReference(input.bankReference);
+  if (bankReference.length < 4) {
+    throw new AppError(400, 'Enter the bank reference for this payment (at least 4 characters).');
+  }
+  const duplicate = () =>
+    prisma.planPurchase
+      .findUnique({ where: { bankReference }, include: { user: { select: { name: true } } } })
+      .then(
+        (existing) =>
+          new AppError(
+            409,
+            existing
+              ? `Bank reference ${bankReference} was already recorded for ${existing.user.name} on ${lagosDate(existing.createdAt)}. Nothing was added.`
+              : `Bank reference ${bankReference} was already recorded. Nothing was added.`,
+            'DUPLICATE_REFERENCE',
+          ),
+      );
+  if (await prisma.planPurchase.count({ where: { bankReference } })) throw await duplicate();
+
+  const plan = await getPlanRow(input.product);
+  const purchase = await prisma.planPurchase
+    .create({
+      data: {
+        userId: learner.id,
+        product: input.product,
+        amount: input.amount ?? priceOf(plan),
+        days: plan.days,
+        reference: newReference('OFF'),
+        bankReference,
+        gateway: PaymentGateway.OFFLINE,
+        recordedById: admin.id,
+        note: input.note?.trim() || null,
+      },
+    })
+    .catch(async (error) => {
+      // Two admins recording the same transfer at the same moment.
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw await duplicate();
+      throw error;
+    });
   const result = await activatePurchase(purchase.id, {});
   if (result?.activated) void announce(purchase.id);
+
+  recordActivity({
+    actor: { id: admin.id, role: admin.role, email: admin.email },
+    action: 'PLAN_PAYMENT_RECORDED',
+    entityType: 'PLAN_PURCHASE',
+    entityId: purchase.id,
+    category: AuditCategory.PAYMENTS,
+    summary: `Recorded ${naira(purchase.amount)} for ${plan.name} from ${learner.name}, bank reference ${bankReference}`,
+    metadata: { product: input.product, amount: purchase.amount, bankReference, learnerId: learner.id },
+  });
   return result?.purchase ?? purchase;
 }
 
+/**
+ * Marks a payment as refunded. The payment stays in the books and a matching
+ * negative entry (a reversal) is added, so totals stay true and nothing is
+ * erased; the learner's Pro time from that payment ends now. This records the
+ * refund only: the money itself is sent back through the bank or Paystack.
+ */
+export async function refundPurchase(admin: BillingUser, purchaseId: string, input: { reason: string }) {
+  const reason = input.reason.trim();
+  const result = await prisma.$transaction(async (db) => {
+    const purchase = await db.planPurchase.findUnique({
+      where: { id: purchaseId },
+      include: { user: { select: { id: true, name: true, role: true } } },
+    });
+    if (!purchase || purchase.status !== PlanPurchaseStatus.PAID) {
+      throw new AppError(404, 'Payment not found');
+    }
+    await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${purchase.userId}))`;
+    const fresh = await db.planPurchase.findUnique({ where: { id: purchaseId } });
+    if (fresh?.refundedAt) throw new AppError(409, 'This payment has already been refunded.');
+
+    const now = new Date();
+    await db.planPurchase.update({ where: { id: purchaseId }, data: { refundedAt: now, refundReason: reason } });
+    const reversal = await db.planPurchase.create({
+      data: {
+        userId: purchase.userId,
+        product: purchase.product,
+        amount: -purchase.amount,
+        reference: `REV-${purchase.reference}`,
+        status: PlanPurchaseStatus.REVERSAL,
+        gateway: purchase.gateway,
+        reversalOfId: purchase.id,
+        recordedById: admin.id,
+        note: reason,
+        paidAt: now,
+      },
+    });
+    return { purchase, reversal };
+  });
+
+  recordActivity({
+    actor: { id: admin.id, role: admin.role, email: admin.email },
+    action: 'PLAN_PAYMENT_REFUNDED',
+    entityType: 'PLAN_PURCHASE',
+    entityId: purchaseId,
+    category: AuditCategory.PAYMENTS,
+    summary: `Refunded ${naira(result.purchase.amount)} to ${result.purchase.user.name} (reference ${result.purchase.reference}): ${reason}`,
+    metadata: { reversalId: result.reversal.id, amount: result.purchase.amount, reason },
+  });
+  await createNotification({
+    userId: result.purchase.user.id,
+    role: result.purchase.user.role,
+    title: 'Your payment was refunded',
+    body: `We have refunded ${naira(result.purchase.amount)}. Your scores and history are kept, and you can keep practising on the free plan.`,
+  }).catch((error) => console.error('Could not send the refund notification', error));
+
+  return { refunded: true, reversalId: result.reversal.id };
+}
+
 export async function listPlanPurchases(query: { take: number }) {
-  const where: Prisma.PlanPurchaseWhereInput = { status: PlanPurchaseStatus.PAID };
+  const where: Prisma.PlanPurchaseWhereInput = {
+    status: { in: [PlanPurchaseStatus.PAID, PlanPurchaseStatus.REVERSAL] },
+  };
   const now = new Date();
   const [purchases, totals, activeLearners] = await Promise.all([
     prisma.planPurchase.findMany({
@@ -365,36 +542,53 @@ export async function listPlanPurchases(query: { take: number }) {
       include: { user: { select: { name: true, email: true } } },
     }),
     prisma.planPurchase.groupBy({
-      by: ['product'],
+      by: ['product', 'status'],
       where,
       _count: { _all: true },
       _sum: { amount: true },
     }),
     prisma.planPurchase.findMany({
-      where: { ...where, startsAt: { lte: now }, endsAt: { gt: now } },
+      where: { status: PlanPurchaseStatus.PAID, refundedAt: null, startsAt: { lte: now }, endsAt: { gt: now } },
       distinct: ['userId'],
       select: { userId: true },
     }),
   ]);
+
+  const recorders = await prisma.user.findMany({
+    where: { id: { in: [...new Set(purchases.flatMap((purchase) => (purchase.recordedById ? [purchase.recordedById] : [])))] } },
+    select: { id: true, name: true },
+  });
+  const recorderName = new Map(recorders.map((user) => [user.id, user.name]));
+
+  // Per plan: payments counted, money net of refunds.
+  const byProduct = new Map<PlanProduct, { count: number; amount: number }>();
+  for (const total of totals) {
+    const row = byProduct.get(total.product) ?? { count: 0, amount: 0 };
+    row.count += total.status === PlanPurchaseStatus.PAID ? total._count._all : -total._count._all;
+    row.amount += total._sum.amount ?? 0;
+    byProduct.set(total.product, row);
+  }
+
   return {
     purchases: purchases.map((purchase) => ({
       id: purchase.id,
       learner: purchase.user,
       product: purchase.product,
       amount: purchase.amount,
+      status: purchase.status,
       gateway: purchase.gateway,
       channel: purchase.channel,
       reference: purchase.reference,
+      bankReference: purchase.bankReference,
       note: purchase.note,
+      recordedBy: purchase.recordedById ? recorderName.get(purchase.recordedById) ?? null : null,
+      refundedAt: purchase.refundedAt,
+      refundReason: purchase.refundReason,
       paidAt: purchase.paidAt,
       startsAt: purchase.startsAt,
       endsAt: purchase.endsAt,
     })),
-    totals: totals.map((total) => ({
-      product: total.product,
-      count: total._count._all,
-      amount: total._sum.amount ?? 0,
-    })),
+    totals: [...byProduct].map(([product, total]) => ({ product, ...total })),
     activeProLearners: activeLearners.length,
   };
 }

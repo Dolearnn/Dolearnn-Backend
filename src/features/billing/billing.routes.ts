@@ -17,7 +17,7 @@ billingRoutes.get(
   '/plans',
   asyncHandler(async (_req, res) => {
     res.set('Cache-Control', 'public, max-age=300');
-    res.json({ products: listProducts() });
+    res.json({ products: await listProducts() });
   }),
 );
 
