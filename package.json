@@ -15,6 +15,7 @@
     "seed": "node scripts/seed.js",
     "seed:bank": "node scripts/seed-bank.js",
     "seed:past": "node scripts/seed-past.js",
+    "hide:old-science": "node scripts/hide-old-science-questions.js",
     "publish:bank": "node scripts/publish-bank-file.js",
     "seed:daily": "node scripts/seed-daily.js",
     "reset-data": "node scripts/reset-data.js",
