@@ -141,6 +141,24 @@ async function main() {
     }
     if (filled) console.log(`  ${pack.file}: ${filled} existing questions given an explanation`);
 
+    // --replace-explanations: make every past question already in the database
+    // carry the explanation this run would give it (ours, or none), replacing
+    // one that was imported from the source site.
+    if (process.argv.includes('--replace-explanations')) {
+      const wanted = new Map(data.map((row) => [row.sourceKey, row.explanation]));
+      const existing = await prisma.question.findMany({
+        where: { subjectId: subjectRow.id, examId: examRow.id, sourceKey: { startsWith: 'past-' } },
+        select: { id: true, sourceKey: true, explanation: true },
+      });
+      let replaced = 0;
+      for (const row of existing) {
+        if (!wanted.has(row.sourceKey) || wanted.get(row.sourceKey) === row.explanation) continue;
+        await prisma.question.update({ where: { id: row.id }, data: { explanation: wanted.get(row.sourceKey) } });
+        replaced += 1;
+      }
+      if (replaced) console.log(`  ${pack.file}: ${replaced} existing questions had their explanation replaced`);
+    }
+
     const onHold = pack.questions.filter((row) => row.hold).length;
     console.log(
       `  ${pack.file} -> ${pack.subject.name} [${exam.name}]: ${added} new / ${data.length - added} already present` +

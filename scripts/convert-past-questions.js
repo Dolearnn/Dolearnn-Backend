@@ -382,7 +382,9 @@ function collectedSources(file, subject, drop) {
         year: row.year,
         bodyHtml,
         options: row.options.map((option) => ({ correct: option.id === row.answerId, html: option.image ? `${option.text}<img src="${option.image}">` : option.text })),
-        explanationHtml: row.explanation || '',
+        // The source site's explanations are not imported: ours are written
+        // separately and kept in explanations/<exam>-<subject>.json.
+        explanationHtml: '',
       },
     });
   }
