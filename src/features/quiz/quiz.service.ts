@@ -129,6 +129,7 @@ export async function loadQuestionsInOrder(ids: string[], onlyPublished: boolean
     select: {
       id: true,
       topicId: true,
+      year: true,
       text: true,
       imageUrl: true,
       options: true,
@@ -149,6 +150,7 @@ export async function loadQuestionsInOrder(ids: string[], onlyPublished: boolean
 export function playableQuestion(row: {
   id: string;
   topicId: string;
+  year?: number | null;
   text: string;
   imageUrl: string | null;
   options: Prisma.JsonValue;
@@ -156,6 +158,8 @@ export function playableQuestion(row: {
   return {
     id: row.id,
     topicId: row.topicId,
+    // Set on real past questions only ("JAMB 2019"); null on our own questions.
+    year: row.year ?? null,
     text: row.text,
     imageUrl: row.imageUrl,
     options: row.options as QuestionOption[],

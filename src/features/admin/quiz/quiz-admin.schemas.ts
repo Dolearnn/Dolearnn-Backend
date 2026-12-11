@@ -54,6 +54,16 @@ const optionSchema = z.object({
   text: z.string().trim().min(1).max(1000),
 });
 
+// A web address, or a diagram we host ourselves under the frontend's /question-images/.
+const imageUrl = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine(
+    (value) => /^\/question-images\/[A-Za-z0-9._\/-]+$/.test(value) || z.string().url().safeParse(value).success,
+    'Use a full web address or a /question-images/ path',
+  );
+
 const optionsSchema = z
   .array(optionSchema)
   .min(2)
@@ -74,7 +84,7 @@ export const importQuestionRowSchema = z
     topicSlug: slug,
     year: z.number().int().min(1960).max(2100).optional(),
     text: z.string().trim().min(5).max(4000),
-    imageUrl: z.string().trim().url().max(1000).optional(),
+    imageUrl: imageUrl.optional(),
     options: optionsSchema,
     correctOptionId: z.string().trim().min(1).max(10),
     explanation: z.string().trim().max(4000).optional(),
@@ -93,7 +103,7 @@ export const importQuestionsSchema = z.object({
 export const updateQuestionSchema = z
   .object({
     text: z.string().trim().min(5).max(4000),
-    imageUrl: z.string().trim().url().max(1000).nullable(),
+    imageUrl: imageUrl.nullable(),
     options: optionsSchema,
     correctOptionId: z.string().trim().min(1).max(10),
     explanation: z.string().trim().max(4000).nullable(),

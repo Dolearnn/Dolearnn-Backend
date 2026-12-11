@@ -3,10 +3,9 @@
  * seed-jamb.js / seed-waec.js); they are listed so subject files can target
  * them. `name` must match the exam names learners pick during onboarding.
  *
- * All questions in the bank are ORIGINAL, written in the style and syllabus
- * of each exam. They are not copied past papers (WAEC, JAMB, NECO, Cambridge
- * and the College Board own those). Have a subject teacher review before use
- * in official competitions.
+ * Questions in scripts/data/bank are ORIGINAL, written in the style and
+ * syllabus of each exam. Real past questions (with their year) live apart in
+ * scripts/data/past and are loaded by seed-past.js.
  */
 module.exports = [
   { slug: 'jamb', name: 'JAMB UTME', description: 'Unified Tertiary Matriculation Examination practice questions.', sortOrder: 1 },

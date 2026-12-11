@@ -1,0 +1,406 @@
+/*
+ * Converts a downloaded past-question pack (one folder per subject, with a
+ * By-Topic folder of HTML sheets) into scripts/data/past/<exam>-<subject>.json,
+ * which seed-past.js loads.
+ *
+ *   node scripts/convert-past-questions.js <pack folder> <subject slug> [--katex <path to katex>] [--images <folder>]
+ *   e.g. node scripts/convert-past-questions.js "C:/Users/me/Downloads/Physics/Physics" physics \
+ *          --katex ../Dolearnn-Frontend/node_modules/katex/dist/katex.js \
+ *          --images ../Dolearnn-Frontend/public/question-images/jamb
+ *
+ * Question text is stored as plain text. Simple superscripts, subscripts and
+ * Greek letters become Unicode; anything harder (fractions, roots) stays as
+ * LaTeX between \( and \), which the app renders with KaTeX. With --katex each
+ * LaTeX fragment is test-rendered and questions that fail are left out.
+ *
+ * A question is left out when it cannot be answered as stored: no options, no
+ * marked answer, blank or repeated options, or wording that points at a diagram
+ * the pack does not contain. The script prints how many were dropped and why.
+ *
+ * With --images each diagram is saved into that folder (the frontend serves
+ * it from /question-images/jamb/), so questions never depend on another site.
+ * Without it, questions that have a diagram are left out. A diagram listed in
+ * scripts/data/past/held-images.json (another site's watermark) marks its
+ * question "hold", and seed-past.js imports that question as a draft.
+ */
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const EXAM = 'jamb';
+const IMAGE_BASE = '/question-images/jamb/';
+
+// Pack topic file prefix -> our topic. Packs sort questions into finer topics
+// than ours, and not always correctly, so they are folded into our broad ones.
+const SUBJECTS = {
+  physics: {
+    name: 'Physics',
+    sortOrder: 3,
+    topics: {
+      '01': ['measurement-units', 'Measurement and Units'],
+      '02': ['mechanics', 'Mechanics'],
+      '03': ['mechanics', 'Mechanics'],
+      '04': ['mechanics', 'Mechanics'],
+      '05': ['mechanics', 'Mechanics'],
+      '06': ['mechanics', 'Mechanics'],
+      '07': ['mechanics', 'Mechanics'],
+      '08': ['heat-thermal-physics', 'Heat and Thermal Physics'],
+      '09': ['waves-optics', 'Waves and Optics'],
+      '10': ['waves-optics', 'Waves and Optics'],
+      '11': ['electricity-magnetism', 'Electricity and Magnetism'],
+      '12': ['electricity-magnetism', 'Electricity and Magnetism'],
+      '13': ['electricity-magnetism', 'Electricity and Magnetism'],
+      '14': ['modern-physics', 'Modern Physics'],
+      '99': ['general-physics', 'General Physics'],
+    },
+  },
+  chemistry: {
+    name: 'Chemistry',
+    sortOrder: 4,
+    topics: {
+      '01': ['separation-techniques', 'Separation Techniques & Purification'],
+      '02': ['atomic-structure-bonding', 'Atomic Structure and Bonding'],
+      '03': ['atomic-structure-bonding', 'Atomic Structure and Bonding'],
+      '04': ['gas-laws', 'Gas Laws & Kinetic Theory'],
+      '05': ['stoichiometry', 'Stoichiometry'],
+      '06': ['water-solutions', 'Water, Solutions & Solubility'],
+      '07': ['acids-bases-salts', 'Acids, Bases and Salts'],
+      '08': ['redox-electrochemistry', 'Redox and Electrochemistry'],
+      '09': ['rates-equilibrium', 'Rates, Equilibrium & Energetics'],
+      '10': ['rates-equilibrium', 'Rates, Equilibrium & Energetics'],
+      '11': ['metals-non-metals', 'Metals, Non-metals & Industry'],
+      '12': ['metals-non-metals', 'Metals, Non-metals & Industry'],
+      '13': ['organic-chemistry', 'Organic Chemistry'],
+      '14': ['nuclear-environmental-chemistry', 'Nuclear & Environmental Chemistry'],
+      '99': ['general-chemistry', 'General Chemistry'],
+    },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Text clean-up
+// ---------------------------------------------------------------------------
+
+const ENTITIES = {
+  nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", deg: '°', micro: 'µ', times: '×', divide: '÷',
+  minus: '−', plusmn: '±', rarr: '→', larr: '←', harr: '↔', rlarr: '⇄', ndash: '–', mdash: '—', lsquo: '‘',
+  rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', frac12: '½', frac14: '¼', frac34: '¾',
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
+  rho: 'ρ', sigma: 'σ', omega: 'ω', Omega: 'Ω', epsilon: 'ε', phi: 'φ', radic: '√', infin: '∞', le: '≤',
+  ge: '≥', ne: '≠', asymp: '≈', sup2: '²', sup3: '³', sup1: '¹', equiv: '≡', prop: '∝', there4: '∴',
+};
+
+function decodeEntities(text) {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&([a-zA-Z0-9]+);/g, (whole, name) => (name in ENTITIES ? ENTITIES[name] : whole));
+}
+
+const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '–': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', x: 'ˣ', y: 'ʸ', o: '°', '°': '°' };
+const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎', n: 'ₙ', x: 'ₓ', o: 'ₒ', a: 'ₐ', e: 'ₑ' };
+
+function toScript(text, map) {
+  const out = [...text].map((char) => map[char]);
+  return out.every(Boolean) ? out.join('') : null;
+}
+
+const GREEK = {
+  Omega: 'Ω', theta: 'θ', pi: 'π', alpha: 'α', mu: 'μ', beta: 'β', gamma: 'γ', Delta: 'Δ', lambda: 'λ', phi: 'φ',
+  varepsilon: 'ε', epsilon: 'ε', rho: 'ρ', to: '→', rightarrow: '→', times: '×', div: '÷', leq: '≤', geq: '≥',
+  Rightarrow: '⇒', rightleftharpoons: '⇌', equiv: '≡', bigtriangleup: 'Δ', triangle: 'Δ', iff: '⇔', circ: '°',
+  degree: '°', pm: '±', approx: '≈', neq: '≠', propto: '∝', infty: '∞', sigma: 'σ', omega: 'ω', delta: 'δ', eta: 'η',
+};
+
+// State symbols and the like are written on the line: H₂(g), not a subscript.
+function plainScript(inner) {
+  const match = inner.trim().match(/^(\d*)\s*\(?(g|aq|s|l|I|S)\)?[.,]?$/);
+  if (!match || (!match[1] && !/[()]/.test(inner) && !/^(aq|g)$/.test(match[2]))) return null;
+  return `${toScript(match[1], SUB) ?? ''}(${match[2].replace('I', 'l').replace('S', 's')})`;
+}
+
+// Turns one LaTeX fragment into plain Unicode, or returns null if it needs KaTeX.
+function simpleLatex(source) {
+  let rest = source.trim();
+  let out = '';
+  while (rest) {
+    let match;
+    if ((match = rest.match(/^\s+/))) {
+      out += ' ';
+    } else if ((match = rest.match(/^([\^_])\s*(?:\{([^{}]*)\}|(\\?[A-Za-z0-9+\-−°]|\\circ))/))) {
+      let inner = (match[2] ?? match[3]).trim();
+      inner = inner.replace(/\\circ/g, '°').replace(/\\text\s*\{([^{}]*)\}/g, '$1');
+      if (inner.includes('\\') || inner === '') return null;
+      const plain = match[1] === '_' ? plainScript(inner) : null;
+      const script = plain ?? toScript(inner.replace(/\s/g, ''), match[1] === '^' ? SUP : SUB);
+      if (!script) return null;
+      out += script;
+    } else if ((match = rest.match(/^\\text\s*\{([^{}]*)\}/))) {
+      out += match[1];
+    } else if ((match = rest.match(/^\\([A-Za-z]+)/))) {
+      if (!(match[1] in GREEK)) return null;
+      out += GREEK[match[1]];
+    } else if ((match = rest.match(/^\\[,;: ]/))) {
+      out += ' ';
+    } else if ((match = rest.match(/^[A-Za-z0-9 .,:;()\[\]+\-−=/%'"<>|°Ωµμ→×]+/))) {
+      out += match[0];
+    } else {
+      return null;
+    }
+    rest = rest.slice(match[0].length);
+  }
+  return out;
+}
+
+function htmlScript(inner, map, latexMark) {
+  const text = decodeEntities(inner.replace(/<[^>]*>/g, '')).trim();
+  if (!text) return '';
+  if (latexMark === '_') {
+    const plain = plainScript(text);
+    if (plain) return plain;
+  }
+  const script = toScript(text.replace(/\s/g, ''), map);
+  if (script) return script;
+  return /^[A-Za-z0-9 .,+\-−()]+$/.test(text) ? `\\(${latexMark}{\\text{${text}}}\\)` : ` ${text} `;
+}
+
+function tableToText(table) {
+  const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
+    [...row[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+      .map((cell) => cell[1].replace(/<\/p>\s*<p[^>]*>/gi, ', ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim())
+      .join(' | '),
+  );
+  return `\n${rows.join('\n')}\n`;
+}
+
+/** HTML fragment -> { text, images[] }. */
+function clean(html) {
+  const images = [];
+  let text = html
+    // Repair the pack's most common broken delimiters before reading LaTeX.
+    .replace(/\\\s+\(/g, '\\(')
+    .replace(/<img[^>]*src="([^"]+)"[^>]*>/gi, (_, src) => {
+      images.push(src);
+      return ' ';
+    })
+    .replace(/<table[\s\S]*?<\/table>/gi, tableToText)
+    .replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, inner) => htmlScript(inner, SUP, '^'))
+    .replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, inner) => htmlScript(inner, SUB, '_'))
+    .replace(/<br\s*\/?>|<\/p>|<\/div>|<\/li>|<\/tr>/gi, '\n')
+    .replace(/<[^>]*>/g, '');
+  text = decodeEntities(text)
+    .replace(/\u00ad/g, '')
+    .replace(/(\d)\s*º/g, '$1°')
+    .replace(/º(?=[CFK]\b)/g, '°')
+    .replace(/(\d)o(?=[CK]\b)/g, '$1°')
+    .replace(/\\\(([\s\S]*?)\\\)/g, (whole, inner) => {
+      const simple = simpleLatex(inner);
+      return simple === null ? `\\(${inner.replace(/\s+/g, ' ').trim()}\\)` : simple;
+    })
+    .replace(/[ \t\u00a0]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{2,}/g, '\n')
+    .replace(/ ([,;?])/g, '$1')
+    .trim();
+  return { text, images };
+}
+
+function latexFragments(text) {
+  return [...text.matchAll(/\\\(([\s\S]*?)\\\)/g)].map((match) => match[1]);
+}
+
+// LaTeX left outside \( \) would show to the learner as raw code.
+function hasStrayLatex(text) {
+  const outside = text.replace(/\\\(([\s\S]*?)\\\)/g, '');
+  return /\\\(|\\\)|\\[a-zA-Z]{2,}|[\^_]\{/.test(outside);
+}
+
+// ---------------------------------------------------------------------------
+// Does the wording rely on a picture or data the pack does not have?
+// ---------------------------------------------------------------------------
+
+const PICTURE_WORDS =
+  /\bdiagrams?\b|\b(the|this|in|above|following|from) fig(ure)?s?\b|\bfig(ure)?s?\.? *(\d|above|below|shows?|represents?)|\b(image|picture|illustration|sketch) (above|below|shown)|\b(above|below) (image|picture|illustration|sketch)|\b(graph|circuit|curve|apparatus|set-?up|arrangement|chart|options?|network) (above|below|shown)\b|\b(above|below) (graph|circuit|curve|apparatus|set-?up|arrangement|chart|network)\b|\bas shown\b|\bshown (above|below)\b/i;
+const POINTS_BACK =
+  /\b(reaction|equation|data|table|information|compound|structure|molecule|hydrocarbon|expression|scheme|conversion|process|formula|series|configuration)s? (given )?(above|below)\b|\b(above|below) (reaction|equation|data|table|information|compound|structure|molecule|hydrocarbon|expression|scheme|conversion|process|formula)\b/i;
+
+function missingPicture(text, hasImage, hasTable) {
+  if (hasImage || hasTable) return false;
+  if (PICTURE_WORDS.test(text)) return true;
+  const back = text.match(POINTS_BACK);
+  if (!back) return false;
+  // "The reaction above" is fine when the reaction is written before it.
+  const before = text.slice(0, back.index);
+  const hasContent = /[=→⇌↔⇄]|[A-Z][a-z]?[₀-₉\d]|\d.*\d|\\\(|\bI\.|\bi\)|\(i\)/.test(before);
+  return !(before.replace(/\s/g, '').length >= 8 && hasContent);
+}
+
+// ---------------------------------------------------------------------------
+
+function parseSheet(html) {
+  return html
+    .split('<div class="q" onclick')
+    .slice(1)
+    .map((part) => {
+      const meta = part.match(/<div class="meta"><b>Q\d+<\/b><span>([^<]*)<\/span><span>[^<]*<\/span><\/div>/);
+      if (!meta) return null;
+      const afterMeta = part.slice(part.indexOf(meta[0]) + meta[0].length);
+      const firstOption = afterMeta.search(/<div class="opt/);
+      const answerAt = afterMeta.indexOf('<div class="ans">');
+      const bodyEnd = firstOption >= 0 ? firstOption : answerAt >= 0 ? answerAt : afterMeta.length;
+      const options = [
+        ...afterMeta.matchAll(/<div class="opt( ok)?"><span>([A-E])<\/span>([\s\S]*?)<\/div>(?=<div class="opt|\s*<div class="ans"|\s*<\/div>)/g),
+      ].map((match) => ({ correct: Boolean(match[1]), html: match[3] }));
+      const explanation = part.match(/<div class="exp">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*$/);
+      return {
+        year: Number((meta[1].match(/\d{4}/) || [])[0]) || null,
+        bodyHtml: afterMeta.slice(0, bodyEnd),
+        options,
+        explanationHtml: explanation ? explanation[1] : '',
+      };
+    })
+    .filter(Boolean);
+}
+
+// Told apart by the first bytes: the source site labels its images as text.
+function imageExtension(bytes) {
+  const head = bytes.subarray(0, 12).toString('latin1');
+  if (head.startsWith('\x89PNG')) return '.png';
+  if (head.startsWith('\xff\xd8\xff')) return '.jpg';
+  if (head.startsWith('GIF8')) return '.gif';
+  if (head.startsWith('RIFF') && head.slice(8) === 'WEBP') return '.webp';
+  return null;
+}
+
+// Saves one diagram (a web address or an embedded data: image) and returns its
+// file name, or null if it cannot be fetched or is not an image.
+async function saveImage(source, imagesDir) {
+  const hash = crypto.createHash('sha1').update(source).digest('hex').slice(0, 16);
+  const existing = fs.readdirSync(imagesDir).find((name) => name.startsWith(`${hash}.`));
+  if (existing) return existing;
+  let bytes;
+  const embedded = source.match(/^data:image\/[a-z]+;base64,(.+)$/s);
+  if (embedded) {
+    bytes = Buffer.from(embedded[1], 'base64');
+  } else if (/^https?:\/\//.test(source)) {
+    try {
+      const response = await fetch(source, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(40000) });
+      if (!response.ok) return null;
+      bytes = Buffer.from(await response.arrayBuffer());
+    } catch {
+      return null;
+    }
+  }
+  const extension = bytes && bytes.length >= 200 && bytes.length <= 5_000_000 ? imageExtension(bytes) : null;
+  if (!extension) return null;
+  const name = hash + extension;
+  fs.writeFileSync(path.join(imagesDir, name), bytes);
+  return name;
+}
+
+async function main() {
+  const [packDir, subjectSlug] = process.argv.slice(2);
+  const subject = SUBJECTS[subjectSlug];
+  if (!packDir || !subject) {
+    console.error(`Usage: node scripts/convert-past-questions.js <pack folder> <${Object.keys(SUBJECTS).join('|')}> [--katex <path>]`);
+    process.exit(1);
+  }
+  const katexAt = process.argv.indexOf('--katex');
+  const katex = katexAt > 0 ? require(path.resolve(process.argv[katexAt + 1])) : null;
+  const imagesAt = process.argv.indexOf('--images');
+  const imagesDir = imagesAt > 0 ? path.resolve(process.argv[imagesAt + 1]) : null;
+  if (imagesDir) fs.mkdirSync(imagesDir, { recursive: true });
+
+  const heldFile = path.join(__dirname, 'data', 'past', 'held-images.json');
+  const held = new Set(fs.existsSync(heldFile) ? JSON.parse(fs.readFileSync(heldFile, 'utf8')).watermarked : []);
+
+  const dropped = {};
+  const drop = (reason) => {
+    dropped[reason] = (dropped[reason] || 0) + 1;
+  };
+  const seen = new Set();
+  const questions = [];
+  const topicDir = path.join(packDir, 'By-Topic');
+
+  for (const file of fs.readdirSync(topicDir).filter((name) => name.endsWith('.html')).sort()) {
+    const topic = subject.topics[file.slice(0, 2)];
+    if (!topic) throw new Error(`No topic mapping for ${file}`);
+    for (const raw of parseSheet(fs.readFileSync(path.join(topicDir, file), 'utf8'))) {
+      if (raw.options.length < 4) { drop('no options (theory question)'); continue; }
+      if (raw.options.filter((option) => option.correct).length !== 1) { drop('no single marked answer'); continue; }
+
+      const body = clean(raw.bodyHtml);
+      const options = raw.options.map((option) => clean(option.html));
+      if (options.some((option) => option.images.length > 0) || body.images.length > 1) { drop('diagram inside an option / several diagrams'); continue; }
+      const optionTexts = options.map((option) => option.text);
+      if (body.text.length < 5) { drop('no question text'); continue; }
+      if (optionTexts.some((text) => !text)) { drop('blank option'); continue; }
+      if (new Set(optionTexts.map((text) => text.toLowerCase())).size !== optionTexts.length) { drop('repeated options'); continue; }
+      if (missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
+
+      let explanation = clean(raw.explanationHtml).text;
+      if (/^no explanation available\.?$/i.test(explanation) || explanation.length < 3) explanation = '';
+
+      const all = [body.text, ...optionTexts];
+      if (all.some(hasStrayLatex)) { drop('broken formula'); continue; }
+      if (explanation && hasStrayLatex(explanation)) explanation = '';
+      if (katex) {
+        const renders = (text) =>
+          latexFragments(text).every((fragment) => {
+            try {
+              katex.renderToString(fragment, { throwOnError: true, strict: false });
+              return true;
+            } catch {
+              return false;
+            }
+          });
+        if (!all.every(renders)) { drop('broken formula'); continue; }
+        if (explanation && !renders(explanation)) explanation = '';
+      }
+
+      const key = `${body.text}|${optionTexts.join('|')}`.toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) { drop('duplicate'); continue; }
+
+      let image = null;
+      if (body.images[0]) {
+        image = imagesDir ? await saveImage(body.images[0], imagesDir) : null;
+        if (!image) { drop(imagesDir ? 'diagram could not be saved' : 'has a diagram (run with --images)'); continue; }
+      }
+      seen.add(key);
+
+      const row = { year: raw.year, topic: topic[0], text: body.text, options: optionTexts, answer: raw.options.findIndex((option) => option.correct) };
+      if (explanation) row.explanation = explanation;
+      if (image) row.image = IMAGE_BASE + image;
+      if (image && held.has(image)) row.hold = 'watermark';
+      questions.push(row);
+    }
+  }
+
+  const topics = [...new Map(Object.values(subject.topics).map(([slug, name]) => [slug, { slug, name }])).values()];
+  const outDir = path.join(__dirname, 'data', 'past');
+  fs.mkdirSync(outDir, { recursive: true });
+  const outFile = path.join(outDir, `${EXAM}-${subjectSlug}.json`);
+  const pack = { exam: EXAM, subject: { slug: subjectSlug, name: subject.name, sortOrder: subject.sortOrder }, topics, questions };
+  fs.writeFileSync(
+    outFile,
+    `{\n${Object.entries(pack)
+      .map(([key, value]) =>
+        key === 'questions'
+          ? `"questions": [\n${value.map((row) => JSON.stringify(row)).join(',\n')}\n]`
+          : `${JSON.stringify(key)}: ${JSON.stringify(value)}`,
+      )
+      .join(',\n')}\n}\n`,
+  );
+
+  const total = questions.length + Object.values(dropped).reduce((sum, count) => sum + count, 0);
+  console.log(`${subject.name}: kept ${questions.length} of ${total} -> ${path.relative(process.cwd(), outFile)}`);
+  console.log(`  with a diagram: ${questions.filter((row) => row.image).length}, with an explanation: ${questions.filter((row) => row.explanation).length}, with LaTeX: ${questions.filter((row) => /\\\(/.test(JSON.stringify(row))).length}`);
+  const onHold = questions.filter((row) => row.hold).length;
+  if (onHold) console.log(`  on hold (import as drafts) ${onHold}: diagram carries another site's watermark`);
+  for (const [reason, count] of Object.entries(dropped).sort((a, b) => b[1] - a[1])) console.log(`  left out ${count}: ${reason}`);
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
