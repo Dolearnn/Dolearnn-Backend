@@ -12,6 +12,7 @@ import {
   refundPurchase,
   subscriptionOf,
 } from './billing.service';
+import { checkoutDetailsSchema, detailsProblem, getCheckoutDetails, normalisePhone, saveCheckoutDetails } from './checkout-details';
 import { invalidatePlans, listProducts } from './plans';
 
 /*
@@ -68,6 +69,43 @@ describe('subscription status', () => {
   });
 });
 
+describe('details before paying', () => {
+  test('Nigerian numbers are stored one way, however they are typed', () => {
+    for (const typed of ['0803 123 4567', '8031234567', '+234 803 123 4567', '2348031234567', '+234 (0)803-123-4567']) {
+      assert.equal(normalisePhone(typed), '+2348031234567', typed);
+    }
+    assert.equal(normalisePhone('+44 7911 123456'), '+447911123456');
+    for (const bad of ['12345', '0803 123 456', '0503 123 4567', 'call me']) assert.equal(normalisePhone(bad), null, bad);
+  });
+
+  const base = { department: 'SCIENCE', whatsapp: '08031234567', under18: false };
+  const messages = (input: object) => {
+    const result = checkoutDetailsSchema.safeParse(input);
+    return result.success ? [] : result.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
+  };
+
+  test('department and WhatsApp number are required', () => {
+    assert.deepEqual(messages(base), []);
+    assert.match(messages({ ...base, department: undefined })[0], /department/);
+    assert.match(messages({ ...base, whatsapp: '0803' })[0], /whatsapp: Enter a WhatsApp number/);
+  });
+
+  test('under 18 needs a guardian name, number and consent', () => {
+    assert.equal(messages({ ...base, under18: true }).length, 3);
+    assert.deepEqual(
+      messages({ ...base, under18: true, guardianName: 'Mrs Ade', parentWhatsapp: '07061234567', guardianConsent: true }),
+      [],
+    );
+  });
+
+  test('checkout is refused until the details are in', () => {
+    assert.match(detailsProblem(null)!, /department/);
+    assert.match(detailsProblem({ department: 'ARTS', whatsapp: null, under18: null, guardianConsentAt: null })!, /WhatsApp/);
+    assert.match(detailsProblem({ department: 'ARTS', whatsapp: '+2348031234567', under18: true, guardianConsentAt: null })!, /guardian/);
+    assert.equal(detailsProblem({ department: 'ARTS', whatsapp: '+2348031234567', under18: false, guardianConsentAt: null }), null);
+  });
+});
+
 const EMAIL_DOMAIN = '@billing-itest.local';
 
 describe('billing integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_URL to a test database to run' }, () => {
@@ -103,6 +141,42 @@ describe('billing integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
       products.map((offer) => [offer.product, offer.price, offer.days]),
       [['PRO_MONTH', 7000, 30], ['PRO_3M', 20000, 90]],
     );
+  });
+
+  test('details are saved without any payment, and the learner shows up to follow up', async () => {
+    const learner = await makeLearner();
+    assert.equal((await getCheckoutDetails(learner.id)).complete, false);
+
+    const saved = await saveCheckoutDetails(
+      learner.id,
+      checkoutDetailsSchema.parse({
+        department: 'COMMERCIAL',
+        stage: 'SS3',
+        examYear: 2027,
+        state: 'Lagos',
+        whatsapp: '0803 123 4567',
+        under18: true,
+        guardianName: 'Mrs Ade',
+        parentWhatsapp: '07061234567',
+        guardianConsent: true,
+        plan: 'PRO_3M',
+      }),
+    );
+    assert.equal(saved.complete, true);
+    assert.equal(saved.whatsapp, '+2348031234567');
+    assert.equal(saved.parentWhatsapp, '+2347061234567');
+    assert.ok(saved.guardianConsentAt);
+
+    const report = await listPlanPurchases({ take: 5 });
+    const lead = report.leads.find((row) => row.email === learner.email);
+    assert.ok(lead, 'an abandoned checkout is listed');
+    assert.equal(lead.department, 'COMMERCIAL');
+    assert.equal(lead.checkoutPlan, 'PRO_3M');
+
+    // Once they are on Pro they leave the follow-up list.
+    await recordOfflinePurchase(admin, { email: learner.email, product: PlanProduct.PRO_MONTH, bankReference: `L${Date.now()}` });
+    const after = await listPlanPurchases({ take: 5 });
+    assert.equal(after.leads.some((row) => row.email === learner.email), false);
   });
 
   test('a manual payment needs a bank reference, and the same one is refused twice', async () => {

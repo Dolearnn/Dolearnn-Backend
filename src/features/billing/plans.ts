@@ -28,8 +28,8 @@ export type BillingRules = {
 };
 
 const DEFAULT_PLANS: PlanRow[] = [
-  { product: PlanProduct.PRO_MONTH, name: 'Pro, 30 days', price: 7_000, days: 30, active: true, sortOrder: 1, foundingPrice: null, foundingEndsAt: null },
-  { product: PlanProduct.PRO_3M, name: 'Pro, 90 days', price: 20_000, days: 90, active: true, sortOrder: 2, foundingPrice: null, foundingEndsAt: null },
+  { product: PlanProduct.PRO_MONTH, name: 'Pro Monthly', price: 7_000, days: 30, active: true, sortOrder: 1, foundingPrice: null, foundingEndsAt: null },
+  { product: PlanProduct.PRO_3M, name: 'Pro 3 Months', price: 20_000, days: 90, active: true, sortOrder: 2, foundingPrice: null, foundingEndsAt: null },
   // No longer sold; learners who bought one keep it to its end date.
   { product: PlanProduct.EXAM_PASS, name: 'Exam Season Pass', price: 12_000, days: 90, active: false, sortOrder: 3, foundingPrice: 8_000, foundingEndsAt: new Date('2027-01-01T00:00:00+01:00') },
 ];

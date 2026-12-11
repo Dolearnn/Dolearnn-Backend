@@ -5,6 +5,7 @@ import { asyncHandler } from '../../lib/http';
 import { requireAuth } from '../../middleware/auth';
 import { rateLimit } from '../../middleware/rate-limit';
 import { confirmCheckout, getMyBilling, handlePaystackEvent, startCheckout } from './billing.service';
+import { checkoutDetailsSchema, getCheckoutDetails, saveCheckoutDetails } from './checkout-details';
 import { isPaystackSignature } from './paystack';
 import { listProducts } from './plans';
 
@@ -71,5 +72,29 @@ billingRoutes.post(
   asyncHandler(async (req, res) => {
     const { reference } = z.object({ reference: z.string().trim().min(6).max(100) }).parse(req.body);
     res.json(await confirmCheckout(req.user!, reference));
+  }),
+);
+
+// The details a learner gives before paying. Saved here, before Paystack
+// opens, so they are kept even if the payment is abandoned.
+billingRoutes.get(
+  '/details',
+  asyncHandler(async (req, res) => {
+    res.json(await getCheckoutDetails(req.user!.id));
+  }),
+);
+
+billingRoutes.put(
+  '/details',
+  rateLimit({
+    keyPrefix: 'billing-details',
+    windowMs: 10 * 60 * 1000,
+    max: 30,
+    message: 'Too many attempts. Please wait a few minutes and try again.',
+    keyGenerator: (req) => req.user?.id ?? 'anon',
+  }),
+  asyncHandler(async (req, res) => {
+    const input = checkoutDetailsSchema.parse(req.body);
+    res.json(await saveCheckoutDetails(req.user!.id, input));
   }),
 );

@@ -14,6 +14,7 @@ import { naira } from '../../lib/pricing';
 import { applyConsultationTransaction, isAdmissionsReference } from '../admissions/consult.service';
 import { createAdminNotifications, createNotification } from '../notifications/notification.service';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
+import { assertDetailsComplete } from './checkout-details';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
@@ -231,6 +232,8 @@ export async function startCheckout(user: BillingUser, product: PlanProduct) {
     throw new AppError(503, 'Online payment is not switched on yet. Please contact us on WhatsApp to pay.');
   }
 
+  // Department and WhatsApp number first: checkout cannot open without them.
+  await assertDetailsComplete(user.id);
   const plan = await getPlanRow(product);
   if (!plan.active) {
     throw new AppError(400, `${plan.name} is no longer on sale. Please choose one of the current plans.`);
@@ -539,7 +542,11 @@ export async function listPlanPurchases(query: { take: number }) {
       where,
       orderBy: { paidAt: 'desc' },
       take: query.take,
-      include: { user: { select: { name: true, email: true } } },
+      include: {
+        user: {
+          select: { name: true, email: true, learnerProfile: { select: { department: true, whatsapp: true } } },
+        },
+      },
     }),
     prisma.planPurchase.groupBy({
       by: ['product', 'status'],
@@ -572,7 +579,12 @@ export async function listPlanPurchases(query: { take: number }) {
   return {
     purchases: purchases.map((purchase) => ({
       id: purchase.id,
-      learner: purchase.user,
+      learner: {
+        name: purchase.user.name,
+        email: purchase.user.email,
+        department: purchase.user.learnerProfile?.department ?? null,
+        whatsapp: purchase.user.learnerProfile?.whatsapp ?? null,
+      },
       product: purchase.product,
       amount: purchase.amount,
       status: purchase.status,
@@ -590,5 +602,35 @@ export async function listPlanPurchases(query: { take: number }) {
     })),
     totals: [...byProduct].map(([product, total]) => ({ product, ...total })),
     activeProLearners: activeLearners.length,
+    leads: await listCheckoutLeads(now),
   };
+}
+
+/**
+ * Learners who filled in their details to pay in the last 30 days but are not
+ * on Pro: the people to follow up with on WhatsApp.
+ */
+async function listCheckoutLeads(now: Date) {
+  const profiles = await prisma.learnerProfile.findMany({
+    where: {
+      checkoutDetailsAt: { gte: new Date(now.getTime() - 30 * DAY_MS) },
+      user: {
+        planPurchases: {
+          none: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: now } },
+        },
+      },
+    },
+    orderBy: { checkoutDetailsAt: 'desc' },
+    take: 50,
+    select: {
+      department: true,
+      whatsapp: true,
+      parentWhatsapp: true,
+      state: true,
+      checkoutPlan: true,
+      checkoutDetailsAt: true,
+      user: { select: { id: true, name: true, email: true } },
+    },
+  });
+  return profiles.map(({ user, ...details }) => ({ id: user.id, name: user.name, email: user.email, ...details }));
 }

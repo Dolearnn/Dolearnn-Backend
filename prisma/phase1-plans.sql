@@ -27,8 +27,8 @@ CREATE TABLE IF NOT EXISTS "Plan" (
 );
 
 INSERT INTO "Plan" ("product", "name", "price", "days", "active", "sortOrder", "foundingPrice", "foundingEndsAt") VALUES
-  ('PRO_MONTH', 'Pro, 30 days', 7000, 30, true, 1, NULL, NULL),
-  ('PRO_3M', 'Pro, 90 days', 20000, 90, true, 2, NULL, NULL),
+  ('PRO_MONTH', 'Pro Monthly', 7000, 30, true, 1, NULL, NULL),
+  ('PRO_3M', 'Pro 3 Months', 20000, 90, true, 2, NULL, NULL),
   -- No longer sold. Learners who already bought one keep it to its end date.
   ('EXAM_PASS', 'Exam Season Pass', 12000, 90, false, 3, 8000, '2026-12-31 23:00:00')
 ON CONFLICT ("product") DO NOTHING;
