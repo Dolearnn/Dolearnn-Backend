@@ -172,6 +172,39 @@ const SUBJECTS = {
       return null;
     },
   },
+  'agricultural-science': {
+    name: 'Agricultural Science',
+    sortOrder: 18,
+    topics: {
+      machinery: ['farm-machinery', 'Farm Machinery'],
+      economics: ['agricultural-economics', 'Agricultural Economics'],
+      animalHealth: ['animal-health', 'Animal Pests and Diseases'],
+      cropProtection: ['crop-protection', 'Weeds, Crop Pests and Diseases'],
+      forestry: ['forestry', 'Forestry'],
+      soil: ['soil-science', 'Soil Science'],
+      animal: ['animal-production', 'Animal Production'],
+      crop: ['crop-production', 'Crop Production'],
+      general: ['general-agriculture', 'General Agriculture, Laws and Reforms'],
+    },
+    // The question is tried first, then its options.
+    classify(wording, hasPassage, optionWording = '') {
+      return this.pick(wording) || this.pick(optionWording) || 'general';
+    },
+    // The first rule that matches wins, so the narrower topics come first.
+    pick(text) {
+      const has = (pattern) => pattern.test(text);
+      if (has(/tractor|plough|plow|harrow|ridger|planter|harvester|sprayer|machine|mechani[sz]|implement|engine|\bgear|clutch|radiator|carburet|spark plug|piston|lubricat|cutlass|\bhoe\b|\bhoes\b|spade|shovel|rake|sickle|hand trowel|secateur|wheelbarrow|watering can|farm tools?|simple tools?|farm power|draught|work animals?|incubator|milking machine|sheller|thresher|\bmower|baler|survey|ranging pole|theodolite|gunter|prismatic compass|measuring tape|farmstead|farm structure|farm building|\bsilo\b|\bcrib\b|\brhumbu\b|processing|preserv|storage of/i)) return 'machinery';
+      if (has(/demand|supply|price|\bcost|profit|\bloss\b|income|revenue|capital|credit|\bloan|interest rate|collateral|market|middlem[ae]n|co-?operative|subsid|insurance|budget|account|ledger|inventory|balance sheet|cash|depreciat|appreciat|salvage|valuation|farm records?|farm manager|management|entrepreneur|factors? of production|\blabour\b|diminishing returns|opportunity cost|elasticity|utility|scale of preference|economic|extension|adoption|innovation|diffusion|demonstration plot|farmers'? field|mass media|export|import|tariff|gross|naira|\bN\d|#\d/i)) return 'economics';
+      if (has(/newcastle|rinderpest|anthrax|foot[- ]and[- ]mouth|brucellosis|mastitis|coccidiosis|fowl pox|fowl cholera|fowl typhoid|trypanosom|nagana|tsetse|\bticks?\b|\blice\b|\blouse\b|\bmites?\b|tapeworm|roundworm|liver ?fluke|ascaris|helminth|endoparasite|ectoparasite|ringworm|swine fever|aspergillosis|red water|gumboro|marek|bloat|milk fever|scours|vaccin|dipping|drench|deworm|quarantine|zoono|(disease|pest|parasite|infect)[a-z]* (of|in|among) (farm animals?|livestock|cattle|sheep|goats?|pigs?|poultry|fowls?|rabbits?|birds?|chicks?)|(farm animals?|livestock|cattle|sheep|goats?|pigs?|poultry|fowls?|rabbits?|chicks?)[^.]{0,60}(disease|parasite|infect|symptom)/i)) return 'animalHealth';
+      if (has(/\bweeds?\b|weeding|herbicide|pesticide|insecticide|fungicide|nematicide|rodenticide|nematode|\bpests?\b|weevil|borer|aphid|mealy ?bug|grasshopper|locust|army ?worm|cutworm|capsid|mirid|quelea|rodent|grasscutter damage|blight|\brust\b|\bsmut\b|mosaic|rosette|black pod|swollen shoot|leaf spot|damping[- ]off|wilt\b|mildew|streak|cercospora|pathogen|\bfung(us|i|al)\b|viral|virus|bacteri|disease|biological control|cultural control|chemical control|imperata|striga|tridax|chromolaena|siam weed|spear grass|elephant grass as a weed/i)) return 'cropProtection';
+      if (has(/forest|timber|\bwood\b|\blogs?\b|logging|sawmill|silvicultur|afforest|deforest|reforest|regenerat|taungya|agro-?forestry|shelter ?belt|wind ?break|\btrees?\b|iroko|obeche|mahogany|teak|gmelina|wildlife|game reserve|bush burning|ornamental|horticultur|landscap|\blawn|hedge|floricultur/i)) return 'forestry';
+      if (has(/\bsoils?\b|\bloam|\bclay|\bsand\b|sandy|\bsilt|humus|organic matter|texture|structure|profile|horizon|porosity|capillar|water[- ]holding|\bpH\b|acidi|alkalin|liming|\blime\b|leach|erosion|irrigat|drainage|fertili[sz]er|manur|compost|mulch|nutrient|nitrogen|phosph|potassium|potash|\bNPK\b|urea|ammonium|trace element|micro-?nutrient|macro-?nutrient|nitrif|denitrif|\bcycle\b|rock|weathering|igneous|sedimentary|metamorphic|granite|parent material|bush fallow|land clearing|tillage|conservation|rainfall|temperature|humidity|climat|sunlight|wind\b|topograph/i)) return 'soil';
+      if (has(/cattle|\bcows?\b|\bbulls?\b|heifer|calf|calves|sheep|\bewes?\b|\brams?\b|lambs?|goats?|\bkids?\b|\bpigs?\b|\bsows?\b|\bboars?\b|piglet|swine|farrow|poultry|fowls?|\bhens?\b|cock|chicks?|broiler|layers?\b|pullet|\beggs?\b|brood|hatch|turkey|\bducks?\b|rabbit|\bdoe\b|\bbuck\b|\bfish|fingerling|tilapia|pond|aquacultur|apicultur|\bbees?\b|honey|snail|livestock|farm animals?|ruminant|rumen|reticulum|omasum|abomasum|gizzard|\bcrop of\b|\budder|\bmilk|lactat|colostrum|oestr|\bheat period|gestation|parturition|artificial insemination|castrat|dehorn|debeak|\bbreeds?\b|breeding|cross-?breed|in-?breed|\bn'?dama|white fulani|muturu|zebu|sokoto|yankasa|\bfeeds?\b|feeding|ration|concentrate|roughage|\bhay\b|silage|forage|fodder|pasture|grazing|paddock|range ?land|legume pasture|stocking|carcass|\bmeat\b|\bbeef|mutton|pork|\bhides?\b|wean|litter|testosterone|oestrogen|progesterone|oxytocin|sperm|ovary|ovul|uterus|testes|pituitary|monogastric|digest/i)) return 'animal';
+      if (has(/\bcrops?\b|maize|\brice\b|sorghum|guinea corn|millet|wheat|\byams?\b|cassava|cocoyam|potato|cowpea|groundnut|soya ?bean|\bbeans?\b|\bcocoa|oil ?palm|rubber|cotton|coffee|kola|citrus|orange|mango|banana|plantain|pineapple|pawpaw|tomato|\bokra|pepper|onion|vegetable|cereal|legume|tuber|\bseeds?\b|seedling|nursery|germinat|viability|dormancy|planting|sowing|transplant|spacing|thinning|supplying|staking|pruning|harvest|\byields?\b|propagat|budding|grafting|layering|cutting|sucker|rotation|cropping|mono-?cultur|inter-?crop|pollinat|\bflowers?\b|\bfruits?\b|\bleaf\b|leaves|\broots?\b|\bstems?\b|photosynth|transpir|variet|hybrid|gene|chromosom|mendel|heterosis|allele|genotype|phenotype|dominan|recessive|plant breed|introduction|selection/i)) return 'crop';
+      if (has(/land tenure|land use|land ?use decree|communal|leasehold|freehold|inherit|subsistence|commercial (farming|agriculture)|agricultur(e|al) (in|to) (the )?(nigeria|national|economy|development)|importance of agriculture|problems? of agricultur|government|ministr|\bpolic|programme|operation feed the nation|green revolution|river basin|\bADP\b|\bNAFPP\b|\bDFRRI\b|research institute|\bIITA\b|\bNIFOR\b|\bCRIN\b|\bNRCRI\b|non-?governmental|\bNGO|\bFAO\b|ecolog|ecosystem|vegetation|savanna|rain ?forest zone/i)) return 'general';
+      return null;
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------
