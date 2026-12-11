@@ -6,6 +6,7 @@ import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { STREAK_MAX_GAP_DAYS, streaksFor } from '../quiz/quiz-rewards.service';
 import { collectMistakes, lagosDay } from '../quiz/quiz.service';
+import { messageSent } from '../metrics/events';
 
 /*
  * Reminder emails bring learners back only when there is a real reason:
@@ -200,7 +201,7 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
       OR: [{ lastReminderAt: null }, { lastReminderAt: { lt: startOfToday } }],
       quizAttempts: { some: { status: QuizAttemptStatus.SUBMITTED, submittedAt: { gte: recent } } },
     },
-    select: { id: true, email: true, name: true, lastReminderAt: true },
+    select: { id: true, email: true, name: true, role: true, lastReminderAt: true },
   });
   if (learners.length === 0) return { considered: 0, sent: 0, planned: [] };
 
@@ -255,6 +256,7 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
     try {
       await sendEmail(email);
       sent += 1;
+      messageSent({ user: learner, kind: `study_reminder_${reminder.kind.toLowerCase()}`, title: email.subject, channels: ['email'] });
     } catch (error) {
       console.error('Reminder email failed:', (error as Error).message);
     }

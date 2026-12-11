@@ -145,6 +145,16 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   }),
 
   // ---- Practice ----
+  // Plans and payments. Checkout and class joins write their own product event
+  // (src/features/metrics/events.ts); only failures come from here.
+  r('PUT', '/admin/metrics/test-accounts', 'TEST_ACCOUNT_CHANGED', C.ADMIN, 'USER', 'Changed a test account', 'change a test account', { explicit: true }),
+  r('POST', '/billing/checkout', 'CHECKOUT_STARTED', C.PAYMENTS, 'PLAN_PURCHASE', 'Started paying for Pro', 'start paying for Pro', { explicit: true }),
+  r('POST', '/billing/confirm', 'PAYMENT_CHECKED', C.PAYMENTS, 'PLAN_PURCHASE', 'Came back from Paystack', 'check a payment', {
+    detail: ({ response }) => str(response?.status ?? response?.purchase?.status),
+    entity: ({ body }) => str(body?.reference, 100),
+  }),
+  r('PUT', '/billing/details', 'CHECKOUT_DETAILS_SAVED', C.PAYMENTS, 'USER', 'Saved their details before paying', 'save their details'),
+  r('POST', '/classes/:id/join', 'CLASS_JOINED', C.TUTORING, 'LIVE_CLASS', 'Joined a live class', 'join a live class', { explicit: true }),
   r('POST', '/quiz/attempts', 'QUIZ_STARTED', C.PRACTICE, 'QUIZ_ATTEMPT', 'Started a practice test', 'start a practice test', {
     detail: ({ response, body }) => join(attemptDetail(response), body?.retakeOfAttemptId ? 'retake of weak topics' : undefined),
     entity: ({ response }) => str(response?.attempt?.id),

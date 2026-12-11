@@ -218,6 +218,19 @@ model User {
   emailRemindersOff   Boolean       @default(false)
   lastReminderAt      DateTime?
   mustChangePassword  Boolean       @default(false)
+  // Left out of every admin number (Overview, Insights, the Monday email).
+  // Set for example.com addresses and by admins for staff test accounts.
+  isTest              Boolean       @default(false)
+  // Where the learner came from, captured on the first visit before sign-up:
+  // signupSource is the short label used in reports (utm_source, else the
+  // referring site, else "direct"). signupDevice is phone, tablet or desktop.
+  signupSource        String?
+  utmSource           String?
+  utmMedium           String?
+  utmCampaign         String?
+  signupReferrer      String?
+  signupLandingPath   String?
+  signupDevice        String?
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -247,6 +260,8 @@ model User {
   admReviews           AdmReview[]
   admStaff             AdmStaff?
   admTickets           AdmTicket[]
+
+  @@index([role, createdAt])
 }
 
 // A self-directed learner account. This is separate from `Student`, which is

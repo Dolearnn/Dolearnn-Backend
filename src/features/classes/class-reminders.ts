@@ -4,6 +4,7 @@ import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { classFit } from './classes.rules';
 import { classEmail, listProLearners, placementsFor } from './classes.service';
+import { messageSent } from '../metrics/events';
 
 /*
  * About an hour before each published class, the Pro learners placed in it get
@@ -38,12 +39,17 @@ export async function sendClassReminders(now = new Date()) {
     const body = `${row.topic ? `Today: ${row.topic}. ` : ''}Join opens 10 minutes before the start.`;
     await prisma.notification.createMany({ data: placed.map((learner) => ({ userId: learner.id, role: learner.role, title, body, link: path })) });
 
-    if (env.REMINDER_EMAILS_ENABLED) {
-      for (const learner of placed.filter((user) => !user.emailRemindersOff)) {
-        await sendEmail(classEmail(learner, { title, body, cta: 'Open the class', path })).catch((error) =>
-          console.error('Class reminder email failed:', (error as Error).message),
-        );
+    for (const learner of placed) {
+      let emailed = false;
+      if (env.REMINDER_EMAILS_ENABLED && !learner.emailRemindersOff) {
+        emailed = await sendEmail(classEmail(learner, { title, body, cta: 'Open the class', path }))
+          .then(() => true)
+          .catch((error) => {
+            console.error('Class reminder email failed:', (error as Error).message);
+            return false;
+          });
       }
+      messageSent({ user: learner, kind: 'class_reminder', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: path });
     }
     recordActivity({
       actor: null,

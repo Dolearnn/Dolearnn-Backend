@@ -12,6 +12,7 @@ import { reportAdminRoutes } from './reports/report-admin.routes';
 import { sessionAdminRoutes } from './sessions/session-admin.routes';
 import { studentAdminRoutes } from './students/student-admin.routes';
 import { teacherAdminRoutes } from './teachers/teacher-admin.routes';
+import { metricsAdminRoutes } from '../metrics/metrics.routes';
 
 export const adminRoutes = Router();
 
@@ -20,6 +21,7 @@ adminRoutes.use('/accounts', accountAdminRoutes);
 adminRoutes.use('/audit', auditAdminRoutes);
 adminRoutes.use('/classes', classAdminRoutes);
 adminRoutes.use('/leads', leadAdminRoutes);
+adminRoutes.use('/metrics', metricsAdminRoutes);
 adminRoutes.use('/payments', paymentAdminRoutes);
 adminRoutes.use('/plans', planAdminRoutes);
 adminRoutes.use('/quiz', quizAdminRoutes);

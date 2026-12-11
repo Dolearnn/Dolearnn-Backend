@@ -8,6 +8,7 @@ import { setupSwagger } from './docs/swagger';
 import { AppError } from './lib/http';
 import { errorHandler, notFoundHandler } from './middleware/error';
 import { activityLog } from './middleware/activity-log';
+import { withRequestContext } from './lib/request-context';
 import { routes } from './routes';
 
 function isLocalDevOrigin(origin: string) {
@@ -78,7 +79,7 @@ export function createApp() {
     })
   })
   setupSwagger(app);
-  app.use('/api', activityLog, routes);
+  app.use('/api', withRequestContext, activityLog, routes);
   app.use(notFoundHandler);
   app.use(errorHandler);
 

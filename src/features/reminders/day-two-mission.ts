@@ -6,6 +6,7 @@ import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { createNotification } from '../notifications/notification.service';
 import { lagosDay } from '../quiz/quiz.service';
 import { unsubscribeLink } from './reminders.service';
+import { messageSent } from '../metrics/events';
 
 /*
  * The day after sign-up, at 6 pm Nigerian time, a new learner gets one message:
@@ -156,6 +157,7 @@ export async function sendDayTwoMissions({ now = new Date(), dryRun = false } = 
       }
     }
 
+    messageSent({ user: learner, kind: 'day_two_mission', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: mission.path });
     recordActivity({
       actor: null,
       action: 'MISSION_MESSAGE_SENT',

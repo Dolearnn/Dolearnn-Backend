@@ -7,6 +7,7 @@ import { lagosDay } from '../quiz/quiz.service';
 import { unsubscribeLink } from '../reminders/reminders.service';
 import { subscriptionOf } from './billing.service';
 import { getRules } from './plans';
+import { messageSent } from '../metrics/events';
 
 /*
  * Pro never renews by itself. Before it runs out the learner hears from us
@@ -225,6 +226,13 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
       }
     }
 
+    messageSent({
+      user,
+      kind: `renewal_${stage.toLowerCase()}`,
+      title: message.title,
+      channels: emailed ? ['in_app', 'email'] : ['in_app'],
+      link: path,
+    });
     recordActivity({
       actor: null,
       action: 'PLAN_RENEWAL_REMINDER_SENT',

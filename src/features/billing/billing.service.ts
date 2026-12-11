@@ -14,6 +14,7 @@ import { naira } from '../../lib/pricing';
 import { applyConsultationTransaction, isAdmissionsReference } from '../admissions/consult.service';
 import { createAdminNotifications, createNotification } from '../notifications/notification.service';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
+import { ProductEvent, eventAction, trackEvent } from '../metrics/events';
 import { assertDetailsComplete } from './checkout-details';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
@@ -162,7 +163,18 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
   if (plan === 'PRO') return;
 
   const [usage, rules] = await Promise.all([getUsage(user.id), getRules()]);
+  const limitHit = (limit: 'utme_paper' | 'daily_quizzes', used: number) =>
+    trackEvent({
+      user,
+      event: ProductEvent.FREE_LIMIT_HIT,
+      summary:
+        limit === 'utme_paper'
+          ? 'Hit the free limit: this month’s UTME paper is used'
+          : `Hit the free limit: ${used} quizzes today`,
+      metadata: { limit, used },
+    });
   if (options.utme && usage.utmePapersThisMonth >= rules.utmePapersPerMonth) {
+    limitHit('utme_paper', usage.utmePapersThisMonth);
     throw new AppError(
       402,
       'You have used this month’s free UTME paper. Upgrade to Pro for unlimited full papers, or try again next month.',
@@ -170,6 +182,7 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
     );
   }
   if (!options.utme && usage.quizzesToday >= rules.quizzesPerDay) {
+    limitHit('daily_quizzes', usage.quizzesToday);
     throw new AppError(
       402,
       `You have used your ${rules.quizzesPerDay} free quizzes for today. Upgrade to Pro for unlimited practice, or come back tomorrow.`,
@@ -260,6 +273,14 @@ export async function startCheckout(user: BillingUser, product: PlanProduct) {
     metadata: { purchaseId: purchase.id, product, cancel_action: `${env.FRONTEND_URL.replace(/\/+$/, '')}/student/plan` },
   });
 
+  trackEvent({
+    user,
+    event: ProductEvent.CHECKOUT_STARTED,
+    entityType: 'PLAN_PURCHASE',
+    entityId: purchase.id,
+    summary: `Started paying for ${plan.name} (${naira(amount)})`,
+    metadata: { product, amount, reference: purchase.reference },
+  });
   return { authorizationUrl: transaction.authorization_url, reference: purchase.reference };
 }
 
@@ -321,6 +342,30 @@ async function announce(purchaseId: string) {
   });
   if (!purchase?.endsAt) return;
   const { name } = await getPlanRow(purchase.product);
+  // The device is the one the learner paid from: Paystack's webhook is not it.
+  const checkout = await prisma.auditLog.findFirst({
+    where: { action: eventAction(ProductEvent.CHECKOUT_STARTED), entityId: purchase.id },
+    select: { userAgent: true, ipAddress: true },
+  });
+  const earlier = await prisma.planPurchase.count({
+    where: { userId: purchase.userId, status: PlanPurchaseStatus.PAID, id: { not: purchase.id }, paidAt: { lt: purchase.paidAt ?? new Date() } },
+  });
+  trackEvent({
+    user: purchase.user,
+    event: ProductEvent.PAYMENT_SUCCEEDED,
+    entityType: 'PLAN_PURCHASE',
+    entityId: purchase.id,
+    summary: `Paid ${naira(purchase.amount)} for ${name}${earlier > 0 ? ' (renewal)' : ''}`,
+    metadata: {
+      product: purchase.product,
+      amount: purchase.amount,
+      gateway: purchase.gateway,
+      renewal: earlier > 0,
+      reference: purchase.reference,
+    },
+    userAgent: checkout?.userAgent ?? null,
+    ipAddress: checkout?.ipAddress ?? null,
+  });
   await createNotification({
     userId: purchase.user.id,
     role: purchase.user.role,
@@ -571,7 +616,11 @@ export async function listPlanPurchases(query: PlanReportFilters) {
       },
     }),
     prisma.planPurchase.groupBy({ by: ['product', 'status'], where: money, _count: { _all: true }, _sum: { amount: true } }),
-    prisma.planPurchase.aggregate({ where: { ...money, paidAt: { gte: monthStart } }, _sum: { amount: true } }),
+    // The same rule as the shared Pro revenue metric: test accounts left out.
+    prisma.planPurchase.aggregate({
+      where: { ...money, paidAt: { gte: monthStart }, user: { ...(learnerWhere ?? {}), isTest: false } },
+      _sum: { amount: true },
+    }),
     prisma.planPurchase.count({
       where: { ...where, status: PlanPurchaseStatus.FAILED, createdAt: { gte: new Date(now.getTime() - FAILED_WITHIN_DAYS * DAY_MS) } },
     }),

@@ -7,6 +7,7 @@ import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { sendEmail } from '../../lib/email';
 import { createAdminNotifications } from '../notifications/notification.service';
+import { signupFields } from '../metrics/signup-source';
 import type {
   ChangePasswordInput,
   ForgotPasswordInput,
@@ -174,6 +175,7 @@ export async function registerAccount(input: RegisterInput) {
           passwordHash,
           authProvider: AuthProvider.EMAIL,
           role: Role.STUDENT,
+          ...signupFields(email, input.source),
           learnerProfile: { create: {} },
           parentProfile: { create: { whatsapp } },
         },
@@ -297,6 +299,7 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
           googleId: googleUser.googleId,
           authProvider: AuthProvider.GOOGLE,
           role: Role.STUDENT,
+          ...signupFields(googleUser.email, input.source),
           learnerProfile: { create: {} },
           parentProfile: { create: {} },
         },

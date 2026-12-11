@@ -1,5 +1,6 @@
 import { Role } from '@prisma/client';
 import { z } from 'zod';
+import { signupSourceSchema } from '../metrics/signup-source';
 
 // There is one kind of self-service account: the learner. Older clients may
 // still send "PARENT"; it is accepted and ignored.
@@ -14,6 +15,7 @@ export const registerSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
   whatsapp: z.string().trim().optional(),
   accountType: selfServiceRole,
+  source: signupSourceSchema,
 });
 
 export const loginSchema = z.object({
@@ -24,6 +26,7 @@ export const loginSchema = z.object({
 export const googleAuthSchema = z.object({
   idToken: z.string().min(1, 'Google ID token is required'),
   accountType: selfServiceRole,
+  source: signupSourceSchema,
 });
 
 export const changePasswordSchema = z.object({

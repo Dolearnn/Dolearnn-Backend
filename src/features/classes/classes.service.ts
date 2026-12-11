@@ -19,6 +19,8 @@ import {
   type ClassKind,
   type Placement,
 } from './classes.rules';
+import { ProductEvent, messageSent, trackEvent } from '../metrics/events';
+
 
 type Actor = { id: string; role: Role; email: string };
 
@@ -395,12 +397,17 @@ async function tellWhoMissed(row: ClassRow) {
   const body = `Notes and recording are ready${row.topic ? ` for ${row.topic}` : ''}. Watch it before the next class.`;
   await prisma.notification.createMany({ data: missed.map((learner) => ({ userId: learner.id, role: learner.role, title, body, link: path })) });
 
-  if (env.REMINDER_EMAILS_ENABLED) {
-    for (const learner of missed.filter((user) => !user.emailRemindersOff)) {
-      await sendEmail(classEmail(learner, { title, body, cta: 'Watch the recording', path })).catch((error) =>
-        console.error('Missed-class email failed:', (error as Error).message),
-      );
+  for (const learner of missed) {
+    let emailed = false;
+    if (env.REMINDER_EMAILS_ENABLED && !learner.emailRemindersOff) {
+      emailed = await sendEmail(classEmail(learner, { title, body, cta: 'Watch the recording', path }))
+        .then(() => true)
+        .catch((error) => {
+          console.error('Missed-class email failed:', (error as Error).message);
+          return false;
+        });
     }
+    messageSent({ user: learner, kind: 'missed_class', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: path });
   }
 }
 
@@ -495,11 +502,21 @@ export async function joinClass(user: { id: string; role: Role }, id: string, no
   if (window.state === 'ENDED') throw new AppError(409, 'This class has ended. The recording will be up the same evening.', 'CLASS_ENDED');
   if (!row.meetLink) throw new AppError(409, 'The link for this class is not ready yet. Please tell us on WhatsApp.');
 
-  await prisma.liveClassAttendance.upsert({
-    where: { classId_userId: { classId: id, userId: user.id } },
-    create: { classId: id, userId: user.id, joinedAt: now },
-    update: {},
+  // The first join is the attendance; opening the link again later is not a new one.
+  const { count } = await prisma.liveClassAttendance.createMany({
+    data: [{ classId: id, userId: user.id, joinedAt: now }],
+    skipDuplicates: true,
   });
+  if (count === 1) {
+    trackEvent({
+      user,
+      event: ProductEvent.CLASS_JOINED,
+      entityType: 'LIVE_CLASS',
+      entityId: id,
+      summary: `Joined the ${row.subjectName} class${row.topic ? ` (${row.topic})` : ''}`,
+      metadata: { kind: row.kind, department: row.department, subject: row.subjectName, startsAt: row.startsAt.toISOString() },
+    });
+  }
   return { meetLink: row.meetLink };
 }
 

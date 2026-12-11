@@ -1,6 +1,7 @@
 import { Prisma, QuestionStatus, SessionStatus } from '@prisma/client';
 import { prisma } from '../../../lib/prisma';
 import { createTtlCache } from '../../../lib/ttl-cache';
+import { learnerSql } from '../../metrics/metrics.service';
 
 // The impact report scans quiz attempts, so it is computed at most once a minute
 // per server instance no matter how often the admin page is opened.
@@ -83,12 +84,14 @@ async function buildImpactReport() {
       _sum: { amount: true },
       where: { status: 'PAID' },
     }),
-    // A learner is the child profile a parent quizzed for, or the account itself.
+    // A learner is the child profile a parent quizzed for, or the account
+    // itself. Staff, teachers and test accounts are left out (shared rule).
     prisma.$queryRaw<LearnerRow[]>(Prisma.sql`
       WITH s AS (
-        SELECT COALESCE("studentId", "userId") AS learner, "submittedAt"
-        FROM "QuizAttempt"
-        WHERE "status" = 'SUBMITTED' AND "submittedAt" IS NOT NULL
+        SELECT COALESCE(q."studentId", q."userId") AS learner, q."submittedAt"
+        FROM "QuizAttempt" q
+        JOIN "User" u ON u."id" = q."userId"
+        WHERE ${learnerSql} AND q."status" = 'SUBMITTED' AND q."submittedAt" IS NOT NULL
       ),
       per AS (
         SELECT learner,
@@ -111,9 +114,11 @@ async function buildImpactReport() {
     // First vs latest score for every learner + subject with two or more attempts.
     prisma.$queryRaw<ImprovementRow[]>(Prisma.sql`
       WITH s AS (
-        SELECT COALESCE("studentId", "userId") AS learner, "subjectId", "scorePercent", "submittedAt"
-        FROM "QuizAttempt"
-        WHERE "status" = 'SUBMITTED' AND "scorePercent" IS NOT NULL AND "submittedAt" IS NOT NULL AND NOT "isReview"
+        SELECT COALESCE(q."studentId", q."userId") AS learner, q."subjectId", q."scorePercent", q."submittedAt"
+        FROM "QuizAttempt" q
+        JOIN "User" u ON u."id" = q."userId"
+        WHERE ${learnerSql}
+          AND q."status" = 'SUBMITTED' AND q."scorePercent" IS NOT NULL AND q."submittedAt" IS NOT NULL AND NOT q."isReview"
       ),
       ranked AS (
         SELECT learner, "subjectId", "scorePercent",
@@ -167,7 +172,8 @@ async function buildImpactReport() {
         SELECT r.id, r."topicBreakdown" AS after_b, o."topicBreakdown" AS before_b
         FROM "QuizAttempt" r
         JOIN "QuizAttempt" o ON o.id = r."retakeOfAttemptId"
-        WHERE r."status" = 'SUBMITTED' AND o."status" = 'SUBMITTED'
+        JOIN "User" u ON u."id" = r."userId"
+        WHERE ${learnerSql} AND r."status" = 'SUBMITTED' AND o."status" = 'SUBMITTED'
           AND r."topicBreakdown" IS NOT NULL AND o."topicBreakdown" IS NOT NULL
       ),
       per AS (
