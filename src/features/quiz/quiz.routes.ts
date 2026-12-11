@@ -26,6 +26,7 @@ import {
   getProgress,
   getWeakTopics,
   listAttempts,
+  beginAttempt,
   startAttempt,
   submitAttempt,
 } from './quiz.service';
@@ -84,6 +85,15 @@ quizRoutes.get(
   asyncHandler(async (req, res) => {
     const attemptId = getRouteParam(req.params.attemptId, 'attempt id');
     const result = await getAttempt(req.user!, attemptId);
+    res.json(result);
+  }),
+);
+
+quizRoutes.post(
+  '/attempts/:attemptId/begin',
+  asyncHandler(async (req, res) => {
+    const attemptId = getRouteParam(req.params.attemptId, 'attempt id');
+    const result = await beginAttempt(req.user!, attemptId);
     res.json(result);
   }),
 );

@@ -186,6 +186,10 @@ enum QuizAttemptStatus {
   IN_PROGRESS
   SUBMITTED
   EXPIRED
+  // Handed in with almost nothing answered (for example an exam that was
+  // submitted automatically). Never graded: it stays out of scores, weak
+  // topics, progress, XP, badges and the free plan's counts.
+  INCOMPLETE
 }
 
 model User {
@@ -204,6 +208,9 @@ model User {
   hideFromLeaderboard Boolean       @default(false)
   tokenVersion        Int           @default(0)
   // Reminder emails: the learner's opt-out, and when we last wrote to them.
+  // Wrong passwords in a row since the last successful sign-in. At
+  // LOCKOUT_ALERT_AFTER the admins are told, so someone can send a reset link.
+  failedSignIns       Int           @default(0)
   emailRemindersOff   Boolean       @default(false)
   lastReminderAt      DateTime?
   mustChangePassword  Boolean       @default(false)
@@ -860,9 +867,15 @@ model QuizAttempt {
   // Ordered snapshot of the questions served, so grading never depends on the
   // question bank staying the same.
   questionIds       String[]
+  // The topics the learner picked, sorted; empty when the quiz covers whole
+  // subjects. Two attempts are only compared when these match.
+  topicIds          String[]          @default([])
   totalQuestions    Int
   timeLimitSecs     Int?
   startedAt         DateTime          @default(now())
+  // Exam mode: when the learner pressed "Start exam" after the rules screen.
+  // The time limit runs from here.
+  begunAt           DateTime?
   expiresAt         DateTime?
   submittedAt       DateTime?
   correctCount      Int?

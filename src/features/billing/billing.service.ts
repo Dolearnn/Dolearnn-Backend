@@ -3,6 +3,7 @@ import {
   PaymentGateway,
   PlanProduct,
   PlanPurchaseStatus,
+  QuizAttemptStatus,
   Prisma,
   Role,
 } from '@prisma/client';
@@ -80,10 +81,17 @@ async function getUsage(userId: string) {
         isDaily: false,
         isUtme: false,
         arenaEntry: { is: null },
+        // An Incomplete quiz is handed back: it does not use up a free one.
+        status: { not: QuizAttemptStatus.INCOMPLETE },
       },
     }),
     prisma.quizAttempt.count({
-      where: { userId, isUtme: true, startedAt: { gte: lagosMonthStart() } },
+      where: {
+        userId,
+        isUtme: true,
+        startedAt: { gte: lagosMonthStart() },
+        status: { not: QuizAttemptStatus.INCOMPLETE },
+      },
     }),
   ]);
   return { quizzesToday, utmePapersThisMonth };

@@ -10,6 +10,7 @@ import {
   getDailyLeaderboard,
   getDailyState,
   setDailyNickname,
+  suggestDailyNickname,
   startDaily,
   type DailyIdentity,
 } from './daily.service';
@@ -78,6 +79,17 @@ dailyRoutes.get(
   optionalAuth,
   asyncHandler(async (req, res) => {
     res.json(await getDailyLeaderboard(identityOf(req, undefined).userId));
+  }),
+);
+
+// A free nickname that follows the rules, offered before the learner types.
+dailyRoutes.get(
+  '/nickname/suggestion',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const { userId } = identityOf(req, undefined);
+    if (!userId) throw new AppError(403, 'Only learner accounts have a nickname');
+    res.json(await suggestDailyNickname(userId));
   }),
 );
 

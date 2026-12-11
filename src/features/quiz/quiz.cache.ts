@@ -99,23 +99,47 @@ export function getCatalogIndex() {
   return catalogCache.get('catalog', loadCatalogIndex);
 }
 
+/** Two questions with the same wording, however they are spaced or capitalised, share a key. */
+export function wordingKey(text: string) {
+  return text.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+/** Keeps the first question for each wording. */
+export function dropTwins<T extends { text: string }>(rows: T[]) {
+  const seen = new Set<string>();
+  return rows.filter((row) => {
+    const key = wordingKey(row.text);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /**
  * Ids (and topics) of every published question for an exam/subject. Picking a
  * random sample from this in memory is far cheaper than `ORDER BY random()`
  * against the question table on every quiz start.
+ *
+ * The bank holds one copy of a question per exam it suits (JAMB, WAEC, NECO...).
+ * With no exam chosen those copies would all be in the pool and the same
+ * question could come up two or three times in one quiz, so only one copy of
+ * each wording is kept. Ordering by id keeps the surviving copy the same
+ * between loads, which the "avoid recently seen questions" check relies on.
  */
-export function getQuestionPool(examId: string | null, subjectId: string) {
-  return poolCache.get(`${examId ?? 'any'}:${subjectId}`, () =>
-    prisma.question.findMany({
+export function getQuestionPool(examId: string | null, subjectId: string): Promise<PoolQuestion[]> {
+  return poolCache.get(`${examId ?? 'any'}:${subjectId}`, async () => {
+    const rows = await prisma.question.findMany({
       where: {
         subjectId,
         status: QuestionStatus.PUBLISHED,
         ...(examId ? { examId } : {}),
       },
-      select: { id: true, topicId: true },
+      orderBy: { id: 'asc' },
+      select: { id: true, topicId: true, text: true },
       take: MAX_POOL_SIZE,
-    }),
-  );
+    });
+    return dropTwins(rows).map(({ id, topicId }) => ({ id, topicId }));
+  });
 }
 
 export function invalidateQuizCaches() {

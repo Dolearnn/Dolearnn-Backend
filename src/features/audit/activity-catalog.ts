@@ -119,6 +119,9 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
     actorFromEmail: true,
     entity: ({ body }) => str(body?.email),
   }),
+  r('POST', '/admin/accounts/:userId/reset-link', 'RESET_LINK_SENT', C.AUTH, 'USER', 'Sent a learner a password reset link', 'send a learner a reset link', {
+    detail: ({ response }) => join(str(response?.name), response?.emailed ? 'by email' : 'email failed', response?.whatsappUrl ? 'WhatsApp message ready' : undefined),
+  }),
   r('POST', '/auth/reset-password', 'PASSWORD_RESET', C.AUTH, 'USER', 'Reset their password from the email link', 'reset their password', {
     guests: true,
     entity: ({ response }) => str(response?.user?.id) ?? 'reset-link',

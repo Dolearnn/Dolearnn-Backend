@@ -29,7 +29,7 @@ const envSchema = z.object({
   FRONTEND_URLS: z.string().optional(),
   JWT_SECRET: z.string().min(24).optional(),
   JWT_EXPIRES_IN: z.string().default('7d'),
-  RESET_PASSWORD_EXPIRES_IN_MINUTES: z.coerce.number().int().positive().default(30),
+  RESET_PASSWORD_EXPIRES_IN_MINUTES: z.coerce.number().int().positive().default(60),
   ENABLE_API_DOCS: z
     .enum(['true', 'false'])
     .optional()

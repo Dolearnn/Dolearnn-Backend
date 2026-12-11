@@ -404,31 +404,59 @@ const compact = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
 // cases; the words are matched inside the nickname, so none may be part of a real name.
 const NOT_ALLOWED = ['admin', 'dolearn', 'moderator', 'hiddenlearner', 'fuck', 'shit', 'bitch', 'asshole', 'porn', 'nigger', 'nigga'];
 
-export async function setDailyNickname(userId: string, input: string) {
-  const nickname = input.trim();
+/** Why a nickname breaks the rules, or null when it is fine (it may still be taken). */
+export function nicknameProblem(nickname: string, fullName: string) {
   if (!/^[A-Za-z0-9_]{3,20}$/.test(nickname)) {
-    throw new AppError(400, 'Use 3 to 20 letters, numbers or underscores, with no spaces.');
+    return 'Use 3 to 20 letters, numbers or underscores, with no spaces.';
   }
-  if (/\d{7,}/.test(nickname)) {
-    throw new AppError(400, 'A nickname cannot contain a phone number.');
-  }
-
+  if (/\d{7,}/.test(nickname)) return 'A nickname cannot contain a phone number.';
   const key = compact(nickname);
   if (NOT_ALLOWED.some((word) => key.includes(word))) {
-    throw new AppError(400, 'That nickname is not allowed. Please choose another.');
+    return 'That nickname is not allowed. Please choose another.';
   }
+  if (key === compact(fullName)) return 'Choose a nickname that is not your full name.';
+  return null;
+}
 
+const NICKNAME_WORDS = ['Star', 'Ace', 'Champ', 'Whiz', 'Pro'];
+
+/**
+ * A nickname that follows the rules and is free right now, built from the
+ * learner's first name ("Ada_Star27"), so nobody has to guess at one. Null in
+ * the unlikely case that every try was taken.
+ */
+export async function suggestDailyNickname(userId: string) {
   const account = await prisma.user.findUnique({ where: { id: userId }, select: { name: true } });
   if (!account) throw new AppError(404, 'Account not found');
-  if (key === compact(account.name)) {
-    throw new AppError(400, 'Choose a nickname that is not your full name.');
-  }
+
+  const first = (account.name.trim().split(/\s+/)[0] ?? '').replace(/[^A-Za-z0-9]/g, '').slice(0, 10);
+  const base = first.length >= 2 ? first[0].toUpperCase() + first.slice(1).toLowerCase() : 'Learner';
+  const candidates = Array.from({ length: 12 }, () => {
+    const word = NICKNAME_WORDS[Math.floor(Math.random() * NICKNAME_WORDS.length)];
+    return `${base}_${word}${10 + Math.floor(Math.random() * 90)}`;
+  }).filter((candidate) => nicknameProblem(candidate, account.name) === null);
+
+  const taken = await prisma.user.findMany({
+    where: { OR: candidates.map((candidate) => ({ nickname: { equals: candidate, mode: 'insensitive' as const } })) },
+    select: { nickname: true },
+  });
+  const takenKeys = new Set(taken.map((row) => row.nickname?.toLowerCase()));
+  return { nickname: candidates.find((candidate) => !takenKeys.has(candidate.toLowerCase())) ?? null };
+}
+
+export async function setDailyNickname(userId: string, input: string) {
+  const nickname = input.trim();
+  const account = await prisma.user.findUnique({ where: { id: userId }, select: { name: true } });
+  if (!account) throw new AppError(404, 'Account not found');
+
+  const problem = nicknameProblem(nickname, account.name);
+  if (problem) throw new AppError(400, problem);
 
   try {
     await prisma.user.update({ where: { id: userId }, data: { nickname } });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      throw new AppError(409, 'That nickname is taken. Please choose another.');
+      throw new AppError(409, 'That nickname is taken. Please choose another.', 'NICKNAME_TAKEN');
     }
     throw error;
   }

@@ -12,6 +12,7 @@ import { prisma } from '../../lib/prisma';
 import {
   getCatalogIndex,
   getQuestionPool,
+  wordingKey,
   type PoolQuestion,
 } from './quiz.cache';
 import { buildExamPlan, type ExamPlanTopic } from './quiz-exam-plan';
@@ -58,6 +59,16 @@ const WEAK_TOPIC_BELOW_PERCENT = 60;
 const RETAKE_MIN_QUESTIONS = 5;
 const RETAKE_MAX_QUESTIONS = 20;
 const SUGGEST_TUTORING_BELOW_PERCENT = 75;
+// A quiz handed in with fewer than this share of its questions answered is
+// marked Incomplete instead of being graded.
+const INCOMPLETE_BELOW_SHARE = 0.1;
+// A question the learner was served in this many days before a quiz is not
+// new to them, so getting it right is not proof of improvement.
+const SEEN_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+// "vs last time" needs at least this many new questions to mean anything.
+const MIN_FRESH_QUESTIONS = 3;
+// "Start exam" may restart the clock only this soon after the paper was made.
+const BEGIN_WINDOW_MS = 30 * 60 * 1000;
 // Progress looks at this many of a learner's most recent submitted attempts.
 const PROGRESS_ATTEMPT_LIMIT = 200;
 // A topic needs this many answered questions in both the first and the latest
@@ -215,10 +226,54 @@ export function attemptSummary(attempt: AttemptRow, subjects: AttemptSubject[] =
     totalQuestions: attempt.totalQuestions,
     timeLimitSecs: attempt.timeLimitSecs,
     startedAt: attempt.startedAt,
+    begunAt: attempt.begunAt,
     expiresAt: attempt.expiresAt,
     submittedAt: attempt.submittedAt,
     retakeOfAttemptId: attempt.retakeOfAttemptId,
   };
+}
+
+/** True when so little was answered that grading it would say nothing about the learner. */
+export function isIncomplete(answered: number, total: number) {
+  return total > 0 && answered < total * INCOMPLETE_BELOW_SHARE;
+}
+
+/** Two attempts are comparable only when they cover the same picked topics. */
+export function sameTopics(a: string[], b: string[]) {
+  return a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
+}
+
+/**
+ * The questions in this attempt the learner had not been served in the two
+ * weeks before it, by wording, so another exam's copy of a question counts as
+ * seen too.
+ */
+async function freshQuestionIds(
+  attempt: Pick<AttemptRow, 'id' | 'userId' | 'studentId' | 'startedAt' | 'questionIds'>,
+  questions: { id: string; text: string }[],
+) {
+  const earlier = await prisma.quizAttempt.findMany({
+    where: {
+      userId: attempt.userId,
+      studentId: attempt.studentId,
+      id: { not: attempt.id },
+      startedAt: { lt: attempt.startedAt, gte: new Date(attempt.startedAt.getTime() - SEEN_WINDOW_MS) },
+    },
+    select: { questionIds: true },
+  });
+  const seenIds = new Set(earlier.flatMap((row) => row.questionIds));
+  if (seenIds.size === 0) return new Set(questions.map((question) => question.id));
+
+  const seenTwins = await prisma.question.findMany({
+    where: { id: { in: [...seenIds] }, text: { in: questions.map((question) => question.text) } },
+    select: { text: true },
+  });
+  const seenWording = new Set(seenTwins.map((row) => wordingKey(row.text)));
+  return new Set(
+    questions
+      .filter((question) => !seenIds.has(question.id) && !seenWording.has(wordingKey(question.text)))
+      .map((question) => question.id),
+  );
 }
 
 function tutoringSuggestion(
@@ -264,16 +319,30 @@ function tutoringSuggestion(
   };
 }
 
-// The learner's previous submitted attempt in the same subject, so a retake can
-// show whether they improved. Served by the (userId, subjectId, startedAt) index.
-async function previousAttemptComparison(attempt: AttemptRow, scorePercent: number) {
+// The learner's previous attempt of the same kind, so the result can say
+// whether they improved. Like is compared with like: the same subject(s), exam,
+// mode and picked topics, so a one-topic drill is never set against a mixed
+// diagnostic. Only questions that were new to the learner count towards this
+// attempt's side, because a question seen last week proves memory, not progress.
+async function previousAttemptComparison(
+  attempt: AttemptRow,
+  questions: { id: string; correctOptionId: string }[],
+  fresh: Set<string>,
+) {
   if (!attempt.submittedAt || attempt.isReview) return null;
+
+  const counted = questions.filter((question) => fresh.has(question.id));
+  if (counted.length < Math.min(MIN_FRESH_QUESTIONS, questions.length)) return null;
 
   const previous = await prisma.quizAttempt.findFirst({
     where: {
       userId: attempt.userId,
       studentId: attempt.studentId,
       ...sameSubjectsWhere(attempt),
+      examId: attempt.examId,
+      mode: attempt.mode,
+      isUtme: attempt.isUtme,
+      topicIds: { equals: attempt.topicIds },
       status: QuizAttemptStatus.SUBMITTED,
       scorePercent: { not: null },
       submittedAt: { lt: attempt.submittedAt },
@@ -284,17 +353,33 @@ async function previousAttemptComparison(attempt: AttemptRow, scorePercent: numb
 
   if (!previous || previous.scorePercent === null) return null;
 
+  const answers = (attempt.answers ?? {}) as Record<string, string>;
+  const freshScorePercent = percent(
+    counted.filter((question) => answers[question.id] === question.correctOptionId).length,
+    counted.length,
+  );
+
   return {
     previousScorePercent: previous.scorePercent,
     previousSubmittedAt: previous.submittedAt,
-    changePoints: scorePercent - previous.scorePercent,
+    changePoints: freshScorePercent - previous.scorePercent,
+    // How many of this quiz's questions were new, and the score on just those.
+    freshQuestions: counted.length,
+    freshScorePercent,
+    repeatedQuestions: questions.length - counted.length,
   };
 }
 
 // Before vs after for a retake: each topic the retake covered, scored in the
 // original attempt and in the retake. Totals use only those topics, so the
-// comparison is like for like.
-async function retakeComparison(attempt: AttemptRow, breakdown: TopicBreakdown[]) {
+// comparison is like for like, and the retake side counts only questions that
+// were new to the learner. A topic with no new questions is left out.
+async function retakeComparison(
+  attempt: AttemptRow,
+  questions: { id: string; topicId: string; correctOptionId: string }[],
+  fresh: Set<string>,
+  topicNames: Map<string, string>,
+) {
   if (!attempt.retakeOfAttemptId) return null;
 
   const original = await prisma.quizAttempt.findFirst({
@@ -303,29 +388,37 @@ async function retakeComparison(attempt: AttemptRow, breakdown: TopicBreakdown[]
   });
   if (!original) return null;
 
+  const answers = (attempt.answers ?? {}) as Record<string, string>;
+  const after = new Map<string, { attempted: number; correct: number }>();
+  for (const question of questions) {
+    if (!fresh.has(question.id)) continue;
+    const entry = after.get(question.topicId) ?? { attempted: 0, correct: 0 };
+    entry.attempted += 1;
+    if (answers[question.id] === question.correctOptionId) entry.correct += 1;
+    after.set(question.topicId, entry);
+  }
+
   const before = new Map(
     ((original.topicBreakdown ?? []) as TopicBreakdown[]).map((topic) => [topic.topicId, topic]),
   );
-  const topics = breakdown
-    .filter((topic) => before.has(topic.topicId))
-    .map((topic) => {
-      const was = before.get(topic.topicId)!;
-      return {
-        topicId: topic.topicId,
-        name: topic.name,
-        beforePercent: percent(was.correct, was.attempted),
-        afterPercent: percent(topic.correct, topic.attempted),
-      };
-    });
-  if (topics.length === 0) return null;
+  const covered = [...after.keys()].filter((topicId) => before.has(topicId));
+  if (covered.length === 0) return null;
 
-  const sum = (list: TopicBreakdown[], key: 'correct' | 'attempted') =>
-    list.reduce((total, topic) => total + topic[key], 0);
-  const covered = new Set(topics.map((topic) => topic.topicId));
-  const beforeTopics = [...before.values()].filter((topic) => covered.has(topic.topicId));
-  const afterTopics = breakdown.filter((topic) => covered.has(topic.topicId));
-  const beforePercent = percent(sum(beforeTopics, 'correct'), sum(beforeTopics, 'attempted'));
-  const afterPercent = percent(sum(afterTopics, 'correct'), sum(afterTopics, 'attempted'));
+  const topics = covered.map((topicId) => {
+    const was = before.get(topicId)!;
+    const now = after.get(topicId)!;
+    return {
+      topicId,
+      name: topicNames.get(topicId) ?? was.name,
+      beforePercent: percent(was.correct, was.attempted),
+      afterPercent: percent(now.correct, now.attempted),
+    };
+  });
+
+  const total = (key: 'correct' | 'attempted', side: Map<string, { attempted: number; correct: number }>) =>
+    covered.reduce((sum, topicId) => sum + side.get(topicId)![key], 0);
+  const beforePercent = percent(total('correct', before), total('attempted', before));
+  const afterPercent = percent(total('correct', after), total('attempted', after));
 
   return {
     originalAttemptId: original.id,
@@ -345,11 +438,18 @@ async function submittedAttemptView(attempt: AttemptRow) {
     subjectId: topicSubjectId(topic, index.subjectIdByTopicId) ?? attempt.subjectId,
   }));
   const scorePercent = attempt.scorePercent ?? 0;
-  const [questions, comparison, retake, subjects] = await Promise.all([
+  const [questions, subjects] = await Promise.all([
     loadQuestionsInOrder(attempt.questionIds, false),
-    previousAttemptComparison(attempt, scorePercent),
-    retakeComparison(attempt, breakdown),
     attemptSubjects(attempt),
+  ]);
+  // Reviews and the Daily are never compared, so they skip the look-back.
+  const compared = !attempt.isReview && !attempt.isDaily;
+  const fresh = compared ? await freshQuestionIds(attempt, questions) : new Set<string>();
+  const [comparison, retake] = await Promise.all([
+    compared ? previousAttemptComparison(attempt, questions, fresh) : null,
+    compared
+      ? retakeComparison(attempt, questions, fresh, new Map(breakdown.map((topic) => [topic.topicId, topic.name])))
+      : null,
   ]);
 
   return {
@@ -387,6 +487,21 @@ async function submittedAttemptView(attempt: AttemptRow) {
         isCorrect: yourAnswer === question.correctOptionId,
       };
     }),
+  };
+}
+
+// What the learner sees for a quiz handed in with almost nothing answered:
+// no score and no review, just what happened and a way to start again.
+async function incompleteAttemptView(attempt: AttemptRow) {
+  const answers = (attempt.answers ?? {}) as Record<string, string>;
+  return {
+    attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
+    incomplete: {
+      answered: Object.keys(answers).length,
+      totalQuestions: attempt.totalQuestions,
+      topicIds: attempt.topicIds,
+      isUtme: attempt.isUtme,
+    },
   };
 }
 
@@ -536,6 +651,7 @@ async function startMistakesReview(user: QuizUser, input: StartAttemptInput) {
   return {
     attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
     questions: questions.map(playableQuestion),
+    shortened: null,
   };
 }
 
@@ -659,6 +775,7 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
       mode: isMock ? QuizMode.MOCK : input.mode,
       isUtme: utme,
       questionIds: questions.map((question) => question.id),
+      topicIds: [...topicIds].sort(),
       totalQuestions: questions.length,
       timeLimitSecs,
       startedAt,
@@ -668,10 +785,46 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
     include: { subject: { select: { id: true, name: true } } },
   });
 
+  // Fewer questions than asked for: the learner is told, never padded with repeats.
+  const asked = utme
+    ? subjects.reduce(
+        (sum, subject) =>
+          sum + (subject!.slug === UTME_ENGLISH_SLUG ? UTME_ENGLISH_QUESTIONS : UTME_SUBJECT_QUESTIONS),
+        0,
+      )
+    : input.count;
+
   return {
     attempt: attemptSummary(attempt, await attemptSubjects(attempt)),
     questions: questions.map(playableQuestion),
+    shortened: questions.length < asked ? { requested: asked, available: questions.length } : null,
   };
+}
+
+/**
+ * "Start exam": the time limit runs from now, not from when the paper was made,
+ * so reading the rules costs the learner nothing. Safe to call again (the first
+ * call wins), and ignored long after the paper was created, where the original
+ * deadline stands.
+ */
+export async function beginAttempt(user: QuizUser, attemptId: string) {
+  const attempt = await findOwnAttempt(user.id, attemptId);
+  const canBegin =
+    attempt.status === QuizAttemptStatus.IN_PROGRESS &&
+    attempt.timeLimitSecs !== null &&
+    attempt.begunAt === null &&
+    Date.now() - attempt.startedAt.getTime() <= BEGIN_WINDOW_MS;
+
+  if (canBegin) {
+    const begunAt = new Date();
+    await prisma.quizAttempt.updateMany({
+      where: { id: attempt.id, userId: user.id, status: QuizAttemptStatus.IN_PROGRESS, begunAt: null },
+      data: { begunAt, expiresAt: new Date(begunAt.getTime() + attempt.timeLimitSecs! * 1000) },
+    });
+  }
+
+  const saved = canBegin ? await findOwnAttempt(user.id, attemptId) : attempt;
+  return { attempt: attemptSummary(saved, await attemptSubjects(saved)) };
 }
 
 /** Splits `total` questions between subjects as evenly as their pool sizes allow. */
@@ -711,6 +864,10 @@ export async function getAttempt(user: QuizUser, attemptId: string) {
     return submittedAttemptView(attempt);
   }
 
+  if (attempt.status === QuizAttemptStatus.INCOMPLETE) {
+    return incompleteAttemptView(attempt);
+  }
+
   if (attempt.status === QuizAttemptStatus.EXPIRED) {
     throw new AppError(410, 'This quiz attempt has expired. Please start a new one.');
   }
@@ -733,6 +890,10 @@ export async function submitAttempt(
   // stored result instead of grading again.
   if (attempt.status === QuizAttemptStatus.SUBMITTED) {
     return submittedAttemptView(attempt);
+  }
+
+  if (attempt.status === QuizAttemptStatus.INCOMPLETE) {
+    return incompleteAttemptView(attempt);
   }
 
   if (attempt.status === QuizAttemptStatus.EXPIRED) {
@@ -778,9 +939,28 @@ export async function submitAttempt(
     topics.set(question.topic.id, entry);
   }
 
+  const submittedAt = new Date();
+
+  // Almost nothing answered (a paper submitted automatically, or opened and
+  // handed straight in): record what was answered but do not grade it, so it
+  // cannot show as 0%, turn every topic weak or earn XP and badges. An Arena
+  // battle still needs a score for both players, so it is always graded.
+  if (isIncomplete(Object.keys(answers).length, questions.length) && !attempt.isReview) {
+    const inArena = (await prisma.arenaEntry.count({ where: { attemptId: attempt.id } })) > 0;
+    if (!inArena) {
+      await prisma.quizAttempt.updateMany({
+        where: { id: attempt.id, userId: user.id, status: QuizAttemptStatus.IN_PROGRESS },
+        data: { status: QuizAttemptStatus.INCOMPLETE, submittedAt, answers },
+      });
+      const saved = await findOwnAttempt(user.id, attempt.id);
+      return saved.status === QuizAttemptStatus.SUBMITTED
+        ? submittedAttemptView(saved)
+        : incompleteAttemptView(saved);
+    }
+  }
+
   const breakdown = [...topics.values()];
   const scorePercent = percent(correctCount, questions.length);
-  const submittedAt = new Date();
   const timedOut =
     attempt.expiresAt !== null &&
     submittedAt.getTime() > attempt.expiresAt.getTime() + SUBMIT_GRACE_MS;

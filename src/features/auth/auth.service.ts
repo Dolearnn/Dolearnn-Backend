@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt, { type SignOptions } from 'jsonwebtoken';
-import { AccountStatus, AuthProvider, Role, type User } from '@prisma/client';
+import { AccountStatus, AuthProvider, Prisma, Role, type User } from '@prisma/client';
 import { OAuth2Client } from 'google-auth-library';
 import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
@@ -21,6 +21,11 @@ const googleClient = new OAuth2Client();
 // bcrypt work factor. 10 (~60-100ms) is the accepted baseline and keeps login /
 // registration snappy on shared-CPU hosting; 12 was ~4x slower per hash.
 const BCRYPT_ROUNDS = 10;
+// Wrong passwords in a row before the admins are told a learner is stuck.
+export const LOCKOUT_ALERT_AFTER = 3;
+// Where an admin's "locked out" notification points; the dashboard turns it
+// into a "Send reset link" button.
+export const unlockLink = (userId: string) => `/admin/unlock/${userId}`;
 
 function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
@@ -98,7 +103,7 @@ function verifyResetPasswordToken(token: string) {
   try {
     decoded = jwt.verify(token, jwtSecret());
   } catch {
-    throw new AppError(401, 'This reset link is invalid or has expired');
+    throw new AppError(401, 'This reset link is invalid or has expired', 'RESET_LINK_INVALID');
   }
 
   if (
@@ -107,7 +112,7 @@ function verifyResetPasswordToken(token: string) {
     !decoded.sub ||
     !decoded.email
   ) {
-    throw new AppError(401, 'This reset link is invalid or has expired');
+    throw new AppError(401, 'This reset link is invalid or has expired', 'RESET_LINK_INVALID');
   }
 
   return {
@@ -142,11 +147,16 @@ function assertActive(user: Pick<User, 'status'>) {
   }
 }
 
+// The sign-up form offers "Log in instead" and "Reset password" for this code.
+function emailTaken() {
+  return new AppError(409, 'An account already exists for this email', 'EMAIL_TAKEN');
+}
+
 export async function registerAccount(input: RegisterInput) {
   const email = normalizeEmail(input.email);
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    throw new AppError(409, 'An account already exists for this email');
+    throw emailTaken();
   }
 
   const passwordHash = await bcrypt.hash(input.password, BCRYPT_ROUNDS);
@@ -156,17 +166,26 @@ export async function registerAccount(input: RegisterInput) {
   // One account type: the learner. The account profile holds billing/contact
   // details; the tutoring profile is created when the learner first needs it.
   const user = await prisma.$transaction(async (tx) => {
-    const created = await tx.user.create({
-      data: {
-        email,
-        name,
-        passwordHash,
-        authProvider: AuthProvider.EMAIL,
-        role: Role.STUDENT,
-        learnerProfile: { create: {} },
-        parentProfile: { create: { whatsapp } },
-      },
-    });
+    const created = await tx.user
+      .create({
+        data: {
+          email,
+          name,
+          passwordHash,
+          authProvider: AuthProvider.EMAIL,
+          role: Role.STUDENT,
+          learnerProfile: { create: {} },
+          parentProfile: { create: { whatsapp } },
+        },
+      })
+      .catch((error) => {
+        // Two sign-ups for one email at the same moment (a double tap): the
+        // second gets the same answer as any other existing email.
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+          throw emailTaken();
+        }
+        throw error;
+      });
 
     await createAdminNotifications(
       {
@@ -193,10 +212,35 @@ export async function loginWithPassword(input: LoginInput) {
 
   const passwordOk = await bcrypt.compare(input.password, user.passwordHash);
   if (!passwordOk) {
+    await recordFailedSignIn(user);
     throw new AppError(401, 'Invalid email or password');
   }
 
+  if (user.failedSignIns > 0) await clearFailedSignIns(user.id);
   return authResponse(user);
+}
+
+// Raw SQL on purpose: a normal update would move `updatedAt`, which would
+// cancel a reset link the learner has just asked for.
+async function recordFailedSignIn(user: Pick<User, 'id' | 'name' | 'email'>) {
+  const rows = await prisma.$queryRaw<{ failedSignIns: number }[]>`
+    UPDATE "User" SET "failedSignIns" = "failedSignIns" + 1 WHERE "id" = ${user.id}
+    RETURNING "failedSignIns"
+  `;
+  // Told once per run of failures, on the third, not on every one after it.
+  if (rows[0]?.failedSignIns !== LOCKOUT_ALERT_AFTER) return;
+
+  await createAdminNotifications({
+    title: 'Learner locked out',
+    body: `${user.name} has entered the wrong password ${LOCKOUT_ALERT_AFTER} times in a row. Send them a reset link so they can get back in.`,
+    link: unlockLink(user.id),
+  }).catch((error) => {
+    console.error('Could not raise the lockout alert:', (error as Error).message);
+  });
+}
+
+async function clearFailedSignIns(userId: string) {
+  await prisma.$executeRaw`UPDATE "User" SET "failedSignIns" = 0 WHERE "id" = ${userId}`;
 }
 
 async function verifyGoogleIdToken(input: GoogleAuthInput) {
@@ -347,8 +391,12 @@ export async function forgotPassword(input: ForgotPasswordInput) {
     return;
   }
 
-  const token = signResetPasswordToken(user);
-  const link = resetPasswordLink(token);
+  await emailResetLink(user);
+}
+
+/** Emails a fresh reset link. Returns the link, or null if the email failed. */
+async function emailResetLink(user: Pick<User, 'id' | 'email' | 'updatedAt'>) {
+  const link = resetPasswordLink(signResetPasswordToken(user));
 
   try {
     await sendEmail({
@@ -357,11 +405,49 @@ export async function forgotPassword(input: ForgotPasswordInput) {
       text: `We received a request to reset your DoLearnn password. Open this link within ${env.RESET_PASSWORD_EXPIRES_IN_MINUTES} minutes: ${link}`,
       html: `<p>We received a request to reset your DoLearnn password.</p><p><a href="${link}">Reset your password</a></p><p>This link expires in ${env.RESET_PASSWORD_EXPIRES_IN_MINUTES} minutes.</p>`,
     });
+    return link;
   } catch (error) {
     // Log it, but answer exactly as for an unknown address so the endpoint
     // never reveals which emails have accounts.
     console.error('Password reset email failed:', (error as Error).message);
+    return null;
   }
+}
+
+/** A phone number as wa.me wants it: digits only, with Nigeria's code for local numbers. */
+export function whatsappDigits(raw: string | null | undefined) {
+  const digits = (raw ?? '').replace(/\D/g, '');
+  if (digits.length < 10) return null;
+  if (digits.startsWith('0') && digits.length === 11) return `234${digits.slice(1)}`;
+  if (digits.length === 10) return `234${digits}`;
+  return digits;
+}
+
+/**
+ * An admin helping a learner who is locked out: emails them a reset link and,
+ * when the learner gave a WhatsApp number, returns a ready-to-send WhatsApp
+ * message with the same link for the admin to open.
+ */
+export async function sendResetLinkAsAdmin(userId: string) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { parentProfile: { select: { whatsapp: true } } },
+  });
+  if (!user) throw new AppError(404, 'Account not found');
+  assertActive(user);
+
+  const emailed = (await emailResetLink(user)) !== null;
+  const phone = whatsappDigits(user.parentProfile?.whatsapp);
+  const firstName = user.name.trim().split(/\s+/)[0];
+  // A second link, so the one in the email is not the one shown to the admin's phone.
+  const link = resetPasswordLink(signResetPasswordToken(user));
+  const message = `Hi ${firstName}, this is DoLearnn. Having trouble signing in? Use this link to choose a new password. It works for ${env.RESET_PASSWORD_EXPIRES_IN_MINUTES} minutes: ${link}`;
+
+  return {
+    name: user.name,
+    emailed,
+    whatsappUrl: phone ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}` : null,
+  };
 }
 
 export async function resetPassword(input: ResetPasswordInput) {
@@ -369,11 +455,11 @@ export async function resetPassword(input: ResetPasswordInput) {
   const user = await prisma.user.findUnique({ where: { id: payload.userId } });
 
   if (!user || normalizeEmail(user.email) !== normalizeEmail(payload.email)) {
-    throw new AppError(401, 'This reset link is invalid or has expired');
+    throw new AppError(401, 'This reset link is invalid or has expired', 'RESET_LINK_INVALID');
   }
 
   if (user.updatedAt.toISOString() !== payload.state) {
-    throw new AppError(401, 'This reset link is invalid or has expired');
+    throw new AppError(401, 'This reset link is invalid or has expired', 'RESET_LINK_INVALID');
   }
 
   assertActive(user);
@@ -385,6 +471,7 @@ export async function resetPassword(input: ResetPasswordInput) {
       passwordHash,
       tokenVersion: { increment: 1 },
       mustChangePassword: false,
+      failedSignIns: 0,
       authProvider:
         user.authProvider === AuthProvider.GOOGLE ? AuthProvider.BOTH : user.authProvider,
     },

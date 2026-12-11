@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { Role } from '@prisma/client';
+import { accountAdminRoutes } from './accounts/account-admin.routes';
 import { auditAdminRoutes } from './audit/audit-admin.routes';
 import { leadAdminRoutes } from './leads/lead-admin.routes';
 import { requireAuth, requireRole } from '../../middleware/auth';
@@ -14,6 +15,7 @@ import { teacherAdminRoutes } from './teachers/teacher-admin.routes';
 export const adminRoutes = Router();
 
 adminRoutes.use(requireAuth, requireRole(Role.ADMIN));
+adminRoutes.use('/accounts', accountAdminRoutes);
 adminRoutes.use('/audit', auditAdminRoutes);
 adminRoutes.use('/leads', leadAdminRoutes);
 adminRoutes.use('/payments', paymentAdminRoutes);
