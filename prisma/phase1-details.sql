@@ -15,3 +15,7 @@ ALTER TABLE "LearnerProfile" ADD COLUMN IF NOT EXISTS "checkoutDetailsAt" TIMEST
 ALTER TABLE "LearnerProfile" ADD COLUMN IF NOT EXISTS "checkoutPlan" TEXT;
 CREATE INDEX IF NOT EXISTS "LearnerProfile_checkoutDetailsAt_idx" ON "LearnerProfile" ("checkoutDetailsAt");
 CREATE INDEX IF NOT EXISTS "LearnerProfile_department_idx" ON "LearnerProfile" ("department");
+
+-- Plan names as the launch plan words them (no effect if already renamed).
+UPDATE "Plan" SET "name" = 'Pro Monthly' WHERE "product" = 'PRO_MONTH' AND "name" = 'Pro, 30 days';
+UPDATE "Plan" SET "name" = 'Pro 3 Months' WHERE "product" = 'PRO_3M' AND "name" = 'Pro, 90 days';
