@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { PlanProduct } from '@prisma/client';
 import { z } from 'zod';
 import { asyncHandler } from '../../../lib/http';
+import { DEPARTMENTS } from '../../billing/checkout-details';
 import { listPlanPurchases, recordOfflinePurchase, refundPurchase } from '../../billing/billing.service';
 
 export const planAdminRoutes = Router();
@@ -9,8 +10,14 @@ export const planAdminRoutes = Router();
 planAdminRoutes.get(
   '/purchases',
   asyncHandler(async (req, res) => {
-    const { take } = z.object({ take: z.coerce.number().int().min(1).max(200).default(50) }).parse(req.query);
-    res.json(await listPlanPurchases({ take }));
+    const filters = z
+      .object({
+        take: z.coerce.number().int().min(1).max(200).default(50),
+        product: z.nativeEnum(PlanProduct).optional(),
+        department: z.enum(DEPARTMENTS).optional(),
+      })
+      .parse(req.query);
+    res.json(await listPlanPurchases(filters));
   }),
 );
 

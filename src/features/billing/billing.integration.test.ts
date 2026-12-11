@@ -324,4 +324,40 @@ describe('billing integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
     assert.deepEqual(mine(await sendRenewalReminders({ now: ended })).map((row) => row.stage), ['ENDED']);
     assert.equal(mine(await sendRenewalReminders({ now: at(1, ended) })).length, 0);
   });
+
+  test('payments page: month revenue, active Pro, renewals due and failed, filtered by plan and department', async () => {
+    const details = (department: string) =>
+      checkoutDetailsSchema.parse({ department, stage: 'SS3', examYear: 2027, whatsapp: '08031234567', under18: false, plan: 'PRO_MONTH' });
+    const science = await makeLearner();
+    const arts = await makeLearner();
+    await saveCheckoutDetails(science.id, details('SCIENCE'));
+    await saveCheckoutDetails(arts.id, details('ARTS'));
+
+    const month = await recordOfflinePurchase(admin, { email: science.email, product: PlanProduct.PRO_MONTH, bankReference: `F${Date.now()}` });
+    // Ends in 4 days: a renewal due.
+    await prisma.planPurchase.update({ where: { id: month.id }, data: { endsAt: at(4, new Date()) } });
+    await recordOfflinePurchase(admin, { email: arts.email, product: PlanProduct.PRO_3M, bankReference: `G${Date.now()}` });
+    await prisma.planPurchase.create({
+      data: { userId: arts.id, product: PlanProduct.PRO_MONTH, amount: 7000, reference: `FAIL-${Date.now()}`, status: 'FAILED', gateway: 'PAYSTACK' },
+    });
+
+    const sci = await listPlanPurchases({ take: 50, department: 'SCIENCE' });
+    assert.ok(sci.purchases.every((row) => row.learner.department === 'SCIENCE'));
+    const sciRow = sci.subscriptions.find((row) => row.email === science.email)!;
+    assert.equal(sciRow.status, 'ACTIVE');
+    assert.equal(sciRow.department, 'SCIENCE');
+    assert.ok(!sci.subscriptions.some((row) => row.email === arts.email));
+    assert.ok(sci.figures.renewalsDue >= 1);
+
+    const artsReport = await listPlanPurchases({ take: 50, department: 'ARTS' });
+    const failedRow = artsReport.purchases.find((row) => row.learner.email === arts.email && row.status === 'FAILED');
+    assert.ok(failedRow, 'failed payments are listed with their status');
+    assert.ok(artsReport.figures.failed >= 1);
+    assert.ok(artsReport.figures.revenueThisMonth >= 20000);
+
+    const quarterOnly = await listPlanPurchases({ take: 50, product: PlanProduct.PRO_3M });
+    assert.ok(quarterOnly.purchases.every((row) => row.product === PlanProduct.PRO_3M));
+    assert.ok(quarterOnly.subscriptions.every((row) => row.product === PlanProduct.PRO_3M));
+    assert.ok(!quarterOnly.subscriptions.some((row) => row.email === science.email));
+  });
 });

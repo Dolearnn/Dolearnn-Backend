@@ -532,15 +532,36 @@ export async function refundPurchase(admin: BillingUser, purchaseId: string, inp
   return { refunded: true, reversalId: result.reversal.id };
 }
 
-export async function listPlanPurchases(query: { take: number }) {
-  const where: Prisma.PlanPurchaseWhereInput = {
-    status: { in: [PlanPurchaseStatus.PAID, PlanPurchaseStatus.REVERSAL] },
-  };
+export type PlanReportFilters = { take: number; product?: PlanProduct; department?: string };
+
+// Renewals due: Pro that runs out within this many days with nothing paid after it.
+const RENEWALS_DUE_DAYS = 7;
+// Subscriptions list: current Pro, and plans that ended this recently.
+const SUBSCRIPTIONS_ENDED_WITHIN_DAYS = 30;
+const FAILED_WITHIN_DAYS = 30;
+
+/**
+ * The payments admin page: this month's figures, the payments list and the
+ * subscriptions list, all narrowed by plan and department when asked.
+ */
+export async function listPlanPurchases(query: PlanReportFilters) {
   const now = new Date();
-  const [purchases, totals, activeLearners] = await Promise.all([
+  const monthStart = lagosMonthStart();
+  const learnerWhere: Prisma.UserWhereInput | undefined = query.department
+    ? { learnerProfile: { is: { department: query.department } } }
+    : undefined;
+  const where: Prisma.PlanPurchaseWhereInput = {
+    status: { in: [PlanPurchaseStatus.PAID, PlanPurchaseStatus.REVERSAL, PlanPurchaseStatus.FAILED] },
+    ...(query.product ? { product: query.product } : {}),
+    ...(learnerWhere ? { user: learnerWhere } : {}),
+  };
+  const money = { ...where, status: { in: [PlanPurchaseStatus.PAID, PlanPurchaseStatus.REVERSAL] } };
+
+  const [rules, purchases, totals, monthRevenue, failed] = await Promise.all([
+    getRules(),
     prisma.planPurchase.findMany({
       where,
-      orderBy: { paidAt: 'desc' },
+      orderBy: [{ paidAt: { sort: 'desc', nulls: 'last' } }, { createdAt: 'desc' }],
       take: query.take,
       include: {
         user: {
@@ -548,16 +569,10 @@ export async function listPlanPurchases(query: { take: number }) {
         },
       },
     }),
-    prisma.planPurchase.groupBy({
-      by: ['product', 'status'],
-      where,
-      _count: { _all: true },
-      _sum: { amount: true },
-    }),
-    prisma.planPurchase.findMany({
-      where: { status: PlanPurchaseStatus.PAID, refundedAt: null, startsAt: { lte: now }, endsAt: { gt: now } },
-      distinct: ['userId'],
-      select: { userId: true },
+    prisma.planPurchase.groupBy({ by: ['product', 'status'], where: money, _count: { _all: true }, _sum: { amount: true } }),
+    prisma.planPurchase.aggregate({ where: { ...money, paidAt: { gte: monthStart } }, _sum: { amount: true } }),
+    prisma.planPurchase.count({
+      where: { ...where, status: PlanPurchaseStatus.FAILED, createdAt: { gte: new Date(now.getTime() - FAILED_WITHIN_DAYS * DAY_MS) } },
     }),
   ]);
 
@@ -576,7 +591,20 @@ export async function listPlanPurchases(query: { take: number }) {
     byProduct.set(total.product, row);
   }
 
+  const subscriptions = await listSubscriptions(query, learnerWhere, rules.graceDays, now);
+  const renewalsDueBy = now.getTime() + RENEWALS_DUE_DAYS * DAY_MS;
+
   return {
+    figures: {
+      revenueThisMonth: monthRevenue._sum.amount ?? 0,
+      activePro: subscriptions.filter((row) => row.status === 'ACTIVE' || row.status === 'GRACE').length,
+      renewalsDue: subscriptions.filter(
+        (row) => (row.status === 'ACTIVE' || row.status === 'GRACE') && row.proUntil && row.proUntil.getTime() <= renewalsDueBy,
+      ).length,
+      failed,
+      renewalsDueDays: RENEWALS_DUE_DAYS,
+      failedWithinDays: FAILED_WITHIN_DAYS,
+    },
     purchases: purchases.map((purchase) => ({
       id: purchase.id,
       learner: {
@@ -597,23 +625,79 @@ export async function listPlanPurchases(query: { take: number }) {
       refundedAt: purchase.refundedAt,
       refundReason: purchase.refundReason,
       paidAt: purchase.paidAt,
+      createdAt: purchase.createdAt,
       startsAt: purchase.startsAt,
       endsAt: purchase.endsAt,
     })),
+    subscriptions,
     totals: [...byProduct].map(([product, total]) => ({ product, ...total })),
-    activeProLearners: activeLearners.length,
-    leads: await listCheckoutLeads(now),
+    activeProLearners: subscriptions.filter((row) => row.status === 'ACTIVE' || row.status === 'GRACE').length,
+    leads: await listCheckoutLeads(now, query.department),
   };
+}
+
+/** One row per learner who has Pro now or whose Pro ended in the last 30 days. */
+async function listSubscriptions(
+  query: PlanReportFilters,
+  learnerWhere: Prisma.UserWhereInput | undefined,
+  graceDays: number,
+  now: Date,
+) {
+  const users = await prisma.user.findMany({
+    where: {
+      ...learnerWhere,
+      planPurchases: {
+        some: {
+          status: PlanPurchaseStatus.PAID,
+          endsAt: { gte: new Date(now.getTime() - SUBSCRIPTIONS_ENDED_WITHIN_DAYS * DAY_MS) },
+        },
+      },
+    },
+    take: 500,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      learnerProfile: { select: { department: true, whatsapp: true } },
+      planPurchases: {
+        where: { status: PlanPurchaseStatus.PAID },
+        select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
+      },
+    },
+  });
+
+  return users
+    .map((user) => {
+      const sub = subscriptionOf(user.planPurchases, graceDays, now);
+      const paid = user.planPurchases.filter((purchase) => !purchase.refundedAt && purchase.endsAt);
+      const last = paid.sort((a, b) => b.endsAt!.getTime() - a.endsAt!.getTime())[0];
+      return {
+        userId: user.id,
+        name: user.name,
+        email: user.email,
+        department: user.learnerProfile?.department ?? null,
+        whatsapp: user.learnerProfile?.whatsapp ?? null,
+        status: sub.status,
+        product: sub.product ?? last?.product ?? null,
+        // When Pro ends (or ended), including time already paid for after it.
+        proUntil: sub.proUntil ?? last?.endsAt ?? null,
+        graceUntil: sub.graceUntil,
+        payments: paid.length,
+      };
+    })
+    .filter((row) => !query.product || row.product === query.product)
+    .sort((a, b) => (a.proUntil?.getTime() ?? 0) - (b.proUntil?.getTime() ?? 0));
 }
 
 /**
  * Learners who filled in their details to pay in the last 30 days but are not
  * on Pro: the people to follow up with on WhatsApp.
  */
-async function listCheckoutLeads(now: Date) {
+async function listCheckoutLeads(now: Date, department?: string) {
   const profiles = await prisma.learnerProfile.findMany({
     where: {
       checkoutDetailsAt: { gte: new Date(now.getTime() - 30 * DAY_MS) },
+      ...(department ? { department } : {}),
       user: {
         planPurchases: {
           none: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: now } },
