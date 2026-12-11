@@ -8,6 +8,8 @@
  *     exams: ['waec', 'neco', 'jamb', 'post-utme'],   // the exams these questions suit
  *     topics: [{ slug: 'demand-supply', name: 'Demand and Supply' }, ...],
  *     questions: [[topicSlug, text, [A, B, C, D], correctIndex, explanation], ...],
+ *     // a row may end with a diagram: a file name in the frontend's
+ *     // public/question-images/bank, drawn by scripts/draw-bank-diagrams.js
  *   };
  * Several files may add to the same subject (e.g. SAT Mathematics and IGCSE
  * Mathematics both use slug 'mathematics'). Each question is added once per
@@ -100,12 +102,13 @@ async function main() {
     const data = subject.exams.flatMap((examSlug) =>
       rows
         .filter(([, text]) => !takenText.has(`${examIds.get(examSlug)}|${text.trim()}`))
-        .map(([topicSlug, text, options, correctIndex, explanation]) => ({
+        .map(([topicSlug, text, options, correctIndex, explanation, image]) => ({
         sourceKey: stableKey(`bank-${examSlug}`, subject.slug, text),
         examId: examIds.get(examSlug),
         subjectId: subjectRow.id,
         topicId: topicIds.get(topicSlug),
         text,
+        imageUrl: image ? `/question-images/bank/${image}` : null,
         options: options.map((optionText, i) => ({ id: OPTION_IDS[i], text: optionText })),
         correctOptionId: OPTION_IDS[correctIndex],
         explanation,
