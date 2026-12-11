@@ -325,7 +325,8 @@ async function announce(purchaseId: string) {
     userId: purchase.user.id,
     role: purchase.user.role,
     title: 'Pro is on',
-    body: `Thank you! Your ${name} (${naira(purchase.amount)}) is active until ${lagosDate(purchase.endsAt)}. Unlimited quizzes, full UTME papers and the weekly parent report are now open.`,
+    body: `Thank you! Your ${name} (${naira(purchase.amount)}) is active until ${lagosDate(purchase.endsAt)}. Unlimited quizzes, full UTME papers and live classes are now open. Tap to see your class times.`,
+    link: '/student/classes',
   }).catch((error) => console.error('Could not send the payment notification', error));
   await createAdminNotifications({
     title: 'New plan payment',

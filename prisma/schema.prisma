@@ -221,17 +221,18 @@ model User {
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
-  parentProfile   ParentProfile?
-  learnerProfile  LearnerProfile?
-  teacherProfile  TeacherProfile?
-  notifications   Notification[]
-  auditLogs       AuditLog[]
-  quizAttempts    QuizAttempt[]
-  dailyEntries    DailyEntry[]
-  topicStats      UserTopicStat[]
-  arenaChallenges ArenaChallenge[]
-  arenaEntries    ArenaEntry[]
-  planPurchases   PlanPurchase[]
+  parentProfile       ParentProfile?
+  learnerProfile      LearnerProfile?
+  teacherProfile      TeacherProfile?
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+  quizAttempts        QuizAttempt[]
+  dailyEntries        DailyEntry[]
+  topicStats          UserTopicStat[]
+  arenaChallenges     ArenaChallenge[]
+  arenaEntries        ArenaEntry[]
+  planPurchases       PlanPurchase[]
+  liveClassAttendance LiveClassAttendance[]
 
   // DoLearnn Admissions
   admProfile           AdmProfile?
@@ -332,6 +333,7 @@ model TeacherProfile {
   payouts            TeacherPayout[]
   notifications      Notification[]             @relation("TeacherNotifications")
   auditLogs          AuditLog[]                 @relation("TeacherAuditLogs")
+  liveClasses        LiveClass[]
 }
 
 model Student {
@@ -679,34 +681,34 @@ model Payment {
 // an admin for a bank transfer or a lesson-centre sale. A paid purchase gives
 // Pro from startsAt to endsAt; a new one starts when the current one ends.
 model PlanPurchase {
-  id           String             @id @default(cuid())
-  userId       String
-  product      PlanProduct
+  id            String             @id @default(cuid())
+  userId        String
+  product       PlanProduct
   // Naira charged (the founding price when it applied).
-  amount       Int
-  reference    String             @unique
-  status       PlanPurchaseStatus @default(PENDING)
-  gateway      PaymentGateway
+  amount        Int
+  reference     String             @unique
+  status        PlanPurchaseStatus @default(PENDING)
+  gateway       PaymentGateway
   // How Paystack took it: card, bank_transfer, ussd...
-  channel      String?
-  startsAt     DateTime?
-  endsAt       DateTime?
-  paidAt       DateTime?
+  channel       String?
+  startsAt      DateTime?
+  endsAt        DateTime?
+  paidAt        DateTime?
   // The admin who recorded an offline payment (or a refund), and their note.
-  recordedById String?
-  note         String?
+  recordedById  String?
+  note          String?
   // How many days of Pro this payment bought, as the plan stood when paid.
   days          Int?
   // Offline payments: the bank's reference for the transfer. One payment can
   // only be recorded once.
-  bankReference String?  @unique
+  bankReference String?            @unique
   // Set on a payment that was refunded; its Pro time ends at that moment.
   refundedAt    DateTime?
   refundReason  String?
   // Set on a REVERSAL entry: the payment it cancels.
-  reversalOfId  String?  @unique
-  createdAt    DateTime           @default(now())
-  updatedAt    DateTime           @updatedAt
+  reversalOfId  String?            @unique
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -726,6 +728,53 @@ model Plan {
   foundingPrice  Int?
   foundingEndsAt DateTime?
   updatedAt      DateTime  @default(now()) @updatedAt
+}
+
+// Live classes on Google Meet (prisma/phase1-classes.sql). One row per class.
+// kind: MATHS, ENGLISH, DEPARTMENT or MOCK_REVIEW. department is set only on
+// department classes. Learners are placed by rule, not stored (classes.rules.ts).
+model LiveClass {
+  id               String    @id @default(cuid())
+  kind             String
+  department       String?
+  subjectName      String
+  topic            String?
+  startsAt         DateTime
+  durationMins     Int       @default(60)
+  teacherId        String?
+  meetLink         String?
+  published        Boolean   @default(false)
+  cancelledAt      DateTime?
+  recordingUrl     String?
+  notesUrl         String?
+  notes            String?
+  recordingAddedAt DateTime?
+  // When the 1-hour reminder and the "you missed it" note went out.
+  reminderSentAt   DateTime?
+  missedSentAt     DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  teacher    TeacherProfile?       @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  attendance LiveClassAttendance[]
+
+  @@index([startsAt])
+  @@index([department, startsAt])
+  @@index([teacherId, startsAt])
+}
+
+// A learner pressed Join on a class.
+model LiveClassAttendance {
+  id       String   @id @default(cuid())
+  classId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  liveClass LiveClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, userId])
+  @@index([userId])
 }
 
 // One row ("default"): the free plan's limits and the subscription rules.

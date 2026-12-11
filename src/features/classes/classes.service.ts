@@ -1,0 +1,549 @@
+import { PlanPurchaseStatus, Prisma, Role } from '@prisma/client';
+import { env } from '../../config/env';
+import { sendEmail } from '../../lib/email';
+import { AppError } from '../../lib/http';
+import { prisma } from '../../lib/prisma';
+import { AuditCategory, recordActivity } from '../audit/audit.service';
+import { getPlan, subscriptionOf } from '../billing/billing.service';
+import { getRules, invalidatePlans } from '../billing/plans';
+import { lagosDay } from '../quiz/quiz.service';
+import { unsubscribeLink } from '../reminders/reminders.service';
+import {
+  CLASS_DEPARTMENTS,
+  classFit,
+  defaultMonthPlan,
+  joinWindow,
+  monthRange,
+  weakerCore,
+  type ClassDepartment,
+  type ClassKind,
+  type Placement,
+} from './classes.rules';
+
+type Actor = { id: string; role: Role; email: string };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const UPCOMING_DAYS = 14;
+
+const classInclude = {
+  teacher: { select: { id: true, firstName: true, lastName: true } },
+  _count: { select: { attendance: true } },
+} satisfies Prisma.LiveClassInclude;
+
+type ClassRow = Prisma.LiveClassGetPayload<{ include: typeof classInclude }>;
+
+function teacherName(row: ClassRow) {
+  return row.teacher ? `${row.teacher.firstName} ${row.teacher.lastName}`.trim() : null;
+}
+
+function adminView(row: ClassRow) {
+  return {
+    id: row.id,
+    kind: row.kind as ClassKind,
+    department: row.department as ClassDepartment | null,
+    subjectName: row.subjectName,
+    topic: row.topic,
+    startsAt: row.startsAt,
+    durationMins: row.durationMins,
+    teacherId: row.teacherId,
+    teacherName: teacherName(row),
+    meetLink: row.meetLink,
+    published: row.published,
+    cancelledAt: row.cancelledAt,
+    recordingUrl: row.recordingUrl,
+    notesUrl: row.notesUrl,
+    notes: row.notes,
+    attended: row._count.attendance,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Who is on Pro, and where each learner is placed
+// ---------------------------------------------------------------------------
+
+/** Learners whose Pro (including grace days) is on now. */
+export async function listProLearners(now = new Date()) {
+  const { graceDays } = await getRules();
+  const users = await prisma.user.findMany({
+    where: {
+      role: { in: [Role.STUDENT, Role.PARENT] },
+      status: 'ACTIVE',
+      planPurchases: {
+        some: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: new Date(now.getTime() - graceDays * DAY_MS) } },
+      },
+    },
+    select: {
+      id: true,
+      role: true,
+      name: true,
+      email: true,
+      emailRemindersOff: true,
+      learnerProfile: { select: { department: true } },
+      planPurchases: {
+        where: { status: PlanPurchaseStatus.PAID },
+        select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
+      },
+    },
+  });
+  return users.filter((user) => subscriptionOf(user.planPurchases, graceDays, now).plan === 'PRO');
+}
+
+/** Each learner's placement: department from their details, core class from their results. */
+export async function placementsFor(users: Array<{ id: string; learnerProfile: { department: string | null } | null }>) {
+  if (users.length === 0) return new Map<string, Placement>();
+  const stats = await prisma.userTopicStat.findMany({
+    where: {
+      userId: { in: users.map((user) => user.id) },
+      topic: { subject: { slug: { in: ['mathematics', 'use-of-english'] } } },
+    },
+    select: { userId: true, learnerId: true, attempted: true, correct: true, topic: { select: { subject: { select: { slug: true } } } } },
+  });
+  const totals = new Map<string, { maths: { attempted: number; correct: number }; english: { attempted: number; correct: number } }>();
+  for (const stat of stats) {
+    if (stat.learnerId !== stat.userId) continue;
+    const row = totals.get(stat.userId) ?? { maths: { attempted: 0, correct: 0 }, english: { attempted: 0, correct: 0 } };
+    const bucket = stat.topic.subject.slug === 'mathematics' ? row.maths : row.english;
+    bucket.attempted += stat.attempted;
+    bucket.correct += stat.correct;
+    totals.set(stat.userId, row);
+  }
+  return new Map(
+    users.map((user) => {
+      const department = user.learnerProfile?.department;
+      return [
+        user.id,
+        {
+          department: (CLASS_DEPARTMENTS as readonly string[]).includes(department ?? '') ? (department as ClassDepartment) : null,
+          core: weakerCore(totals.get(user.id) ?? {}),
+        } satisfies Placement,
+      ];
+    }),
+  );
+}
+
+async function placementOf(userId: string) {
+  const profile = await prisma.learnerProfile.findUnique({ where: { userId }, select: { department: true } });
+  return (await placementsFor([{ id: userId, learnerProfile: profile }])).get(userId)!;
+}
+
+// ---------------------------------------------------------------------------
+// Admin: the timetable
+// ---------------------------------------------------------------------------
+
+export async function getTimetable(month: string) {
+  const { start, end } = monthRange(month);
+  const now = new Date();
+  const [classes, rules, teachers, proLearners] = await Promise.all([
+    prisma.liveClass.findMany({ where: { startsAt: { gte: start, lt: end } }, orderBy: [{ startsAt: 'asc' }, { department: 'asc' }], include: classInclude }),
+    getRules(),
+    prisma.teacherProfile.findMany({
+      where: { status: 'ACTIVE' },
+      orderBy: { firstName: 'asc' },
+      select: { id: true, firstName: true, lastName: true, subjects: true },
+    }),
+    listProLearners(now),
+  ]);
+
+  const placements = await placementsFor(proLearners);
+  const fill = { SCIENCE: 0, ARTS: 0, COMMERCIAL: 0, NONE: 0, MATHS: 0, ENGLISH: 0 };
+  for (const placement of placements.values()) {
+    fill[placement.department ?? 'NONE'] += 1;
+    fill[placement.core] += 1;
+  }
+
+  return {
+    month,
+    cycleStartsAt: rules.cycleStartsAt,
+    classes: classes.map(adminView),
+    teachers: teachers.map((teacher) => ({ id: teacher.id, name: `${teacher.firstName} ${teacher.lastName}`.trim(), subjects: teacher.subjects })),
+    fill: { proLearners: proLearners.length, ...fill },
+  };
+}
+
+export async function setCycleStart(actor: Actor, cycleStartsAt: Date | null) {
+  await prisma.billingSettings.upsert({
+    where: { id: 'default' },
+    create: { id: 'default', cycleStartsAt },
+    update: { cycleStartsAt },
+  });
+  invalidatePlans();
+  recordActivity({
+    actor,
+    action: 'CLASS_CYCLE_START_SET',
+    entityType: 'BILLING_SETTINGS',
+    entityId: 'default',
+    category: AuditCategory.ADMIN,
+    summary: cycleStartsAt ? `Set the first class cycle to start on ${lagosDay(cycleStartsAt)}` : 'Cleared the first class cycle start date',
+  });
+  return { cycleStartsAt };
+}
+
+export type SeriesDefaults = Partial<Record<'MATHS' | 'ENGLISH' | ClassDepartment | 'MOCK_REVIEW', { teacherId?: string | null; meetLink?: string | null }>>;
+
+function seriesKey(row: { kind: string; department: string | null }) {
+  return (row.kind === 'DEPARTMENT' ? row.department : row.kind) as keyof SeriesDefaults;
+}
+
+/**
+ * Adds the month's classes from the default pattern, as a draft. Classes that
+ * already exist at the same time are kept as they are. Teacher and Meet link
+ * come from `series`, or else from the same series' latest class.
+ */
+export async function generateMonth(actor: Actor, input: { month: string; mockReview: boolean; series: SeriesDefaults }) {
+  const rules = await getRules();
+  const planned = defaultMonthPlan(input.month, { mockReview: input.mockReview, from: rules.cycleStartsAt });
+  const { start, end } = monthRange(input.month);
+  const existing = await prisma.liveClass.findMany({ where: { startsAt: { gte: start, lt: end } }, select: { kind: true, department: true, startsAt: true } });
+  const taken = new Set(existing.map((row) => `${row.kind}|${row.department ?? ''}|${row.startsAt.getTime()}`));
+
+  const previous = await prisma.liveClass.findMany({
+    where: { startsAt: { lt: start } },
+    orderBy: { startsAt: 'desc' },
+    take: 60,
+    select: { kind: true, department: true, teacherId: true, meetLink: true },
+  });
+  const carried = new Map<string, { teacherId: string | null; meetLink: string | null }>();
+  for (const row of previous) if (!carried.has(seriesKey(row))) carried.set(seriesKey(row), row);
+
+  const rows = planned
+    .filter((row) => !taken.has(`${row.kind}|${row.department ?? ''}|${row.startsAt.getTime()}`))
+    .map((row) => {
+      const given = input.series[seriesKey(row)];
+      const before = carried.get(seriesKey(row));
+      return {
+        ...row,
+        teacherId: given?.teacherId ?? before?.teacherId ?? null,
+        meetLink: given?.meetLink ?? before?.meetLink ?? null,
+      };
+    });
+  if (rows.length > 0) await prisma.liveClass.createMany({ data: rows });
+
+  recordActivity({
+    actor,
+    action: 'CLASS_MONTH_GENERATED',
+    entityType: 'LIVE_CLASS',
+    entityId: input.month,
+    category: AuditCategory.ADMIN,
+    summary: `Added ${rows.length} class(es) to the ${input.month} timetable`,
+  });
+  return { added: rows.length };
+}
+
+export type ClassInput = {
+  kind?: ClassKind;
+  department?: ClassDepartment | null;
+  subjectName?: string;
+  topic?: string | null;
+  startsAt?: Date;
+  durationMins?: number;
+  teacherId?: string | null;
+  meetLink?: string | null;
+  cancelled?: boolean;
+};
+
+export async function createClass(actor: Actor, input: Required<Pick<ClassInput, 'kind' | 'subjectName' | 'startsAt'>> & ClassInput) {
+  if (input.kind === 'DEPARTMENT' && !input.department) throw new AppError(400, 'Choose the department for a department class.');
+  const row = await prisma.liveClass.create({
+    data: {
+      kind: input.kind,
+      department: input.kind === 'DEPARTMENT' ? input.department ?? null : null,
+      subjectName: input.subjectName,
+      topic: input.topic ?? null,
+      startsAt: input.startsAt,
+      durationMins: input.durationMins ?? 60,
+      teacherId: input.teacherId ?? null,
+      meetLink: input.meetLink ?? null,
+    },
+    include: classInclude,
+  });
+  recordActivity({ actor, action: 'CLASS_CREATED', entityType: 'LIVE_CLASS', entityId: row.id, category: AuditCategory.ADMIN, summary: `Added a ${row.subjectName} class on ${lagosDay(row.startsAt)}` });
+  return adminView(row);
+}
+
+export async function updateClass(actor: Actor, id: string, input: ClassInput) {
+  const current = await prisma.liveClass.findUnique({ where: { id } });
+  if (!current) throw new AppError(404, 'Class not found.');
+  const row = await prisma.liveClass.update({
+    where: { id },
+    data: {
+      subjectName: input.subjectName,
+      topic: input.topic,
+      startsAt: input.startsAt,
+      durationMins: input.durationMins,
+      teacherId: input.teacherId,
+      meetLink: input.meetLink,
+      ...(input.cancelled === undefined ? {} : { cancelledAt: input.cancelled ? current.cancelledAt ?? new Date() : null }),
+      // A new time needs a new reminder.
+      ...(input.startsAt && input.startsAt.getTime() !== current.startsAt.getTime() ? { reminderSentAt: null } : {}),
+    },
+    include: classInclude,
+  });
+  recordActivity({ actor, action: 'CLASS_UPDATED', entityType: 'LIVE_CLASS', entityId: id, category: AuditCategory.ADMIN, summary: `Changed the ${row.subjectName} class on ${lagosDay(row.startsAt)}` });
+  return adminView(row);
+}
+
+export async function deleteClass(actor: Actor, id: string) {
+  const row = await prisma.liveClass.findUnique({ where: { id }, include: classInclude });
+  if (!row) throw new AppError(404, 'Class not found.');
+  if (row._count.attendance > 0) throw new AppError(409, 'Learners have joined this class, so it cannot be deleted. Cancel it instead.');
+  await prisma.liveClass.delete({ where: { id } });
+  recordActivity({ actor, action: 'CLASS_DELETED', entityType: 'LIVE_CLASS', entityId: id, category: AuditCategory.ADMIN, summary: `Deleted the ${row.subjectName} class on ${lagosDay(row.startsAt)}` });
+  return { deleted: true };
+}
+
+/** Learners see a month's classes only once it is published. */
+export async function publishMonth(actor: Actor, month: string) {
+  const { start, end } = monthRange(month);
+  const missing = await prisma.liveClass.count({ where: { startsAt: { gte: start, lt: end }, cancelledAt: null, OR: [{ meetLink: null }, { teacherId: null }] } });
+  if (missing > 0) {
+    throw new AppError(400, `${missing} class(es) this month still need a teacher or a Meet link. Add them, or cancel those classes, then publish.`);
+  }
+  const result = await prisma.liveClass.updateMany({ where: { startsAt: { gte: start, lt: end }, published: false }, data: { published: true } });
+  recordActivity({ actor, action: 'CLASS_MONTH_PUBLISHED', entityType: 'LIVE_CLASS', entityId: month, category: AuditCategory.ADMIN, summary: `Published the ${month} timetable (${result.count} class(es))` });
+  return { published: result.count };
+}
+
+/** Who joined a class, and which placed Pro learners did not. */
+export async function classAttendance(id: string, viewer?: { teacherUserId: string }) {
+  const row = await prisma.liveClass.findUnique({
+    where: { id },
+    include: { ...classInclude, attendance: { orderBy: { joinedAt: 'asc' }, include: { user: { select: { id: true, name: true, email: true } } } } },
+  });
+  if (!row) throw new AppError(404, 'Class not found.');
+  if (viewer) await assertTeaches(viewer.teacherUserId, row.teacherId);
+
+  const learners = await listProLearners(row.startsAt);
+  const placements = await placementsFor(learners);
+  const joined = new Set(row.attendance.map((entry) => entry.userId));
+  const missed = learners
+    .filter((learner) => classFit(row, placements.get(learner.id)!) === 'PLACED' && !joined.has(learner.id))
+    .map((learner) => ({ id: learner.id, name: learner.name }));
+
+  return {
+    class: adminView(row),
+    joined: row.attendance.map((entry) => ({ id: entry.user.id, name: entry.user.name, joinedAt: entry.joinedAt })),
+    missed,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Teachers: their classes, recordings and notes
+// ---------------------------------------------------------------------------
+
+async function teacherIdOf(userId: string) {
+  const profile = await prisma.teacherProfile.findUnique({ where: { userId }, select: { id: true } });
+  if (!profile) throw new AppError(403, 'Only teachers can do this.');
+  return profile.id;
+}
+
+async function assertTeaches(userId: string, teacherId: string | null) {
+  if ((await teacherIdOf(userId)) !== teacherId) throw new AppError(403, 'This is not one of your classes.');
+}
+
+export async function teacherClasses(userId: string, now = new Date()) {
+  const teacherId = await teacherIdOf(userId);
+  const rows = await prisma.liveClass.findMany({
+    where: { teacherId, published: true, startsAt: { gte: new Date(now.getTime() - 30 * DAY_MS), lt: new Date(now.getTime() + 35 * DAY_MS) } },
+    orderBy: { startsAt: 'asc' },
+    include: classInclude,
+  });
+  return { classes: rows.map(adminView) };
+}
+
+/**
+ * The teacher (or an admin) adds the recording and notes. Learners placed in
+ * the class who did not join are then told, once, where to catch up.
+ */
+export async function addRecording(
+  actor: Actor,
+  id: string,
+  input: { recordingUrl?: string | null; notesUrl?: string | null; notes?: string | null },
+) {
+  const current = await prisma.liveClass.findUnique({ where: { id } });
+  if (!current) throw new AppError(404, 'Class not found.');
+  if (actor.role !== Role.ADMIN) await assertTeaches(actor.id, current.teacherId);
+
+  const hasSomething = Boolean(input.recordingUrl || input.notesUrl || input.notes);
+  const row = await prisma.liveClass.update({
+    where: { id },
+    data: {
+      recordingUrl: input.recordingUrl ?? null,
+      notesUrl: input.notesUrl ?? null,
+      notes: input.notes ?? null,
+      recordingAddedAt: hasSomething ? current.recordingAddedAt ?? new Date() : null,
+    },
+    include: classInclude,
+  });
+  recordActivity({ actor, action: 'CLASS_RECORDING_ADDED', entityType: 'LIVE_CLASS', entityId: id, category: AuditCategory.TUTORING, summary: `Added the recording and notes for ${row.subjectName} on ${lagosDay(row.startsAt)}` });
+
+  if (hasSomething && row.published && !row.cancelledAt) await tellWhoMissed(row);
+  return adminView(row);
+}
+
+async function tellWhoMissed(row: ClassRow) {
+  const claimed = await prisma.liveClass.updateMany({ where: { id: row.id, missedSentAt: null }, data: { missedSentAt: new Date() } });
+  if (claimed.count === 0) return;
+
+  const learners = await listProLearners(row.startsAt);
+  const placements = await placementsFor(learners);
+  const joined = new Set((await prisma.liveClassAttendance.findMany({ where: { classId: row.id }, select: { userId: true } })).map((entry) => entry.userId));
+  const missed = learners.filter((learner) => classFit(row, placements.get(learner.id)!) === 'PLACED' && !joined.has(learner.id));
+  if (missed.length === 0) return;
+
+  const path = `/student/classes/${row.id}`;
+  const title = `You missed ${row.subjectName}`;
+  const body = `Notes and recording are ready${row.topic ? ` for ${row.topic}` : ''}. Watch it before the next class.`;
+  await prisma.notification.createMany({ data: missed.map((learner) => ({ userId: learner.id, role: learner.role, title, body, link: path })) });
+
+  if (env.REMINDER_EMAILS_ENABLED) {
+    for (const learner of missed.filter((user) => !user.emailRemindersOff)) {
+      await sendEmail(classEmail(learner, { title, body, cta: 'Watch the recording', path })).catch((error) =>
+        console.error('Missed-class email failed:', (error as Error).message),
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Learners: their classes, joining, catching up
+// ---------------------------------------------------------------------------
+
+function learnerView(row: ClassRow, fit: 'PLACED' | 'OPTIONAL', now: Date, attended: boolean) {
+  const window = joinWindow(row, now);
+  return {
+    id: row.id,
+    kind: row.kind as ClassKind,
+    department: row.department,
+    subjectName: row.subjectName,
+    topic: row.topic,
+    startsAt: row.startsAt,
+    durationMins: row.durationMins,
+    teacherName: teacherName(row),
+    cancelled: Boolean(row.cancelledAt),
+    placed: fit === 'PLACED',
+    joinOpensAt: window.opens,
+    joinState: row.cancelledAt ? ('CANCELLED' as const) : window.state,
+    attended,
+    hasRecording: Boolean(row.recordingUrl || row.notesUrl || row.notes),
+  };
+}
+
+export async function myClasses(userId: string, now = new Date()) {
+  const [plan, placement] = await Promise.all([getPlan(userId, now), placementOf(userId)]);
+  const monthStart = new Date(`${lagosDay(now).slice(0, 7)}-01T00:00:00+01:00`);
+  const rows = await prisma.liveClass.findMany({
+    where: { published: true, startsAt: { gte: monthStart, lt: new Date(now.getTime() + UPCOMING_DAYS * DAY_MS) } },
+    orderBy: { startsAt: 'asc' },
+    include: classInclude,
+  });
+  const attended = new Set(
+    (await prisma.liveClassAttendance.findMany({ where: { userId, classId: { in: rows.map((row) => row.id) } }, select: { classId: true } })).map(
+      (entry) => entry.classId,
+    ),
+  );
+
+  const mine = rows.flatMap((row) => {
+    const fit = classFit(row, placement);
+    return fit ? [learnerView(row, fit, now, attended.has(row.id))] : [];
+  });
+  const upcoming = mine.filter((row) => row.joinState === 'NOT_YET' || row.joinState === 'OPEN' || (row.joinState === 'CANCELLED' && row.startsAt > now));
+  const earlier = mine.filter((row) => row.startsAt <= now && row.joinState === 'ENDED').reverse();
+
+  return {
+    isPro: plan.plan === 'PRO',
+    placement,
+    next: upcoming.find((row) => row.placed && !row.cancelled) ?? null,
+    upcoming,
+    earlier,
+  };
+}
+
+async function learnerClass(userId: string, id: string) {
+  const row = await prisma.liveClass.findUnique({ where: { id }, include: classInclude });
+  if (!row || !row.published) throw new AppError(404, 'Class not found.');
+  const placement = await placementOf(userId);
+  const fit = classFit(row, placement);
+  if (!fit) throw new AppError(403, 'This class is for another department.');
+  return { row, fit };
+}
+
+/** One class, with the recording and notes once they are added. Pro only. */
+export async function getMyClass(userId: string, id: string, now = new Date()) {
+  const { row, fit } = await learnerClass(userId, id);
+  const plan = await getPlan(userId, now);
+  const attended = (await prisma.liveClassAttendance.count({ where: { classId: id, userId } })) > 0;
+  const view = learnerView(row, fit, now, attended);
+  return {
+    ...view,
+    isPro: plan.plan === 'PRO',
+    recordingUrl: plan.plan === 'PRO' ? row.recordingUrl : null,
+    notesUrl: plan.plan === 'PRO' ? row.notesUrl : null,
+    notes: plan.plan === 'PRO' ? row.notes : null,
+  };
+}
+
+/**
+ * Records attendance and hands back the Meet link. The link is only ever given
+ * out here, to a Pro learner, from 10 minutes before the class until it ends.
+ */
+export async function joinClass(user: { id: string; role: Role }, id: string, now = new Date()) {
+  const { row } = await learnerClass(user.id, id);
+  if (row.cancelledAt) throw new AppError(409, 'This class was cancelled.');
+  if ((await getPlan(user.id, now)).plan !== 'PRO') throw new AppError(402, 'Live classes are part of Pro.', 'PRO_REQUIRED');
+  const window = joinWindow(row, now);
+  if (window.state === 'NOT_YET') throw new AppError(409, 'Join opens 10 minutes before the class starts.', 'NOT_OPEN_YET');
+  if (window.state === 'ENDED') throw new AppError(409, 'This class has ended. The recording will be up the same evening.', 'CLASS_ENDED');
+  if (!row.meetLink) throw new AppError(409, 'The link for this class is not ready yet. Please tell us on WhatsApp.');
+
+  await prisma.liveClassAttendance.upsert({
+    where: { classId_userId: { classId: id, userId: user.id } },
+    create: { classId: id, userId: user.id, joinedAt: now },
+    update: {},
+  });
+  return { meetLink: row.meetLink };
+}
+
+// ---------------------------------------------------------------------------
+// Public: the timetable strip on the pricing page (no links)
+// ---------------------------------------------------------------------------
+
+export async function publicTimetable(now = new Date()) {
+  const rows = await prisma.liveClass.findMany({
+    where: { published: true, cancelledAt: null, startsAt: { gte: now, lt: new Date(now.getTime() + UPCOMING_DAYS * DAY_MS) } },
+    orderBy: { startsAt: 'asc' },
+    take: 40,
+    select: { kind: true, department: true, subjectName: true, topic: true, startsAt: true },
+  });
+  return { classes: rows, nextStartsAt: rows[0]?.startsAt ?? null };
+}
+
+// ---------------------------------------------------------------------------
+// Email
+// ---------------------------------------------------------------------------
+
+function escapeHtml(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+export function classEmail(user: { id: string; email: string; name: string }, message: { title: string; body: string; cta: string; path: string }) {
+  const firstName = user.name.trim().split(/\s+/)[0] || 'there';
+  const link = `${env.FRONTEND_URL.replace(/\/$/, '')}${message.path}`;
+  const stopLink = unsubscribeLink(user.id);
+  return {
+    to: user.email,
+    subject: message.title,
+    text: [`Hi ${firstName},`, '', `${message.title}.`, message.body, '', `${message.cta}: ${link}`, '', `Stop these reminders: ${stopLink}`].join('\n'),
+    html: `<div style="background:#f4f8fb;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
+  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px">
+    <p style="margin:0 0 20px;font-size:20px;font-weight:700;color:#044272">DoLearnn</p>
+    <p style="margin:0 0 8px;font-size:16px">Hi ${escapeHtml(firstName)},</p>
+    <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#022a49">${escapeHtml(message.title)}</h1>
+    <p style="margin:0 0 24px;font-size:16px;line-height:1.6">${escapeHtml(message.body)}</p>
+    <a href="${link}" style="display:inline-block;background:#044272;color:#ffffff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px">${escapeHtml(message.cta)}</a>
+  </div>
+  <p style="max-width:480px;margin:16px auto 0;font-size:12px;line-height:1.6;color:#6b7280;text-align:center">
+    You get this because you are on DoLearnn Pro. <a href="${stopLink}" style="color:#6b7280">Stop these reminders</a>
+  </p>
+</div>`,
+  };
+}
