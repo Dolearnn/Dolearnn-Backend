@@ -83,6 +83,32 @@ const SUBJECTS = {
       return 'grammar';
     },
   },
+  mathematics: {
+    name: 'Mathematics',
+    sortOrder: 2,
+    topics: {
+      number: ['number-numeration', 'Number and Numeration'],
+      algebra: ['algebra', 'Algebra'],
+      geometry: ['geometry-mensuration', 'Geometry and Mensuration'],
+      trig: ['trigonometry', 'Trigonometry'],
+      stats: ['statistics-probability', 'Statistics and Probability'],
+      sets: ['sets-logic', 'Sets and Logic'],
+      matrices: ['matrices-determinants', 'Matrices and Determinants'],
+      calculus: ['calculus', 'Calculus'],
+    },
+    // The first rule that matches wins, so the narrower topics come first.
+    classify(wording) {
+      const has = (pattern) => pattern.test(wording);
+      if (has(/differentiat|integrat|derivative|\\int\b|\\frac\s*\{d[a-z]\}\s*\{d[a-z]\}|\bdy\s*\/\s*dx|rate of change|turning point|stationary point|maximum value of|minimum value of|maximum point|minimum point|gradient of the curve|area under the curve|\\lim\b/i)) return 'calculus';
+      if (has(/matri(x|ces)|determinant|pmatrix|vmatrix|bmatrix|\\begin\{array\}|singular/i)) return 'matrices';
+      if (has(/\\cap\b|\\cup\b|\bvenn\b|\bsubsets?\b|universal set|\bsets?\b|∩|∪|binary operation|\\ast\b|\boperation\b|truth table|\bimplies\b/i)) return 'sets';
+      if (has(/\bmean\b|\bmedian\b|\bmode\b|\bmodal\b|probabilit|standard deviation|variance|frequenc|histogram|pie chart|bar chart|\bdice?\b|\bcoins?\b|at random|permutation|combination|how many ways|number of ways|arrange|\bcommittee\b|\bscores?\b|\bmarks\b.*\bstudents\b|distribution|quartile|percentile/i)) return 'stats';
+      if (has(/\\(sin|cos|tan|sec|cosec|cot)\b|\b(sin|cos|tan)\s*[\dθxA(]|bearing|angle of (elevation|depression)|sine rule|cosine rule|radians?\b/i)) return 'trig';
+      if (has(/triangle|circle|radius|diameter|\bareas?\b|volume|perimeter|polygon|\bangles?\b|chord|tangent|locus|cylinder|\bcone\b|sphere|rectangle|rectangular|\bsquare\b(?! root)|parallel|perpendicular|straight line|gradient|coordinates?|distance between|mid-?point|latitude|longitude|sector|\barc\b|trapezium|rhombus|quadrilateral|parallelogram|prism|pyramid|cuboid|\bcube\b|diagonal|hexagon|pentagon|\\angle|\\triangle|\bdiagram\b|\bfigure\b|equation of the line|intercept|\bslope\b/i)) return 'geometry';
+      if (has(/\bbase\b|standard form|significant figures?|decimal places?|per ?cent|%|\bratio\b|interest|profit|\bloss\b|logarithm|\\log\b|\blog\b|\bsurds?\b|\\sqrt|indices|approximat|l\.?c\.?m|h\.?c\.?f|\bprime\b|modulo|\bmod\b|binary|discount|commission|\btax\b|\brate\b|proportion|exchange|\bcost\b|\bprice\b|\bsalary\b|\bshare[sd]?\b|\bfractions?\b|evaluate|simplify.*\d\s*(\\times|\\div|×|÷)|recurring|rational|irrational|\bvaries\b|variation/i)) return 'number';
+      return 'algebra';
+    },
+  },
   chemistry: {
     name: 'Chemistry',
     sortOrder: 4,
@@ -347,6 +373,7 @@ function sheetSources(packDir, subject) {
   return sources;
 }
 
+const COLLECTED_SITE = 'https://myschool.ng';
 const plain = (html) => decodeEntities(String(html || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 // Questions saved by collect-myschool.js. The site gives no topic, so the
@@ -372,7 +399,9 @@ function collectedSources(file, subject, drop) {
     // whole book, unless its wording points at a passage we do not have.
     const setBook = Boolean(row.passage) && !passageText;
     if (setBook && /\b(passage|paragraph|extract)\b/i.test(wording)) { drop('passage missing on the source site'); continue; }
-    if (row.image) bodyHtml += `<img src="${row.image}">`;
+    // Diagram file names and site-relative addresses become full addresses.
+    bodyHtml = bodyHtml.replace(/(<img[^>]*src=")\/(?!\/)/gi, `$1${COLLECTED_SITE}/`);
+    if (row.image) bodyHtml += `<img src="${/^https?:/.test(row.image) ? row.image : `${COLLECTED_SITE}/storage/classroom/${row.image}`}">`;
     if (passageText) bodyHtml = `${row.passage.description}<p></p>${bodyHtml}`;
     const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText))];
     if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
