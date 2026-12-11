@@ -5,6 +5,7 @@ import { startAttendanceAutoConfirm } from './features/sessions/attendance-auto-
 import { startReminderEmails } from './features/reminders/reminders.service';
 import { startLessonReminders } from './features/reminders/lesson-reminders';
 import { startDayTwoMissions } from './features/reminders/day-two-mission';
+import { startRenewalReminders } from './features/billing/renewal-reminders';
 import { describeEmailConfig } from './lib/email';
 import { prisma } from './lib/prisma';
 
@@ -25,6 +26,7 @@ const server = app.listen(env.PORT, () => {
   startReminderEmails();
   startLessonReminders();
   startDayTwoMissions();
+  startRenewalReminders();
   startAdmissionsSweeper();
 });
 

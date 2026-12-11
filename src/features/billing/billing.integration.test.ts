@@ -14,6 +14,7 @@ import {
 } from './billing.service';
 import { checkoutDetailsSchema, detailsProblem, getCheckoutDetails, normalisePhone, saveCheckoutDetails } from './checkout-details';
 import { invalidatePlans, listProducts } from './plans';
+import { renewalMessage, renewalStage, sendRenewalReminders } from './renewal-reminders';
 
 /*
  * Phase 1 payment rules. The database tests run only against a test database:
@@ -107,6 +108,38 @@ describe('details before paying', () => {
 });
 
 const EMAIL_DOMAIN = '@billing-itest.local';
+
+describe('renewal reminders', () => {
+  // Plan ends at 5 pm Nigerian time (4 pm UTC) on 20 Feb.
+  const proUntil = new Date('2027-02-20T16:00:00Z');
+  const graceUntil = at(3, proUntil);
+  const stageOn = (iso: string, status = 'ACTIVE') => renewalStage({ now: new Date(iso), proUntil, graceUntil, status });
+
+  test('5 days before, the day before, and on the day, by Nigerian date', () => {
+    assert.equal(stageOn('2027-02-14T10:00:00Z'), null, '6 days out: nothing yet');
+    assert.equal(stageOn('2027-02-15T10:00:00Z'), 'FIVE_DAYS');
+    assert.equal(stageOn('2027-02-17T10:00:00Z'), 'FIVE_DAYS', 'a missed day still gets the 5-day note');
+    assert.equal(stageOn('2027-02-19T10:00:00Z'), 'ONE_DAY');
+    assert.equal(stageOn('2027-02-19T23:30:00Z'), 'TODAY', 'half past midnight in Lagos is already the 20th');
+    assert.equal(stageOn('2027-02-20T18:00:00Z', 'GRACE'), 'TODAY', 'later that day it has ended, still the same note');
+  });
+
+  test('nothing during the rest of grace, then one note once on Free', () => {
+    assert.equal(stageOn('2027-02-21T10:00:00Z', 'GRACE'), null);
+    assert.equal(stageOn('2027-02-23T17:00:00Z', 'EXPIRED'), 'ENDED');
+    assert.equal(stageOn('2027-03-10T17:00:00Z', 'EXPIRED'), null, 'too long ago to mention');
+    assert.equal(stageOn('2027-02-23T17:00:00Z', 'CANCELLED'), null, 'refunds get no renewal nudge');
+  });
+
+  test('the message says it does not renew by itself and names the price', () => {
+    const today = renewalMessage('TODAY', { productName: 'Pro Monthly', price: 7000, graceDays: 3 });
+    assert.match(today.body, /does not renew by itself/);
+    assert.match(today.body, /₦7,000/);
+    assert.match(today.body, /3 more days/);
+    assert.equal(renewalMessage('FIVE_DAYS', { productName: 'Pro Monthly', price: 7000, graceDays: 3, daysLeft: 3 }).title, 'Your Pro plan ends in 3 days');
+    assert.equal(renewalMessage('ENDED', { productName: 'Pro Monthly', price: 7000, graceDays: 3 }).title, 'You are on the Free plan now');
+  });
+});
 
 describe('billing integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_URL to a test database to run' }, () => {
   let serial = 0;
@@ -250,5 +283,45 @@ describe('billing integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
     const mine = report.purchases.filter((row) => row.learner.email === learner.email);
     assert.deepEqual(mine.map((row) => row.amount).sort((a, b) => a - b), [-7000, 7000]);
     assert.equal(mine.find((row) => row.amount > 0)!.recordedBy, 'Test Admin');
+  });
+
+  test('renewal reminders go once each, link to the plan they had, and stop after a renewal', async () => {
+    const learner = await makeLearner();
+    const purchase = await recordOfflinePurchase(admin, { email: learner.email, product: PlanProduct.PRO_3M, bankReference: `R${Date.now()}` });
+    const proUntil = new Date('2027-05-20T16:00:00Z');
+    await prisma.planPurchase.update({ where: { id: purchase.id }, data: { startsAt: at(-90, proUntil), endsAt: proUntil } });
+    const mine = (result: Awaited<ReturnType<typeof sendRenewalReminders>>) => result.planned.filter((row) => row.email === learner.email);
+
+    const fiveDays = new Date('2027-05-15T10:00:00Z');
+    assert.deepEqual(mine(await sendRenewalReminders({ now: fiveDays })).map((row) => row.stage), ['FIVE_DAYS']);
+    assert.equal(mine(await sendRenewalReminders({ now: at(0.1, fiveDays) })).length, 0, 'not twice');
+    assert.equal(mine(await sendRenewalReminders({ now: at(2, fiveDays) })).length, 0, 'not again two days later');
+
+    const notes = await prisma.notification.findMany({ where: { userId: learner.id } });
+    const note = notes.find((row) => row.title === 'Your Pro plan ends in 5 days');
+    assert.equal(note?.link, '/student/plan?plan=pro_3m');
+    assert.match(note!.body, /Pro 3 Months for ₦20,000/);
+
+    assert.deepEqual(mine(await sendRenewalReminders({ now: new Date('2027-05-19T10:00:00Z') })).map((row) => row.stage), ['ONE_DAY']);
+    assert.deepEqual(mine(await sendRenewalReminders({ now: new Date('2027-05-20T10:00:00Z'), dryRun: true })).map((row) => row.stage), ['TODAY']);
+
+    // Renewed before the end: the new time is queued, so no more reminders for the old end.
+    const renewal = await recordOfflinePurchase(admin, { email: learner.email, product: PlanProduct.PRO_MONTH, bankReference: `S${Date.now()}` });
+    await prisma.planPurchase.update({ where: { id: renewal.id }, data: { startsAt: proUntil, endsAt: at(30, proUntil) } });
+    assert.equal(mine(await sendRenewalReminders({ now: new Date('2027-05-20T10:00:00Z') })).length, 0);
+  });
+
+  test('after grace ends the learner is told once that they are on Free', async () => {
+    const learner = await makeLearner();
+    const purchase = await recordOfflinePurchase(admin, { email: learner.email, product: PlanProduct.PRO_MONTH, bankReference: `E${Date.now()}` });
+    const proUntil = new Date('2027-06-01T16:00:00Z');
+    await prisma.planPurchase.update({ where: { id: purchase.id }, data: { startsAt: at(-30, proUntil), endsAt: proUntil } });
+    const mine = (result: Awaited<ReturnType<typeof sendRenewalReminders>>) => result.planned.filter((row) => row.email === learner.email);
+
+    assert.equal(mine(await sendRenewalReminders({ now: at(2, proUntil) })).length, 0, 'still in grace');
+    const ended = at(3.1, proUntil);
+    assert.equal((await getPlan(learner.id, ended)).plan, 'FREE');
+    assert.deepEqual(mine(await sendRenewalReminders({ now: ended })).map((row) => row.stage), ['ENDED']);
+    assert.equal(mine(await sendRenewalReminders({ now: at(1, ended) })).length, 0);
   });
 });
