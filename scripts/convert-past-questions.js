@@ -57,6 +57,32 @@ const SUBJECTS = {
       '99': ['general-physics', 'General Physics'],
     },
   },
+  'use-of-english': {
+    name: 'Use of English',
+    sortOrder: 1,
+    topics: {
+      comprehension: ['comprehension', 'Comprehension and Cloze Passages'],
+      text: ['prescribed-text', 'Prescribed Reading Text'],
+      vocabulary: ['vocabulary', 'Vocabulary'],
+      interpretation: ['sentence-interpretation', 'Sentence Interpretation'],
+      oral: ['oral-english', 'Oral English'],
+      figures: ['figures-of-speech', 'Figures of Speech'],
+      spelling: ['spelling', 'Spelling'],
+      idioms: ['idioms-expressions', 'Idioms and Expressions'],
+      grammar: ['grammar-structure', 'Grammar and Structure'],
+    },
+    classify(wording, hasPassage) {
+      if (hasPassage) return 'comprehension';
+      if (/\b(is|are|was) based on\b|\bbased on .{3,60}['’]s\b|\bin the (novel|text|play|book)\b|\b(novel|protagonist)\b/i.test(wording)) return 'text';
+      if (/\bstress|rhyme|vowel|consonant|sound|syllable|emphatic|pronounc|phonetic|intonation/i.test(wording)) return 'oral';
+      if (/figure of speech|figures of speech|literary device|metaphor|simile|irony|personification|hyperbole/i.test(wording)) return 'figures';
+      if (/spel(t|led|ling)/i.test(wording)) return 'spelling';
+      if (/nearest in meaning|opposite in meaning|same meaning|closest in meaning|synonym|antonym|means the same/i.test(wording)) return 'vocabulary';
+      if (/idiom|proverb/i.test(wording)) return 'idioms';
+      if (/best (explains?|conveys?|interprets?|expresses)|interpretation|best explanation|the meaning of the (sentence|statement|information)|explains the information/i.test(wording)) return 'interpretation';
+      return 'grammar';
+    },
+  },
   chemistry: {
     name: 'Chemistry',
     sortOrder: 4,
@@ -90,6 +116,7 @@ const ENTITIES = {
   rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', frac12: '½', frac14: '¼', frac34: '¾',
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
   rho: 'ρ', sigma: 'σ', omega: 'ω', Omega: 'Ω', epsilon: 'ε', phi: 'φ', radic: '√', infin: '∞', le: '≤',
+  aelig: 'æ', eth: 'ð', ccedil: 'ç', rArr: '⇒', int: '∫', part: '∂', empty: '∅',
   ge: '≥', ne: '≠', asymp: '≈', sup2: '²', sup3: '³', sup1: '¹', equiv: '≡', prop: '∝', there4: '∴',
 };
 
@@ -176,6 +203,13 @@ function tableToText(table) {
   return `\n${rows.join('\n')}\n`;
 }
 
+// The app shows plain text, so an underlined word ("the underlined word means…")
+// is kept as Unicode underlining: a combining low line after each character.
+function underline(inner) {
+  const text = decodeEntities(inner.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ');
+  return [...text].map((char) => (char === ' ' ? ' ' : `${char}\u0332`)).join('').replace(/[<>&]/g, '');
+}
+
 /** HTML fragment -> { text, images[] }. */
 function clean(html) {
   const images = [];
@@ -186,6 +220,7 @@ function clean(html) {
       images.push(src);
       return ' ';
     })
+    .replace(/<(u|ins)>([\s\S]*?)<\/\1>/gi, (_, tag, inner) => underline(inner))
     .replace(/<table[\s\S]*?<\/table>/gi, tableToText)
     .replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, inner) => htmlScript(inner, SUP, '^'))
     .replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, inner) => htmlScript(inner, SUB, '_'))
@@ -301,6 +336,59 @@ async function saveImage(source, imagesDir) {
   return name;
 }
 
+function sheetSources(packDir, subject) {
+  const topicDir = path.join(packDir, 'By-Topic');
+  const sources = [];
+  for (const file of fs.readdirSync(topicDir).filter((name) => name.endsWith('.html')).sort()) {
+    const topic = subject.topics[file.slice(0, 2)];
+    if (!topic) throw new Error(`No topic mapping for ${file}`);
+    for (const raw of parseSheet(fs.readFileSync(path.join(topicDir, file), 'utf8'))) sources.push({ topic, raw });
+  }
+  return sources;
+}
+
+const plain = (html) => decodeEntities(String(html || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+// Questions saved by collect-myschool.js. The site gives no topic, so the
+// subject's classify() picks one from the wording. A shared passage is put in
+// front of each question that uses it, because a question is stored on its own.
+function collectedSources(file, subject, drop) {
+  if (!subject.classify) throw new Error(`${subject.name} has no classify() for collected questions`);
+  const thisYear = new Date().getFullYear();
+  const sources = [];
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    if (!line) continue;
+    const row = JSON.parse(line);
+    if (row.type && row.type !== 'obj') { drop('no options (theory question)'); continue; }
+    if (!row.year || row.year > thisYear) { drop('year missing or in the future on the source site'); continue; }
+    let bodyHtml = row.question || '';
+    const wording = plain(bodyHtml);
+    // "The word in italics": shown underlined, since the app has no italics.
+    if (/italic/i.test(wording)) bodyHtml = bodyHtml.replace(/<(\/?)(em|i)>/gi, '<$1u>');
+    const marked = /<(u|ins)>/i.test(bodyHtml + row.options.map((option) => option.text).join(''));
+    if (/underlin|italic/i.test(wording) && !marked) { drop('says "underlined" but the source lost the underline'); continue; }
+    const passageText = row.passage ? plain(row.passage.description) : '';
+    // A reference with no passage text is a set book: the question is about the
+    // whole book, unless its wording points at a passage we do not have.
+    const setBook = Boolean(row.passage) && !passageText;
+    if (setBook && /\b(passage|paragraph|extract)\b/i.test(wording)) { drop('passage missing on the source site'); continue; }
+    if (row.image) bodyHtml += `<img src="${row.image}">`;
+    if (passageText) bodyHtml = `${row.passage.description}<p></p>${bodyHtml}`;
+    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText))];
+    if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
+    sources.push({
+      topic,
+      raw: {
+        year: row.year,
+        bodyHtml,
+        options: row.options.map((option) => ({ correct: option.id === row.answerId, html: option.image ? `${option.text}<img src="${option.image}">` : option.text })),
+        explanationHtml: row.explanation || '',
+      },
+    });
+  }
+  return sources;
+}
+
 async function main() {
   const [packDir, subjectSlug] = process.argv.slice(2);
   const subject = SUBJECTS[subjectSlug];
@@ -325,12 +413,11 @@ async function main() {
   const questions = [];
   const redrawDir = path.join(__dirname, 'data', 'past', 'raw', 'to-redraw');
   const toRedraw = [];
-  const topicDir = path.join(packDir, 'By-Topic');
+  const collectedFile = path.join(packDir, 'questions.jsonl');
+  const sources = fs.existsSync(collectedFile) ? collectedSources(collectedFile, subject, drop) : sheetSources(packDir, subject);
 
-  for (const file of fs.readdirSync(topicDir).filter((name) => name.endsWith('.html')).sort()) {
-    const topic = subject.topics[file.slice(0, 2)];
-    if (!topic) throw new Error(`No topic mapping for ${file}`);
-    for (const raw of parseSheet(fs.readFileSync(path.join(topicDir, file), 'utf8'))) {
+  {
+    for (const { topic, raw } of sources) {
       if (raw.options.length < 4) { drop('no options (theory question)'); continue; }
       if (raw.options.filter((option) => option.correct).length !== 1) { drop('no single marked answer'); continue; }
 
@@ -340,7 +427,7 @@ async function main() {
       const optionTexts = options.map((option) => option.text);
       if (body.text.length < 5) { drop('no question text'); continue; }
       if (optionTexts.some((text) => !text)) { drop('blank option'); continue; }
-      if (new Set(optionTexts.map((text) => text.toLowerCase())).size !== optionTexts.length) { drop('repeated options'); continue; }
+      if (new Set(optionTexts).size !== optionTexts.length) { drop('repeated options'); continue; }
       if (missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
 
       let explanation = clean(raw.explanationHtml).text;

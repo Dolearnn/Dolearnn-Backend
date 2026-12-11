@@ -6,3 +6,4 @@ coverage
 *.log
 *.tsbuildinfo
 .gitignore
+scripts/data/past/raw/
