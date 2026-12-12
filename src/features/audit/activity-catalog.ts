@@ -148,6 +148,13 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   // Plans and payments. Checkout and class joins write their own product event
   // (src/features/metrics/events.ts); only failures come from here.
   r('PUT', '/admin/metrics/test-accounts', 'TEST_ACCOUNT_CHANGED', C.ADMIN, 'USER', 'Changed a test account', 'change a test account', { explicit: true }),
+  r('POST', '/admin/watch/flags/:id/handle', 'WATCH_FLAG_HANDLED', C.ADMIN, 'WATCH_FLAG', 'Handled a student to watch', 'handle a student to watch', {
+    detail: ({ response }) => join(str(response?.flag?.user?.name), words(response?.flag?.type)),
+  }),
+  r('POST', '/admin/watch/flags/:id/reopen', 'WATCH_FLAG_REOPENED', C.ADMIN, 'WATCH_FLAG', 'Put a student back on the watch list', 'put a student back on the watch list', {
+    detail: ({ response }) => join(str(response?.flag?.user?.name), words(response?.flag?.type)),
+  }),
+  r('PUT', '/admin/watch/settings', 'WATCH_SETTINGS_CHANGED', C.ADMIN, 'WATCH_SETTINGS', 'Changed when students are listed to watch', 'change when students are listed to watch'),
   r('POST', '/billing/checkout', 'CHECKOUT_STARTED', C.PAYMENTS, 'PLAN_PURCHASE', 'Started paying for Pro', 'start paying for Pro', { explicit: true }),
   r('POST', '/billing/confirm', 'PAYMENT_CHECKED', C.PAYMENTS, 'PLAN_PURCHASE', 'Came back from Paystack', 'check a payment', {
     detail: ({ response }) => str(response?.status ?? response?.purchase?.status),

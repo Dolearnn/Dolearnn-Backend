@@ -246,6 +246,8 @@ model User {
   arenaEntries        ArenaEntry[]
   planPurchases       PlanPurchase[]
   liveClassAttendance LiveClassAttendance[]
+  watchFlags          WatchFlag[]
+  handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
 
   // DoLearnn Admissions
   admProfile           AdmProfile?
@@ -793,6 +795,41 @@ model LiveClassAttendance {
 }
 
 // One row ("default"): the free plan's limits and the subscription rules.
+// A reason to look at a learner (Students to watch). Raised once, and listed
+// until an admin handles it or the reason goes away. One live flag per learner
+// and type, through the partial index in prisma/phase2-watch.sql.
+model WatchFlag {
+  id          String    @id @default(cuid())
+  userId      String
+  type        String
+  detail      String
+  raisedAt    DateTime  @default(now())
+  handledAt   DateTime?
+  handledById String?
+  note        String?
+  clearedAt   DateTime?
+
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  handledBy User? @relation("WatchFlagHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([clearedAt, handledAt])
+  @@index([handledAt])
+}
+
+// When a learner is listed in Students to watch. One row, id "default".
+model WatchSettings {
+  id              String   @id @default("default")
+  inactiveDays    Int      @default(5)
+  failedSignIns   Int      @default(3)
+  missedClasses   Int      @default(2)
+  scoreDropPoints Int      @default(10)
+  stuckWeeks      Int      @default(3)
+  proEndingDays   Int      @default(5)
+  freeLimitDays   Int      @default(3)
+  updatedAt       DateTime @default(now()) @updatedAt
+}
+
 model BillingSettings {
   id                 String    @id @default("default")
   quizzesPerDay      Int       @default(5)

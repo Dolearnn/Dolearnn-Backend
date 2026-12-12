@@ -161,7 +161,7 @@ async function renewalRows({ from, to }: Period) {
  * published class that was not cancelled. Placement uses today's practice
  * results, as the class pages do.
  */
-async function seatRows({ from, to }: Period) {
+export async function classSeats({ from, to }: Period) {
   const classes = await prisma.liveClass.findMany({
     where: { published: true, cancelledAt: null, startsAt: { gte: from, lt: to } },
     select: {
@@ -169,6 +169,7 @@ async function seatRows({ from, to }: Period) {
       department: true,
       subjectName: true,
       startsAt: true,
+      durationMins: true,
       attendance: { where: { joinedAt: { lt: to } }, select: { userId: true } },
     },
     orderBy: { startsAt: 'asc' },
@@ -191,9 +192,10 @@ async function seatRows({ from, to }: Period) {
   });
   const placements = await placementsFor(users);
 
-  const seats: Array<{ userId: string; joined: boolean; label: string; subject: string }> = [];
+  const seats: Array<{ userId: string; joined: boolean; label: string; subject: string; startsAt: Date; endsAt: Date }> = [];
   let joins = 0;
   for (const row of classes) {
+    const endsAt = new Date(row.startsAt.getTime() + row.durationMins * 60 * 1000);
     const attended = new Set(row.attendance.map((entry) => entry.userId));
     joins += attended.size;
     const proThen = new Set(
@@ -204,7 +206,7 @@ async function seatRows({ from, to }: Period) {
     for (const userId of proThen) {
       const placement = placements.get(userId);
       if (!placement || classFit(row, placement) !== 'PLACED') continue;
-      seats.push({ userId, joined: attended.has(userId), label: classLabel(row), subject: row.subjectName });
+      seats.push({ userId, joined: attended.has(userId), label: classLabel(row), subject: row.subjectName, startsAt: row.startsAt, endsAt });
     }
   }
   return { seats, held: classes.length, joins };
@@ -226,7 +228,7 @@ export async function loadObservations(period: Period) {
       select: { userId: true, amount: true },
     }),
     renewalRows(period),
-    seatRows(period),
+    classSeats(period),
   ]);
 
   const ids = new Set([

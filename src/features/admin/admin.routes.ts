@@ -13,6 +13,7 @@ import { sessionAdminRoutes } from './sessions/session-admin.routes';
 import { studentAdminRoutes } from './students/student-admin.routes';
 import { teacherAdminRoutes } from './teachers/teacher-admin.routes';
 import { metricsAdminRoutes } from '../metrics/metrics.routes';
+import { watchAdminRoutes } from '../watch/watch.routes';
 
 export const adminRoutes = Router();
 
@@ -29,3 +30,4 @@ adminRoutes.use('/reports', reportAdminRoutes);
 adminRoutes.use('/sessions', sessionAdminRoutes);
 adminRoutes.use('/students', studentAdminRoutes);
 adminRoutes.use('/teachers', teacherAdminRoutes);
+adminRoutes.use('/watch', watchAdminRoutes);
