@@ -713,6 +713,43 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'general';
     },
   },
+  economics: {
+    name: 'Economics',
+    sortOrder: 10,
+    tidyLines: true,
+    topics: {
+      concepts: ['basic-concepts', 'Basic Concepts'],
+      consumer: ['consumer-behaviour', 'Consumer Behaviour and Utility'],
+      demand: ['demand-supply', 'Demand, Supply and Price'],
+      growth: ['development', 'National Income and Development'],
+      inflation: ['inflation-unemployment', 'Inflation and Unemployment'],
+      trade: ['international-trade', 'International Trade'],
+      markets: ['market-structures', 'Market Structures'],
+      money: ['money-banking', 'Money and Banking'],
+      nigeria: ['nigerian-economy', 'Agriculture, Industry and Petroleum in Nigeria'],
+      population: ['population-labour', 'Population and Labour'],
+      production: ['production', 'Production and Costs'],
+      finance: ['public-finance', 'Public Finance'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['trade', /international trade|foreign trade|terms of trade|balance of (trade|payment)|comparative (cost|advantage)|absolute (cost )?advantage|\bimports?\b|\bexports?\b|\bimporting|\bexporting|tariff|quota\b|devalu|exchange rate|foreign exchange|exchange control|ECOWAS|\bW\.?T\.?O\b|\bGATT\b|\bOPEC\b|\bIMF\b|international monetary|world bank|I\.?B\.?R\.?D|african development bank|\bADB\b|dumping|customs union|common market|free trade|economic integration|economic community|AGOA|trade liberali[sz]|entrepot|protectionis|infant industr|visible and invisible|invisible trade|economic commission for/i],
+      ['inflation', /inflation|unemploy|deflation|reflation|stagflation|full employment|price (index|indices)|cost of living|general (price )?level of prices|general price level|demand[- ]pull|cost[- ]push/i],
+      ['finance', /\btax(es|ation|ed|payer|able)?\b|public (finance|expenditure|debt|revenue|sector borrow)|\bbudget\b(?! line)|fiscal|government (revenue|expenditure|spend)|revenue allocation|national debt|excise|custom duties|customs dut|\bV\.?A\.?T\b|recurrent|capital expenditure|deficit financ|subsid(y|ies)|derivation principle|sources of revenue/i],
+      ['money', /money|\bbanks?\b|banking|cheque|legal tender|monetary|barter|liquidity|credit creation|cash ratio|reserve (ratio|requirement)|bank rate|open market operation|treasury bill|stock exchange|capital market|discount house|currency|naira note|overdraft|\bloans?\b|interest rate|rate of interest|financial (institution|intermedi|system)|collateral|insurance compan|\bshares\b.*stock exchange|NDIC|commercial paper|certificate of deposit/i],
+      ['population', /populat|census|birth rate|death rate|migration|malthus|demograph|labou?r (force|union|market|mobility|turnover)|mobility of labou?r|trade union|\bwages?\b|collective bargain|strike\b|picket|efficiency of labou?r|supply of labou?r|demand for labou?r|working (population|force)|life expectancy|dependency ratio|density|ageing|closed shop|family planning|lock-?out|work-to-rule/i],
+      ['growth', /national income|gross (national|domestic)|\bG\.?[ND]\.?P\b|\bN\.?N\.?P\b|\bN\.?D\.?P\b|per capita|standard of living|economic (growth|development)|development plan|planning|developing (countr|econom|nation)|under-?develop|less developed|developed (countr|nation)|multiplier|marginal propensity|propensity to (consume|save)|trade cycle|vicious cycle|poverty|income (distribution|inequality)|lorenz|capital formation|circular flow|disposable income|human development|autonomous (investment|consumption)|aggregate (demand|supply|expenditure)|savings? and investment|investment and saving|national (output|product)|value added|equilibrium level of (national )?income|perspective plan|accelerator|(consumption|saving)s? function|Keynes/i],
+      ['nigeria', /nigeria|petroleum|crude oil|\boil (sector|boom|industry)|groundnut|cocoa|\bNNPC\b|\bNEEDS\b|\bSAP\b|structural adjustment|indigeni[sz]ation|green revolution|privati[sz]|commerciali[sz]|marketing board|agricult|farm(er|ing|ers)|land tenure|cash crop|food crop|rural|mining|locali[sz]ation|location of (industr|a firm)|industrial(i[sz]|\s+(estate|development|location|sector))|manufacturing|import substitution|export promotion|cottage|co-?operative|public (corporation|enterprise|utilit)|joint[- ]stock|limited liability|sole propriet|partnership|public limited|private limited|business (organi|unit|enterprise)|debenture|shareholder|ordinary shares|preference shares|board of directors|wholesal|retail|middlem[ae]n|distributi(on|ve) (of goods|trade|channel)|channel of distribution/i],
+      ['consumer', /utility|indifference|budget line|consumer'?s? (surplus|equilibrium|behaviou?r|satisf)|marginal rate of substitution|rational consumer|income effect|substitution effect|paradox of value|diamond|water and/i],
+      ['markets', /perfect(ly)? (competit|compi|market)|imperfect|monopol|oligopol|duopol|price (maker|taker|discrimination|leader)|market structure|cartel|product differentiat|abnormal profit|super-?normal|normal profit|profit maximi[sz]|maximi[sz]\w* (its )?profit|break[- ]?even|shut[- ]?down|excess capacity|kinked|free entry|selling cost|advertis/i],
+      ['demand', /\bdemand|\bsuppl(y|ied|ies|ier)\b|elastic|equilibrium (price|quantity)|price (control|mechanism|legislation|ceiling|floor|system)|minimum price|maximum price|substitutes?\b|complement|giffen|inferior good|veblen|ceteris paribus|market price|shortage|surplus|rationing|hoard|price (of|rises|falls|increases|changes)|normal good/i],
+      ['production', /\bcosts?\b|marginal (product|revenue|physical)|average (product|revenue)|total (product|revenue|physical)|factors? of production|returns to scale|diminishing returns|variable proportion|economies of scale|diseconom|division of labou?r|speciali[sz]|entrepreneur|\brent\b|quasi|isoquant|isocost|production|producer|output|\bland\b|capital\b|firm|\bplant\b|inputs?\b|integration|merger|\bprofit/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      if (/opportunity cost|scale of preference|production possibilit|\bscarcity|scarce|economic (system|problem|goods?)|free goods?|(mixed|planned|command|capitalist|socialist|market|free enterprise|centrally) econom|capitalis|socialis|positive (economics|statement)|normative|definition of economics|economics is|study of economics|why (do we )?study|\bwants\b|basic (economic )?problem|(pie|bar) chart|histogram|\bmean\b|\bmedian\b|\bmode\b(?! of)|standard deviation|frequency|arithmetic mean/i.test(wording)) return 'concepts';
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'concepts';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
@@ -730,7 +767,7 @@ function pickTopic(rules, text) {
 // ---------------------------------------------------------------------------
 
 const ENTITIES = {
-  nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", deg: '°', micro: 'µ', times: '×', divide: '÷',
+  sum: '∑', ordm: 'º', nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", deg: '°', micro: 'µ', times: '×', divide: '÷',
   minus: '−', plusmn: '±', rarr: '→', larr: '←', harr: '↔', rlarr: '⇄', ndash: '–', mdash: '—', lsquo: '‘',
   rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', frac12: '½', frac14: '¼', frac34: '¾',
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
