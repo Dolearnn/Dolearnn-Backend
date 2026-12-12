@@ -205,7 +205,123 @@ const SUBJECTS = {
       return null;
     },
   },
+  geography: {
+    name: 'Geography',
+    sortOrder: 15,
+    topics: {
+      maps: ['earth-and-maps', 'The Earth and Map Reading'],
+      nigeria: ['geography-of-nigeria', 'Geography of Nigeria'],
+      africa: ['west-africa-africa', 'Regional Geography of West Africa and Africa'],
+      hazards: ['environmental-hazards', 'Environmental Hazards and Conservation'],
+      population: ['population-settlement', 'Population and Settlement'],
+      transport: ['transport-trade', 'Transport and Trade'],
+      economic: ['agriculture-industry', 'Agriculture and Industry'],
+      climate: ['climate-vegetation', 'Climate and Vegetation'],
+      physical: ['physical-geography', 'Physical Geography'],
+    },
+    // The first rule that matches wins. Map work and the two regional topics
+    // come first, so "cocoa in Nigeria" is filed under Nigeria.
+    rules: [
+      ['maps', /\bmaps?\b|mapped|contour|\bscale\b|representative fraction|\bR\.?F\.?\b|grid reference|bearing|gradient|cross[- ]section|intervisib|conventional sign|spot height|trigonometrical|topographical|survey|compass|latitude|longitude|meridian|great circle|date ?line|time zone|local time|\bG\.?M\.?T\b|standard time|rotation of the earth|revolution of the earth|earth'?s? (rotation|revolution|axis|orbit|shape|circumference)|solstice|equinox|eclipse|solar system|planets?\b|\bmoon\b|tropic of|arctic circle|equator\b|hemisphere|\bG\.?I\.?S\b|geographic information|remote sensing|satellite imag|aerial photo|statistical (map|diagram)|dot map|isopleth|choropleth|bar (chart|graph)|pie chart|flow chart|\bX\b.*\bY\b on the map|in the (area|map)/i],
+      ['nigeria', /nigeria|\bniger delta|lagos|kano\b|ibadan|abuja|kaduna|\bjos\b|enugu|port harcourt|calabar|sokoto|maiduguri|\bbenin city|ogun|\boyo\b|ondo|\bedo\b|kwara|benue|kainji|\bchad basin|river niger|river benue|udi|obudu|mambilla|adamawa|\bwarri\b|ajaokuta|aladja|onitsha|\baba\b/i],
+      ['africa', /africa|ghana|sahara|sahel|\bnile\b|egypt|kenya|congo|zaire|zambia|zimbabwe|tanzania|uganda|ethiopia|sudan|liberia|sierra leone|senegal|gambia|\bmali\b|niger republic|cote d'?ivoire|ivory coast|cameroon|\btogo\b|\bbenin republic|dahomey|guinea\b|morocco|algeria|libya|tunisia|angola|mozambique|botswana|namibia|kariba|volta|akosombo|aswan|gezira|\brand\b|witwatersrand|copper ?belt|ecowas|kalahari|atlas mountain|fouta|drakensberg|tema\b|accra|kumasi|nairobi|dakar|abidjan|freetown|monrovia|maghreb|suez/i],
+      ['hazards', /pollut|hazard|flood|drought|desertification|desert encroachment|deforestation|afforestation|conserv|soil erosion|gully|global warming|greenhouse|ozone|climat(e|ic) change|acid rain|oil spill|waste|environmental (problem|degradation|resource|balance|interaction)|ecosystem|renewable|non-renewable|bush burning|over-?grazing|landslide|tsunami|disaster|sustain/i],
+      ['population', /population|migrat|census|birth rate|death rate|mortality|fertility|settlement|urban|rural|\btowns?\b|\bcit(y|ies)\b|village|conurbation|metropolis|hamlet|nucleated|dispersed|linear settlement|slum|overpopulat|under-?populat|density|demograph|emigra|immigra|ethnic|inhabitants/i],
+      ['transport', /transport|\broads?\b|rail|\bports?\b|harbou?r|seaport|airport|airline|air ?ways?|water ?ways?|navigab|shipping|canal\b|pipeline|\btrade\b|trading|export|import|commerce|market|communication|telecommunic|tourism|tourist|\bG\.?S\.?M\b|internet|balance of (trade|payment)/i],
+      ['economic', /agricultur|farming|\bfarms?\b|farmers?|\bcrops?\b|cocoa|groundnut|cotton|rubber|oil palm|palm (oil|produce)|\brice\b|wheat|maize|millet|sorghum|cassava|\byams?\b|coffee|\btea\b|sugar ?cane|plantation|irrigation|shifting cultivation|bush fallow|crop rotation|mixed farming|pastoral|nomad|cattle|livestock|ranch|dairy|fishing|fisher|lumber|timber|forestry|industr|manufactur|factory|\bmining|\bmines?\b|mineral|petroleum|crude oil|\bcoal\b|iron ore|\btin\b|\bgold\b|diamond|bauxite|copper|uranium|limestone quarr|cement|textile|refiner|hydro-?electric|\bH\.?E\.?P\b|\bpower\b|energy|\bdams?\b|raw material|economic activit|occupation|production of/i],
+      ['climate', /climat|weather|rainfall|\brains?\b|rainy|precipitation|temperature|pressure|\bwinds?\b|humidity|\bclouds?\b|\bfog\b|\bdew\b|\bhail|\bsnow|isohyet|isotherm|isobar|barometer|thermometer|anemometer|wind vane|rain gauge|hygrometer|stevenson|atmosphere|troposphere|stratosphere|air mass|\bfronts?\b|cyclone|anticyclone|hurricane|typhoon|tornado|monsoon|harmattan|trade winds|westerlies|doldrum|\bITCZ\b|inter-?tropical|land breeze|sea breeze|insolation|lapse rate|convection|orographic|relief rain|mediterranean|equatorial|tundra|\btaiga|savanna|steppe|prairie|grassland|vegetation|rain ?forest|mangrove|coniferous|deciduous|xerophyt|\bsoils?\b|laterite|humus|podzol|chernozem|soil profile|horizon/i],
+      ['physical', /\brocks?\b|igneous|sedimentary|metamorphic|granite|basalt|limestone|volcan|\blava|magma|\bfold|fault|rift|\bhorst|graben|block mountain|mountain|plateau|\bplains?\b|\bhills?\b|valley|\bridge|escarpment|inselberg|landform|relief|earthquake|seismic|\bcrust|mantle|\bcore\b|\bsial|\bsima|tecton|continental drift|weathering|denudation|erosion|deposition|mass wasting|\brivers?\b|stream|drainage|waterfall|meander|ox-?bow|\bdelta|flood ?plain|estuary|levee|tributar|watershed|river capture|glaci|moraine|cirque|corrie|fjord|\bkarst|stalactite|stalagmite|doline|underground water|water table|aquifer|artesian|spring\b|\bwell\b|\bcoast|\bwaves?\b|\btides?\b|tidal|\bbeach|\bcliff|\bspit\b|lagoon|coral|atoll|\breef|\bocean|\bsea\b|\bseas\b|current|salinity|continental shelf|\blakes?\b|desert|\bdunes?\b|barchan|wadi|oasis|yardang|zeugen|deflation|lithosphere|hydrosphere|biosphere/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'physical';
+    },
+  },
+  'computer-studies': {
+    name: 'Computer Studies and Coding',
+    sortOrder: 21,
+    topics: {
+      programming: ['programming', 'Programming and Algorithms'],
+      networks: ['networks-internet', 'Networks and the Internet'],
+      applications: ['applications', 'Application Packages'],
+      hardware: ['hardware-software', 'Hardware and Software'],
+      basics: ['computer-basics', 'Computer Basics and Number Systems'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      // BASIC keywords only count when written in capitals.
+      ['programming', /\bBASIC\b|\bREM\b|\bLET [A-Z]|\bPRINT\b|\bGOTO\b|\bGOSUB\b|\bFOR\b.*\bNEXT\b|\bDIM\b|\bSDLC\b|\b(AND|OR|NOT|NAND|NOR|XOR)\b.*\bgate/],
+      ['programming', /programming|programmer|(write|writing|written|develop\w*|run|test\w*|correct\w*|errors? in) (a |an |the |of |computer )*program|program (development|design|logic|flow|documentation|instructions?|segment|specification)|algorithm|flow ?chart|pseudo ?code|fortran|cobol|pascal language|\bjava\b|python|\bC\+\+|compiler|interpreter|assembler|translator|machine language|assembly language|high[- ]level|low[- ]level|source code|object code|\bsyntax|debug|\bloops?\b|variables?\b|data type|\barrays?\b|subroutine|logic(al)? (gate|circuit|operator|error)|truth table|boolean|circuit shown|system development|decision table|iteration|selection structure/i],
+      ['networks', /network|internet|intranet|extranet|\bLAN\b|\bWAN\b|\bMAN\b|topolog|\bbus\b.*(star|ring)|router|\bswitch\b|\bhub\b|modem|browser|web ?site|web ?page|world wide web|\bwww\b|\bURL\b|\bHTTP|protocol|\bTCP|\bIP\b|e-?mail|search engine|download|upload|\bISP\b|bandwidth|wi-?fi|bluetooth|wireless|\bcables?\b|fibre|fiber|coaxial|twisted pair|server|client|cyber|hack|virus|worm\b|trojan|malware|antivirus|firewall|password|encrypt|phishing|\bspam|piracy|computer (ethics|crime|security)|data security|social media|facebook|chat|video ?conferenc|e-?commerce|\bATM\b|cloud/i],
+      ['applications', /word process|ms[- ]?word|microsoft word|spread ?sheet|excel|lotus|work ?sheet|work ?book|\bcells?\b|formula|database|\bDBMS\b|access\b|\brecords?\b|\bfields?\b|\bquery|primary key|foreign key|\bSQL\b|presentation|power ?point|slides?\b|corel ?draw|graphics? (package|software)|desktop publishing|page ?maker|publisher|application (package|software|program)|\bfonts?\b|\bbold\b|italic|underline|mail merge|copy and paste|\bcut\b|\bpaste\b|\bCtrl\b|shortcut|document|format(ting)? (a|the|text|menu)|toolbar|menu bar|ribbon|\bfile (name|extension)|\.docx?|\.xlsx?|data processing|data model|normali[sz]ation|file organi[sz]ation|master file|transaction file|sequential (file|access)|index(ed)? (file|sequential)|random (file|access)/i],
+      ['hardware', /hardware|software|operating system|\bO\.?S\b|\bwindows\b|linux|unix|\bDOS\b|android|utilit(y|ies)|device driver|firmware|\bCPU\b|central processing|processor|control unit|\bALU\b|arithmetic (and )?logic unit|\bregisters?\b|memory|\bRAM\b|\bROM\b|\bEPROM|cache|storage|hard ?dis[ck]|floppy|diskette|flash drive|\bCD\b|\bDVD\b|magnetic (tape|disk)|optical|input|output|peripheral|keyboard|\bmouse\b|scanner|joystick|light pen|printer|plotter|monitor|\bVDU\b|\bscreen\b|speaker|microphone|\bOCR\b|\bOMR\b|\bMICR\b|bar ?code|mother ?board|\bports?\b|\bUSB\b|\bbus\b|booting|\bboot\b|\bBIOS\b|\bUPS\b|power supply|system unit/i],
+      ['basics', /binary|octal|hexadecimal|denary|decimal|number (system|base)|\bbase (2|8|10|16|two|eight|ten|sixteen)\b|\bbits?\b|\bbytes?\b|nibble|kilobyte|megabyte|gigabyte|\bASCII\b|\bBCD\b|\bEBCDIC\b|generation|abacus|\bENIAC\b|\bUNIVAC\b|\bEDVAC\b|\bEDSAC\b|babbage|pascal(ine)?|napier|slide rule|leibni[zt]z|hollerith|jacquard|von neumann|ada lovelace|vacuum tube|transistor|integrated circuit|\bVLSI\b|microprocessor|analog(ue)?|digital|hybrid|mainframe|super ?computer|mini ?computer|micro ?computer|laptop|palmtop|classification of computer|types? of computer|\bdata\b|information|\bICT\b|computer (is|can be defined|system|room|laboratory|professional|personnel|career)|characteristics of (a )?computer|uses of computer/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'basics';
+    },
+  },
+  'physical-and-health-education': {
+    name: 'Physical and Health Education',
+    sortOrder: 25,
+    topics: {
+      firstAid: ['first-aid-safety', 'First Aid, Injuries and Safety'],
+      health: ['health-education', 'Health Education and Diseases'],
+      nutrition: ['nutrition', 'Food and Nutrition'],
+      athletics: ['athletics', 'Athletics (Track and Field)'],
+      games: ['games-sports', 'Games and Sports'],
+      gymnastics: ['gymnastics-dance', 'Gymnastics, Dance and Aquatics'],
+      fitness: ['fitness-body-systems', 'Physical Fitness and Body Systems'],
+      foundations: ['foundations-history', 'Foundations, History and Organisation'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['firstAid', /first[- ]aid|nose ?bleed|bleeding|wound|fracture|sprain|strain\b|dislocat|bruise|concussion|cramp|\bburns?\b|scald|chok|\bCPR\b|resuscitat|bandage|splint|tourniquet|unconscious|faint|shock\b|snake ?bite|injur|accident|\bsafety\b|poisoning/i],
+      ['athletics', /athletic|track (event|and field)|\btrack\b|field event|sprint|relay|baton|hurdle|marathon|middle distance|long distance|long jump|high jump|triple jump|pole vault|shot ?put|discus|javelin|hammer throw|throwing event|jumping event|crouch start|starting block|take-?off|\b(100|200|400|800|1500|5000|10,?000) ?m|decathlon|heptathlon|pentathlon|jumping pit|fosbury|cross[- ]country/i],
+      ['games', /soccer|football|basket ?ball|volley ?ball|hand ?ball|hockey|tennis|badminton|cricket|base ?ball|soft ?ball|\bgolf|squash|rugby|table tennis|\bgoal|referee|umpire|penalty|\boff ?side|free kick|dribbl|\bserv(e|ice)\b|\bsmash|racket|racquet|shuttle|boxing|wrestling|judo|karate|taekwondo|fencing|combat|ball game|racket game|\bcourt\b|traditional game|\bayo\b|chess|indoor game/i],
+      ['gymnastics', /gymnast|vault|somersault|cartwheel|hand ?stand|head ?stand|forward roll|balance beam|parallel bar|tumbling|\bdanc(e|es|er|ing)\b|swimming|swimmer|aquatic|diving|\bpool\b|strokes?\b|rhythmic|locomotor|calisthenic/i],
+      ['nutrition', /nutri|\bfoods?\b|\bdiet|vitamin|protein|carbohydrate|\bfats?\b|mineral|calori|fibre|kwashiorkor|rickets|scurvy|obes|malnutrition|balanced diet|water intake|hydrat/i],
+      ['health', /health|disease|infect|hygiene|sanit|epidemic|communicable|malaria|cholera|tubercul|\bHIV|AIDS\b|\bSTI|\bSTD|immuni[sz]|vaccin|drug|alcohol|smoking|tobacco|addict|pollut|refuse|sewage|environment|family|sex\b|sexual|pregnan|puberty|adolesc|mental|emotion|stress|consumer|quack|medic(ine|ation)|epilep|diabet|hypertension|cancer|trafficking|ageing|aging|death/i],
+      ['fitness', /fitness|exercise|endurance|strength|flexib|agility|\bpower\b|speed|reaction time|cardio|muscle|muscular|\bbones?\b|skelet|joint|heart|blood|lung|respirat|circulat|nerv|posture|postural|kyphosis|lordosis|scoliosis|flat foot|warm(ing)?[- ]?up|cool(ing)?[- ]?down|aerobic|anaerobic|training|body system|\bcells?\b|lever|motion|newton|equilibrium|body mass|massage/i],
+      ['foundations', /olympic|all[- ]?africa|commonwealth games|\bNUGA|\bNIPOGA|national sports|festival|\bFIFA|\bCAF\b|\bIOC\b|\bIAAF|federation|association|competition|tournament|knock-?out|round[- ]robin|fixture|league|intramural|extramural|officiat|physical education|recreation|leisure|sports? (administ|psycholog|sociolog|journalis|commission|council)|sparta|athens|greek|ancient|history|coach|objective|career/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'foundations';
+    },
+  },
+  'home-economics': {
+    name: 'Home Economics',
+    sortOrder: 26,
+    topics: {
+      clothing: ['clothing-textiles', 'Clothing and Textiles'],
+      design: ['art-design', 'Art and Design'],
+      child: ['family-child-development', 'Family Living and Child Development'],
+      consumer: ['consumer-education', 'Consumer Education and Family Resources'],
+      food: ['food-nutrition', 'Food and Nutrition'],
+      home: ['home-management', 'Housing and Home Management'],
+      basics: ['home-economics-science', 'Meaning of Home Economics and Basic Science'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['clothing', /cloth(es|ing)|garment|fabric|textile|\byarns?\b|\bfibres?\b(?! in (the )?diet)|cotton|\bsilk|\bwool|linen|nylon|polyester|\brayon|stitch|\bseams?\b|\bsew|needle|thread|thimble|dart\b|pleat|gather|tuck\b|zip\b|button|fasten|pattern (draft|piece)|basic pattern|draft|body measurement|sleeve|collar|hem\b|raw edges|neaten|laundry|launder|starch(ing)? .*(stiff|laundry)|iron(ing)? (board|clothes)|stain|bleach|dyeing|tie and dye|weav|knit|crochet|renovat|wardrobe|dress(es|ing|making)?\b|jeans|fashion|modelling|sulfuri[sz]/i],
+      ['design', /\bdesign|\bcolou?rs?\b|\bhue|\bshapes?\b|principles? of art|elements? of art|\bart\b|artist|artifact|artefact|candle|flower arrangement|\bpaint|decorat|sculpt|motif|texture of/i],
+      ['child', /famil(y|ies)|marriage|marital|\bwedding|courtship|husband|\bwife|\bbab(y|ies)\b|\bchild|children|infant|toddler|pregnan|antenatal|ante-natal|postnatal|childbirth|\blabour\b|placenta|womb|uterus|breast ?feed|breast milk|wean|immuni[sz]|adolesc|puberty|teenage|sexual|menstruat|foetus|fetus|embryo|parent|sibling|abuse|\bplay\b|hereditary|socialis/i],
+      ['consumer', /consumer|budget|income|\bwants?\b|\bneeds\b|shopping|\bbuy(ing)?\b|\bpurchas|market|\bprice|advert|redress|saving|credit|hire purchase|bargain|resource|money management|label(l)?ing|\bSON\b|NAFDAC|entrepreneur|industry|career/i],
+      ['food', /\bfoods?\b|cook|nutri|\bmeals?\b|\bmeat|\bfish|\begg|\bmilk|bread|flour|pastr|\bcakes?\b|\bbak(e|ing)|\bboil|\bfry(ing)?\b|steam|roast|grill|stew|soup|sauce|vegetable|fruit|cereal|legume|cassava|\byam\b|\brice\b|protein|vitamin|carbohydrate|\bfats?\b|mineral|calcium|\biron deficien|\bdiet|preserv|\bfreez|refrigerat|recipe|beverage|\btea\b|sugar|spice|season|\btable (setting|manners)|menu|body builder|kwashiorkor|rickets|leaven|yeast|bone and teeth/i],
+      ['home', /\bhome\b|\bhouse|hous(e|ing)|kitchen|bed(ding| ?making|room)|furniture|furnish|floor|curtain|carpet|\brug|clean|polish|sanit|refuse|waste|pest|ventilat|lighting|drainage|sewage|equipment|appliance|first[- ]aid|accident|safety|time (and energy )?management|energy|management process|decision|household|hygiene|toilet|bathroom|water supply/i],
+      ['basics', /home economics|scien|experiment|mixture|solution|acid|\bbase\b|element|compound|\bcells?\b|\bbody\b|\bleg\b|\bhair|\bskin|organ|digest|blood|temperature|heat|electric|physical change|chemical change/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'home';
+    },
+  },
 };
+
+// For subjects sorted by keyword: the key of the first [key, pattern] rule
+// whose pattern matches the text, or null when none does.
+function pickTopic(rules, text) {
+  const found = rules.find(([, pattern]) => pattern.test(text));
+  return found ? found[0] : null;
+}
 
 // ---------------------------------------------------------------------------
 // Text clean-up
