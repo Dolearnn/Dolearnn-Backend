@@ -477,6 +477,33 @@ const SUBJECTS = {
       return pickTopic(this.rules, plainer(wording));
     },
   },
+  history: {
+    name: 'History',
+    sortOrder: 27,
+    tidyLines: true,
+    topics: {
+      early: ['nigeria-to-1800', 'The Nigeria Area up to 1800'],
+      c19: ['nigeria-1800-1900', 'The Nigeria Area, 1800-1900'],
+      colonial: ['nigeria-1900-1960', 'Nigeria, 1900-1960'],
+      since: ['nigeria-since-1960', 'Nigeria since Independence'],
+      westNorth: ['west-north-africa', 'West and North Africa since 1800'],
+      eastSouth: ['east-south-africa', 'Eastern and Southern Africa since 1800'],
+      nation: ['nation-building-africa', 'Nation-building and African Unity'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['eastSouth', /\bzulu|shaka|mfecane|great trek|\bboers?\b|afrikaner|transvaal|orange free|\bnatal\b|apartheid|mandela|\banc\b|sharpeville|soweto|bantustan|south(ern)? africa|rhodesia|zimbabwe|zambia|malawi|mozambique|angola|namibia|lesotho|moshoeshoe|basotho|ndebele|mzilikazi|lobengula|botswana|swazi|ethiopia|menelik|tewodros|theodore|haile selass|adowa|adwa|eritrea|somali|kenya|mau ?mau|kenyatta|uganda|buganda|tangan|tanzania|nyerere|maji ?maji|zanzibar|sayyid|omani|swahili|rwanda|burundi|congo|lumumba|katanga|east(ern)? africa|central africa|madagascar|nyamwezi|mirambo/i],
+      ['westNorth', /egypt|muhammad ali|mehemet|khedive|suez|nasser|sudan\b|mahdi|algeria|abd al|abdel|tunisia|morocco|libya|sanusi|gaddafi|maghrib|north africa|ghana|gold coast|asante|ashanti|fante|nkrumah|sierra leone|freetown|creole|liberia|gambia|senegal|senegambia|\bmali\b|samori|tokolor|al-?hajj umar|umar tall|masina|mandinka|dahomey|benin republic|\btogo|ivory coast|guinea|s[eé]kou|houphou|senghor|four communes|assimilation|french west|niger republic|upper volta|west africa(?!.*frontier)/i],
+      ['nation', /\boau\b|african union|organi[sz]ation of african|ecowas|pan-?african|non-?align|neo-?colonial|regional (integration|co-?operation)|united nations|commonwealth of nations|african countries|african states|independent africa|\bafrica\b/i],
+      ['since', /independen(ce|t nigeria) .{0,30}(1960|since|after)|after independence|first republic|second republic|third republic|fourth republic|military (rule|regime|government|coup)|\bcoup|ironsi|gowon|murtala|obasanjo|shagari|buhari|babangida|abacha|shonekan|abdulsalam|jonathan|yar.?adua|biafra|civil war|ojukwu|aburi|unification decree|census of 196|1964|1965|1966|1967|1970|1975|1979|1983|1993|1999|state creation|creation of (more )?states|\bnpn\b|\buno\b|ecomog|\bupn\b|\bnpp\b|\bsdp\b|\bnrc\b|udoji|indigeni[sz]ation|green revolution|operation feed|structural adjustment|abuja|mid-?west/i],
+      ['colonial', /lugard|amalgamation|indirect rule|native (authority|authorities|court|administration)|warrant chief|clifford|richards|macpherson|lyttl?eton|nationalis|macaulay|\bnndp\b|\bnym\b|\bncnc\b|\bnpc\b|action group|azikiwe|awolowo|ahmadu bello|tafawa|enahoro|\baba (women|riot)|women.?s (riot|war)|constitution|colonial|decoloni|self-?government|general strike|trade union|world war|ex-?service|marketing board|railway|legislative council|regional government|willink|taxation|protectorate of (northern|southern)|satiru/i],
+      ['c19', /jihad|fodio|sokoto caliphate|emirate|muhammad bello|abdullahi|el-?kan[ae]mi|shehu|gwandu|legitimate (trade|commerce)|palm oil|abolition|slave trade|missionar|christian|crowther|consul|beecroft|court of equity|ja ?ja|nana\b|ovonramwen|kosoko|akitoye|dosunmu|docemo|annexation|royal niger|goldie|berlin|kiriji|ekiti ?parapo|ibadan|ijaye|yoruba wars|egba|abeokuta|conquest|ovoramwen|punitive|nineteenth|19th|18[0-9][0-9]\b|partition|scramble|aro expedition|european (activit|trader|merchant)/i],
+      ['early', /hausa|kanem|borno|bornu|oyo|alaafin|oyomesi|bashorun|\bife\b|oduduwa|oranmiyan|benin|\boba\b|igbo|\bnri\b|\baro\b|ibibio|efik|\bijaw|\bijo\b|delta|nupe|tsoede|jukun|kwararafa|igala|\btiv\b|idoma|ebira|\bnok\b|igbo-?ukwu|sayfawa|idris al|mai\b|queen amina|bayajidda|trans-?saharan|portug|forest zone|savanna|archaeolog|oral tradition|iron|terra|age grade|stateless|segmentary|centrali[sz]ed|eighteenth|seventeenth|sixteenth|fifteenth|islam/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'early';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
