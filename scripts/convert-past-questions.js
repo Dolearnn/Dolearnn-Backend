@@ -418,6 +418,65 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || (/democra|sovereign|power|authority|legitima|state\b|nation\b|citizen|rule of law|communis|socialis|capitalis|fascis|feudal|rights|politic|liberty|government is/i.test(wording) ? 'concepts' : pickTopic(this.rules, optionWording)) || 'concepts';
     },
   },
+  crs: {
+    name: 'Christian Religious Studies',
+    sortOrder: 16,
+    tidyLines: true,
+    topics: {
+      old: ['old-testament', 'Old Testament'],
+      gospels: ['gospels', 'The Gospels'],
+      acts: ['acts-epistles', 'Acts and the Epistles'],
+      prophets: ['old-testament-prophets', 'Prophets of the Old Testament'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['prophets', /\bamos\b|hosea|gomer|isaiah|jeremiah|ezekiel|\bjonah\b(?!.*(sign|pharisee))|nineveh|micah|habakkuk|zechariah (the prophet|prophes)|\bjoel\b|\bmalachi|haggai|obadiah|nahum|zephaniah|son of man, (stand|can)|dry bones|amaziah.*bethel/i],
+      ['acts', /\bpaul\b|\bsaul of tarsus|barnabas|silas|timothy|titus|philemon|onesimus|epistle|corinth|galatia|ephes|philippi|coloss|thessalon|\bromans?\b(?!.*(soldier|centurion|governor))|early church|pentecost|stephen\b|cornelius|\bphilip\b.*(eunuch|samaria)|eunuch|ananias|sapphira|matthias|dorcas|tabitha|aeneas|antioch|macedonia|james (said|says|teach|advis|taught|admonish|emphas|warn)|according to (st\.? )?(james|peter)|peter (said|says|advis|admonish|urge|enjoin|exhort|teach|taught)|\bacts\b|apostles|gentile|jerusalem council|council (at|of|in) jerusalem|justif|speaking in tongues|spiritual gifts|gifts? of the (holy )?spirit|fruits? of the spirit|resurrection of the dead|second coming|agape|lydia|eutychus|felix|festus|agrippa|gallio|damascus|malta|aquila|priscilla|apollos|demetrius|bar-?jesus|elymas|rhoda|beautiful gate|gamaliel|christian(s|ity)? (should|are|must|living|were first)|civic responsib|new life in christ|seven (deacons|men)/i],
+      ['gospels', /\bjesus\b|\bchrist\b|gospel|john the baptist|disciple|parable|beatitude|sermon on the mount|pharisee|sadducee|scribes|\bpilate|\bherod|\bjudas\b|mary\b|martha|lazarus|nicodemus|zacchaeus|samaritan|\bbaptis|crucif|resurrect|transfigur|temptation|\bmatthew|\bluke\b|according to (st\.? )?(mark|john)|mark's|galilee|capernaum|nazareth|calvary|golgotha|gethsemane|last supper|lord's supper|centurion|zechariah|elizabeth|simeon|anna\b|magi|wise men|son of man|kingdom of (god|heaven)|jairus|legion|cana\b|gadarene|gerasene|emmaus|simon (of cyrene|the leper|peter)|barabbas|caiaphas|leper|peter\b|good shepherd|blessed are/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      const old = /\babraham|\babram|\bisaac\b|\bjacob\b|\besau\b|joseph.*(egypt|pharaoh|potiphar|brothers)|\bmoses\b|\baaron\b|pharaoh|joshua|\bdavid\b|solomon|\bsaul\b|samuel|\beli\b|hannah|elijah|elisha|ahab|jezebel|naboth|gideon|deborah|samson|jeroboam|rehoboam|josiah|hezekiah|nehemiah|\bezra\b|daniel|shadrach|nebuchadnezzar|babylon|\bnoah\b|\badam\b|\beve\b|\bcain\b|\bruth\b|naomi|goliath|jericho|red sea|sinai|canaan|israelites|zerubbabel|judges/i;
+      if (/\bpaul\b/i.test(wording)) return 'acts';
+      if (/\bjesus\b|\bchrist\b/i.test(wording) && !/apostles|christian/i.test(wording)) return 'gospels';
+      const prophet = this.rules[0][1].test(wording);
+      if (prophet) return 'prophets';
+      if (old.test(wording)) return 'old';
+      return pickTopic(this.rules, wording) || (old.test(optionWording) ? 'old' : pickTopic(this.rules, optionWording)) || 'old';
+    },
+  },
+  irs: {
+    name: 'Islamic Religious Studies',
+    sortOrder: 17,
+    tidyLines: true,
+    // In the 2002-2011 papers the source pasted its own explanation, in quotation
+    // marks, after the correct option. It gave the answer away: cut it off.
+    cleanOption(text, year) {
+      if (year < 2002 || year > 2011) return text;
+      return text.replace(/^([^"“”]*[^\s"“”(])\s*["“][\s\S]{6,}$/, '$1').replace(/\s*Ref: ?Q.*$/, '').trim();
+    },
+    topics: {
+      quran: ['quran-hadith', "Qur'an and Hadith"],
+      fiqh: ['tawhid-fiqh', 'Tawhid and Fiqh'],
+      history: ['islamic-history', 'Islamic History'],
+      sirah: ['sirah', 'Sirah (Life of the Prophet)'],
+      muamalat: ['muamalat', "Mu'amalat: Family Law and Trade"],
+      africa: ['islam-in-west-africa', 'Islam in Nigeria and West Africa'],
+    },
+    // The first rule that matches wins. Accents are stripped before matching.
+    rules: [
+      ['africa', /fodio|sokoto|\bmali\b|songhai|songhay|ghana|mansa|askia|askiya|timbuk|tumbuk|west africa|nigeria|borno|bornu|kanem|hausa|yoruba|ilorin|murabit|almoravid|maghili|sankore|kano\b|jihad of|el-?kanemi|al-?kanemi|futa|senegambia|africa|jihad leader|sunni ali|takrur|umme jilmi|humai/i],
+      ['muamalat', /marriage|marri(ed|age)|nikah|divorce|talaq|khul|iddah|idda\b|mahr|sadaq\b|dowry|wife|wives|husband|polygam|inherit|heir|estate|riba\b|usury|interest|\btrade|trading|buying|selling|business|transaction|hoarding|ihtikar|mudarabah|musharakah|bay'?|waqf|bequest|wasiyy?ah|will of|custody|hadanah|lian\b|zihar|ila'?\b|suckling|foster|bait ?-?al|baitul|kharaj|jizyah|ushr|economic|bribe|contract/i],
+      ['sirah', /prophet.{0,40}(born|birth|died|death|father|mother|uncle|grandfather|married|migrat|hijra|first revelation|farewell|young|nurse|foster|mission|makkah|mecca|early life)|muhammad.{0,30}(born|birth|father|mother|uncle|nurs)|hijrah|migration|abyssinia|aqabah|battle of|\bbadr|uhud|khandaq|ditch|hudaybi|conquest of makk|farewell|khadija|abu talib|halima|amina|abdul? muttalib|quraysh|jahiliyy?a|hira\b|ta'?if|ansar|muhajir|madinah|medina|boycott|elephant|tabuk|hunayn|pre-islamic|idol|bilal|night journey|isra\b|mi'?raj/i],
+      ['sirah', /\bmakk(an|ah)s?\b.{0,30}(oppos|persecut|rejected)|muhammad.{0,25}(preach|appointed|contemplat)|year of (the )?(deputation|sorrow|elephant)|first revelation|cave|abu lahab|abu jahl|hamzah|treaty/i],
+      ['history', /caliph|khalif|rashidun|qairawan|qayrawan|abu ?-?bakr|umar\b|uthman|\bali\b|umayyad|abbasid|shura\b|ridda|apostasy|civilisation|civilization|ibn sina|avicenna|al-?ghazali|ibn khaldun|ibn rushd|averroes|muslim scholar|scholar|baghdad|andalus|spain|medicine|mathematic|sufi|tariqah|qadiriyy|tijaniyy|shi'?a|khawarij|mu'?tazil/i],
+      ['quran', /qur'? ?an|sura|\bayah?t?\b|verse|hadith|ahadith|sunnah of|revelation|revealed|tafsir|tajwid|bukhari|imam muslim|muwatta|nawawi|isnad|matn|sahih|musnad|sunan|rijal|tirmidhi|abu dawud|makki|madani|chapter|compil|mushaf|zayd|glorious book|recit|suwar|\bq\. ?\d|hafiz|abrogat|naskh/i],
+      ['fiqh', /./],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      const plainer = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’ʿʾ`]/g, "'");
+      return pickTopic(this.rules, plainer(wording));
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
@@ -694,6 +753,7 @@ function applySourceFix(row, fix) {
       item[key] = to.includes(from) ? item[key].split(to).map(mend).join(to) : mend(item[key]);
     }
   }
+  if (fix.answerText) row.options.find((option) => option.id === row.answerId).text = fix.answerText;
   if (fix.keepFirstSentence) row.question = plain(row.question).replace(/^(.*?[?.]).*$/s, '$1');
 }
 
@@ -707,6 +767,7 @@ function collectedSources(file, subject, drop, fixes = {}) {
     const fix = fixes[row.id];
     if (fix?.drop) { drop(fix.drop); continue; }
     if (fix) applySourceFix(row, fix);
+    if (subject.cleanOption) for (const option of row.options) option.text = subject.cleanOption(plain(option.text || ''), row.year);
     if (row.type && row.type !== 'obj') { drop('no options (theory question)'); continue; }
     if (!row.year || row.year > thisYear) { drop('year missing or in the future on the source site'); continue; }
     let bodyHtml = row.question || '';

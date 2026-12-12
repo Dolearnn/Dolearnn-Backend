@@ -1,5 +1,5 @@
 {
-  "note": "Hand corrections to collected questions, by the source site's question id. 'replace' mends text the source garbled, in the question and its options; 'drop' leaves out a question that cannot be answered as published. The marked answer is never changed here: doubtful answers go to explanations/<exam>-<subject>-to-review.md for a teacher.",
+  "note": "Hand corrections to collected questions, by the source site's question id. 'replace' mends text the source garbled, in the question and its options; 'answerText' restores the marked option when the source pasted its own note into it; 'drop' leaves out a question that cannot be answered as published. The marked answer is never changed here: doubtful answers go to explanations/<exam>-<subject>-to-review.md for a teacher.",
   "computer-studies": {
     "64120": {"replace":[["1/0","I/O"]]},
     "64310": {"replace":[["Crashinng","Crashing"]]},
@@ -42,5 +42,28 @@
     "12022": {"replace": [["�Literary", "Literary"]]},
     "13825": {"replace": [["&Iacute; am ugly", "I am ugly"]]},
     "74693": {"replace": [["Bront&euml;", "Brontë"]]}
+  },
+  "irs": {
+    "63564": {"replace": [["The earliest contact of Islam with Africa dates back to the period of A &#39;Umar b. Khattāb B. &#39;Uthmān b. &#39;Affān C . &#39;Alī b. Abī Tālib ", ""]]},
+    "64624": {"replace": [["34.&prime;", "'"]]},
+    "64633": {"replace": [["34.&prime;", "'"]]},
+    "65619": {"replace": [["&prime;", "'"], ["al&minus; ", "al-"]]},
+    "31951": {"answerText": "protect one’s religion"},
+    "31963": {"answerText": "Fiqh"},
+    "32006": {"answerText": "Ummul-kitāb"},
+    "32012": {"answerText": "Eternity"},
+    "32045": {"answerText": "none of the above"},
+    "32091": {"answerText": "‘verily, to thy Lord is the return (of all)’"},
+    "32293": {"answerText": "the doctrine of trinity"},
+    "32296": {"answerText": "destiny"},
+    "32319": {"answerText": "sovereign"},
+    "32322": {"answerText": "624 A. H"},
+    "32377": {"answerText": "no profit to him from all his wealth and gains"},
+    "32378": {"answerText": "worship Allah and sacrifice"},
+    "32386": {"answerText": "wording and teaching intended"},
+    "32402": {"answerText": "10th of al-Muharram"}
+  },
+  "crs": {
+    "5713": {"answerText": "because she said \"Drink, and I will water your camels\""}
   }
 }
