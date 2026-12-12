@@ -504,10 +504,130 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'early';
     },
   },
+  yoruba: {
+    name: 'Yoruba',
+    sortOrder: 22,
+    tidyLines: true,
+    topics: {
+      ede: ['ede', 'Èdè (Language and Grammar)'],
+      asa: ['asa', 'Àṣà (Culture)'],
+      litireso: ['litireso', 'Lítíréṣọ̀ (Literature)'],
+      iro: ['iro-ati-ohun', 'Ìró àti Ohùn (Sounds, Tones and Syllables)'],
+      owe: ['owe-akanlo-ede', 'Òwe àti Àkànlò Èdè (Proverbs and Idioms)'],
+      ewi: ['ewi-abalaye', 'Ewì Àbáláyé (Traditional Oral Poetry)'],
+      ifoyemo: ['ifoyemo', 'Ìfòyemọ̀ (Comprehension)'],
+    },
+    // Some 2026 questions were typed in an old Yoruba font, where each letter
+    // stands for another ("ôlöpàá" is "ọlọ́pàá"). The swap is fixed, so it can be undone.
+    mend(text, row) {
+      const oldFont = (row.id >= 79786 && row.id <= 79813) || (row.id >= 79879 && row.id <= 79884);
+      const letters = { 'ô': 'ọ', 'ö': 'ọ́', 'õ': 'ọ̀', 'Ô': 'Ọ', 'Ö': 'Ọ́', 'Õ': 'Ọ̀', 'ç': 'ẹ', 'ë': 'ẹ́', 'ê': 'ẹ̀', 'Ç': 'Ẹ', 'Ë': 'Ẹ́', 'Ê': 'Ẹ̀', 'ÿ': 'ṣ', 'ß': 'Ṣ', 'þ': 'ń', 'ý': 'ń' };
+      const out = oldFont ? decodeEntities(text).replace(/[ôöõÔÖÕçëêÇËÊÿßþý]/g, (letter) => letters[letter]).replace(/\bCwà\b/g, 'Ẹwà') : text;
+      return out.replace(/ę/g, 'ẹ').replace(/Ę/g, 'Ẹ').replace(/ș/g, 'ṣ').replace(/Ș/g, 'Ṣ').replace(/o̧/g, 'ọ').replace(/O̧/g, 'Ọ').replace(/e̩/g, 'ẹ').replace(/o̩/g, 'ọ');
+    },
+    missingExtract: (wording) => wording.length < 260 && /ayọkà|àyọkà|ayoka|ìtàn (yìí|náà)|itan naa|ewì (yìí|náà)|àpilẹ̀kọ/i.test(wording),
+    classify(wording, hasPassage) {
+      const w = bare(wording);
+      const ask = w.slice(-170);
+      if (hasPassage || wording.length > 450) return 'ifoyemo';
+      if (/ohun|iro\b|silebu|faweli|konsonanti|silabu|ipaje|aranmo/.test(ask) && !/ohun (ti|elo|to|wo)|gbolohun/.test(ask)) return 'iro';
+      if (/\bowe\b|akanlo/.test(ask)) return 'owe';
+      if (/ijala|\bewi\b|oriki|ekun iyawo|rara\b|ofo\b|ese ifa|iwi\b|egungun|esa\b|orin\b/.test(ask)) return 'ewi';
+      if (/\biwe\b|eré|\bere\b(?! idaraya)|itan|onkowe|akewi|aroso|alo\b|litireso/.test(ask)) return 'litireso';
+      if (/gbolohun|oro[- ]oruko|\boro\b|apola|ise oro|itumo|kikun|leta|akoto|aroko|\bede\b|arop|afomo|\bise\b.*\boro/.test(ask)) return 'ede';
+      return 'asa';
+    },
+  },
+  igbo: {
+    name: 'Igbo',
+    sortOrder: 28,
+    tidyLines: true,
+    topics: {
+      aghota: ['aghotaazaa', 'Aghọtaazaa (Comprehension)'],
+      uto: ['utoasusu', 'Ụtọasụsụ (Language and Grammar)'],
+      okwu: ['okwu-na-ntughari', 'Okwu na Ntụgharị (Vocabulary and Translation)'],
+      onu: ['onuogugu', 'Ọnụọgụgụ (Numbers)'],
+      ede: ['edemede-mkparitauka', 'Edemede na Mkparịtaụka (Writing and Conversation)'],
+      agu: ['agumagu', 'Agụmagụ (Literature)'],
+      ome: ['omenala', 'Omenala (Culture)'],
+    },
+    // Letters the source typed with a look-alike that Igbo does not use.
+    mend: (text) => decodeEntities(text).replace(/[\u200b\ufeff]/g, '').replace(/[įǐ]|i̱/g, 'ị').replace(/[Įǃ]|I̱/g, 'Ị').replace(/ų|u̱/g, 'ụ').replace(/Ų|U̱/g, 'Ụ').replace(/o̱/g, 'ọ').replace(/O̱/g, 'Ọ'),
+    missingExtract: (wording) => wording.length < 260 && /mkpar[iị]ta ?[uụ]ka a\b|ak[uụ]k[oọ] a\b|edemede a\b|Zaa aj[uụ]j[uụ]( nd[iị])? a\b|\b(Adiele|Adaugo|Tunde|Uchechi|Nnedi|Nneamaka|Akuọma|Aminu|Chisom|Adaeze)\b/i.test(wording),
+    classify(wording, hasPassage, optionWording = '') {
+      const w = bare(wording);
+      const all = `${w} ${bare(optionWording)}`;
+      if (hasPassage || wording.length > 350) return 'aghota';
+      if (/\d|onuogugu|\bnari\b|\bpuku\b|\biri\b|otu n'ime/.test(w) && !/mkpuruedemede|alphabet|udaume|mgbochiume|letters/.test(w)) return 'onu';
+      if (/obidiya|ukwa ruo|onye dere|ifo\b|\babu\b|egwuregwu|agumagu|\bilu\b|akuko ifo|odee|emume egwu|folk|poem|novel|onye edemede/.test(w)) return 'agu';
+      if (/omenala|ofo\b|\boji\b|igwe\b|mmanwu|masquerade|alumdi|alusi|chi\b.*igbo|steeti|\bstate\b|isi obodo|ego a na-eji|nso ala|ahia igbo|ubochi ahia|\beke\b|ozo\b|iri ji|new yam|nsupe|agbamakwukwo|igba nkwu|festival|obodo/.test(w)) return 'ome';
+      if (/greet|aha m|kedu maka|\bgi\?|\bunu\?|anyi\?|mkparita|edemede|leta|essay|akara edemede|dere nke oma/.test(w)) return 'ede';
+      if (/ngwaa|nnochiaha|pronoun|\bnoun|\bverb\b|adverb|adjective|conjunction|underlined|udaume|mgbochiume|vowel|consonant|alphabet|mkpuruokwu|mkpuruedemede|ahiriokwu|udi okwu|okwu oge|udaa|\boge\b|sentence|izugbe|olundi|\bkp\b|okwu ajuju|bu aha\b|negosi|okwu na-/.test(w)) return 'uto';
+      return /^[\x00-\x7F]*$/.test(optionWording) && /english|bekee/.test(all) ? 'okwu' : 'okwu';
+    },
+  },
+  hausa: {
+    name: 'Hausa',
+    sortOrder: 29,
+    tidyLines: true,
+    topics: {
+      fahimta: ['auna-fahimta', 'Auna Fahimta (Comprehension)'],
+      nahawu: ['nahawu', 'Nahawu (Grammar)'],
+      sauti: ['ilimin-sauti', 'Ilimin Sauti (Sounds)'],
+      kalmomi: ['kalmomi-fassara', 'Kalmomi da Fassara (Vocabulary and Translation)'],
+      inshai: ['inshai', "Insha'i (Essays and Letters)"],
+      adabi: ['adabi', 'Adabi (Literature)'],
+      aladu: ['aladu', "Al'adu (Culture)"],
+    },
+    mend: (text) => decodeEntities(text).replace(/ď/g, 'ɗ').replace(/\*\s*([^*<]+?)\s*\*/g, '"$1"'),
+    missingExtract: (wording) => /\((almost |again |the )?(same|identical|similar)\b[^)]*passage/i.test(wording) || /(\.\.\.i){3}/.test(wording)
+      || (wording.length < 260 && /\bDamukowa\b|\bAliyu ke ganin|wannan (labari|rubutu|makala)\b|wadannan labarai|ja (wa )?layi|tambaya ta \d/i.test(wording)),
+    classify(wording, hasPassage, optionWording = '') {
+      const w = wording.toLowerCase();
+      if (hasPassage || wording.length > 350) return 'fahimta';
+      if (/insha|wasi[kƙ]a|adireshi|jawabi|sakin layi|muhawara/.test(w)) return 'inshai';
+      if (/wane ba[kƙ]i|ba[kƙ]in harafi|ba[kƙ]ake|bahanke|wasali|furuci|sauti|haruffa|\/[a-z]\//.test(`${w} ${/wane ba/.test(w) ? optionWording : ''}`)) return 'sauti';
+      if (/adabi|tatsuniya|\bwa[kƙ]a\b|karin magana|littafi(n)?\b.*\*|ruwan bagaja|magana jari|marubuci|jigo|almara|wasan kwaikwayo|zube|kirari|zambo|habaici|in da so|gandoki|shaihu umar|labarin/.test(w)) return 'adabi';
+      if (/sarauta|sarki|aure|suna\b.*(ranar|haihuwa)|bikin|al'ada|sana'|gargajiya|hausawa|ajami|[kƙ]ira\b|tufafi|abincin|harsuna|zaman/.test(w) && !/jimla|kalma/.test(w)) return 'aladu';
+      if (/fassar|translate|ma'ana|kishiya|yana nufin|na nufin me|kusa da|[a-z]+ (is|are|was|the|to) /.test(w) && !/nahawu/.test(w)) return 'kalmomi';
+      return 'nahawu';
+    },
+  },
+  french: {
+    name: 'French',
+    sortOrder: 23,
+    tidyLines: true,
+    topics: {
+      grammar: ['grammar', 'Grammaire (Grammar)'],
+      vocabulary: ['vocabulary', 'Vocabulaire (Vocabulary)'],
+      culture: ['culture', 'Culture and Usage'],
+      verbs: ['verbs', 'Conjugaison (Verbs and Tenses)'],
+      comprehension: ['comprehension', 'Compréhension écrite (Reading Comprehension)'],
+      sounds: ['sounds', 'Phonétique (Sounds)'],
+      books: ['set-books', 'Œuvres au programme (Set Books)'],
+    },
+    mend: (text) => text.replace(/\\(\s*(<\/p>)?\s*)$/, '$1'),
+    classify(wording, hasPassage, optionWording = '', bookTitle = '', hasImage = false) {
+      const w = wording.toLowerCase();
+      if (hasPassage || hasImage || wording.length > 350) return 'comprehension';
+      if (/chaque cho(se|es) en|el-?hadji|mariama|zénabou|set book/.test(w)) return 'books';
+      if (/\bson\b.*\/|\/[a-zéɛɔøœʒʃɲ~]+\/|pronon|liai?son|lecture normale|rime|syllabe|phon[ée]ti/.test(w)) return 'sounds';
+      if (/capitale|francophon|france\b|français(e)? (est|contient)|drapeau|président|fête nationale|monument|paris|proverbe|pays|langue officielle|on dit|saluer|salutation|togo|bénin|sénégal|canada|organisation internationale|genre littéraire|repas|noël/.test(w)) return 'culture';
+      if (/conjug|temps|verbe|futur|passé|présent|imparfait|subjonctif|conditionnel|infinitif|participe|impératif|\([a-zéèêîôû' -]+(er|ir|re|oir)\)/.test(w)) return 'verbs';
+      const options = optionWording.toLowerCase().split(' / ').map((option) => option.trim().replace(/[.']$/, ''));
+      if (options.filter((option) => /(ons|ez|ent|ont|ais|ait|ai|as|va|vont|été|ée|ées|és)$/.test(option) && !/ (le|la|les|de|du) /.test(option)).length >= 3) return 'verbs';
+      if (options.filter((option) => option.length <= 7 && /^(le|la|les|l|un|une|des|du|de|d'un|d'une|d'en|de la|de l|au|aux|à|à la|en|y|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|leur|leurs|lui|eux|elle|elles|nous|vous|se|me|te|qui|que|quoi|dont|où|par|pour|dans|sur|sous|avec|et|ou|mais|donc|chez|sans|depuis|pendant|comme|plus|moins|quel|quelle|quels|quelles|celui|celle|ceux|nos|vos|notre|votre)$/.test(option)).length >= 2) return 'grammar';
+      if (/pluriel|féminin|masculin|pronom|article|adjectif|adverbe|préposition|négati|comparatif|superlatif|remplac|phrase|un :?$|le mot/.test(w)) return 'grammar';
+      return 'vocabulary';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
 // whose pattern matches the text, or null when none does.
+// Lower case without tone marks or underdots, for matching Nigerian-language words.
+const bare = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 function pickTopic(rules, text) {
   const found = rules.find(([, pattern]) => pattern.test(text));
   return found ? found[0] : null;
@@ -525,6 +645,15 @@ const ENTITIES = {
   rho: 'ρ', sigma: 'σ', omega: 'ω', Omega: 'Ω', epsilon: 'ε', phi: 'φ', radic: '√', infin: '∞', le: '≤',
   aelig: 'æ', eth: 'ð', ccedil: 'ç', rArr: '⇒', int: '∫', part: '∂', empty: '∅',
   ge: '≥', ne: '≠', asymp: '≈', sup2: '²', sup3: '³', sup1: '¹', equiv: '≡', prop: '∝', there4: '∴',
+  // Accented letters, for the language papers.
+  AElig: 'Æ', Aacute: 'Á', Acirc: 'Â', Agrave: 'À', Aring: 'Å', Atilde: 'Ã', Auml: 'Ä', Ccedil: 'Ç', ETH: 'Ð',
+  Eacute: 'É', Ecirc: 'Ê', Egrave: 'È', Euml: 'Ë', Iacute: 'Í', Icirc: 'Î', Igrave: 'Ì', Iuml: 'Ï', Ntilde: 'Ñ',
+  OElig: 'Œ', Oacute: 'Ó', Ocirc: 'Ô', Ograve: 'Ò', Oslash: 'Ø', Otilde: 'Õ', Ouml: 'Ö', Scaron: 'Š', THORN: 'Þ',
+  Uacute: 'Ú', Ucirc: 'Û', Ugrave: 'Ù', Uuml: 'Ü', Yacute: 'Ý', Yuml: 'Ÿ', aacute: 'á', acirc: 'â', agrave: 'à',
+  aring: 'å', atilde: 'ã', auml: 'ä', eacute: 'é', ecirc: 'ê', egrave: 'è', euml: 'ë', iacute: 'í', icirc: 'î',
+  igrave: 'ì', iuml: 'ï', laquo: '«', ntilde: 'ñ', oacute: 'ó', ocirc: 'ô', oelig: 'œ', ograve: 'ò', oslash: 'ø',
+  otilde: 'õ', ouml: 'ö', raquo: '»', scaron: 'š', szlig: 'ß', thorn: 'þ', uacute: 'ú', ucirc: 'û', ugrave: 'ù',
+  uml: '¨', uuml: 'ü', yacute: 'ý', yuml: 'ÿ',
 };
 
 function decodeEntities(text) {
@@ -794,6 +923,15 @@ function collectedSources(file, subject, drop, fixes = {}) {
     const fix = fixes[row.id];
     if (fix?.drop) { drop(fix.drop); continue; }
     if (fix) applySourceFix(row, fix);
+    if (fix?.passage) {
+      row.image = '';
+      row.passage = { title: '', description: fixes.passages[fix.passage].split('\n').map((line) => `<p>${line}</p>`).join('') };
+    }
+    if (subject.mend) {
+      row.question = subject.mend(row.question || '', row);
+      for (const option of row.options) option.text = subject.mend(option.text || '', row);
+      if (row.passage?.description) row.passage.description = subject.mend(row.passage.description, row);
+    }
     if (subject.cleanOption) for (const option of row.options) option.text = subject.cleanOption(plain(option.text || ''), row.year);
     if (row.type && row.type !== 'obj') { drop('no options (theory question)'); continue; }
     if (!row.year || row.year > thisYear) { drop('year missing or in the future on the source site'); continue; }
@@ -817,7 +955,7 @@ function collectedSources(file, subject, drop, fixes = {}) {
     const bookLabel = setBook && subject.setBookLabel ? subject.setBookLabel(row.passage.title || '', wording) : '';
     if (bookLabel) bodyHtml = `<p>${bookLabel}</p>${bodyHtml}`;
     const optionWording = row.options.map((option) => plain(option.text || '')).join(' / ');
-    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording, setBook ? row.passage.title : '')];
+    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording, setBook ? row.passage.title : '', Boolean(row.image))];
     if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
     sources.push({
       topic,
