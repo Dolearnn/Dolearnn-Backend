@@ -1,6 +1,6 @@
 # JAMB Biology past questions to review
 
-These 138 questions have no explanation yet. Working each one independently did not confirm the answer marked in the source, or the question is unclear as written. A Biology teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
+These 156 questions have no explanation yet. Working each one independently did not confirm the answer marked in the source, or the question is unclear as written. A Biology teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
 
 ## 1. JAMB 1992 (cell-biology)
 
@@ -1828,3 +1828,276 @@ The part labelled II is?
 **Marked:** B  **Our working suggests:** B
 
 Low-resolution Volvox diagram: label II uses three arrows ending at the colony's rim where cells and flagella meet, and I and III also point to rim structures, so which structure II marks is unclear.
+
+## 139. JAMB 1990 (reproduction-growth, has a diagram)
+
+The type of placentation shown in the figure above is a
+
+- A. parietal
+- B. marginal
+- C. axile
+- D. free-central
+
+**Marked:** A  **Our working suggests:** unsure
+
+Diagram: 47190e3ed6c943d4.svg
+
+Ambiguous drawing: ovules sit on the inner wall of a single-chambered heart-shaped ovary, with a horizontal placenta line; picture is unclear enough that parietal vs axile/marginal cannot be confirmed.
+
+## 140. JAMB 1992 (support-movement, has a diagram)
+
+The function of the part labelled 1 is to
+
+- A. secrete a fluid which lubricates the joint
+- B. attach muscles to the bones at the joint
+- C. bend the bones at the joint
+- D. hold the joint in place
+
+**Marked:** D  **Our working suggests:** unsure
+
+Diagram: e1a728bf5f56ae09.svg
+
+Label 1 points to a grey curved bar (bone-like), not an obvious ligament or capsule, so the picture does not clearly support 'hold the joint in place'.
+
+## 141. JAMB 1993 (ecology, has a diagram)
+
+The function of the structure labelled G is to
+
+- A. carry out initial photosynthesis for the seedlings
+- B. protect the young leaves from mechanical damage
+- C. protect the young leaves from sun light
+- D. protect the young leaves from insects pest
+
+**Marked:** A  **Our working suggests:** B
+
+Diagram: c2b9c9505ec9866a.svg
+
+G is a pointed sheath over the shoot of a germinating cereal seed, i.e. a coleoptile, which protects the young leaves from mechanical damage; it does not carry out initial photosynthesis.
+
+## 142. JAMB 1994 (nutrition-digestion, has a diagram)
+
+starch is usually stored in the part labelled
+
+- A. I
+- B. II
+- C. III
+- D. Iv
+
+**Marked:** D  **Our working suggests:** B
+
+Diagram: 4c46fa9c406c2a01.svg
+
+Cortex (II) is the starch-storing region of the root; label IV points to a small oval in the stele (not a storage tissue).
+
+## 143. JAMB 1994 (variety-of-organisms, has a diagram)
+
+THe neural arch is labelled
+
+- A. I
+- B. II
+- C. III
+- D. IV
+
+**Marked:** B  **Our working suggests:** B
+
+Diagram: bf175d9cba59417f.svg
+
+Label II points to the oval neural canal opening; the neural arch is the bony arch enclosing it, so which label is the arch is unclear in the drawing.
+
+## 144. JAMB 1995 (reproduction-growth, has a diagram)
+
+The sexual reproductive function is performed by the part labelled
+
+- A. I
+- B. II
+- C. IV
+- D. V
+
+**Marked:** D  **Our working suggests:** unsure
+
+Diagram: 92775520be83f6fc.svg
+
+Picture is ambiguous: label V's line runs to the nucleus/strand area and the cell does not clearly show a sexual reproductive structure.
+
+## 145. JAMB 1995 (reproduction-growth, has a diagram)
+
+The type of placentaion shown is
+
+- A. axial
+- B. marginal
+- C. parietal
+- D. central
+
+**Marked:** C  **Our working suggests:** B
+
+Diagram: 11d1efe3e1de6d0b.svg
+
+Same picture as the pride of Barbados question: a single carpel with an ovule on its edge looks like marginal placentation, not parietal.
+
+## 146. JAMB 1997 (nutrition-digestion, has a diagram)
+
+Protein is synthesized in the part labelled
+
+- A. I
+- B. II
+- C. III
+- D. Iv
+
+**Marked:** A  **Our working suggests:** B
+
+Diagram: a2266e077e83629d.svg
+
+Protein is synthesised on ribosomes; the dot labelled II is a ribosome, whereas I points to the endoplasmic reticulum membrane lines.
+
+## 147. JAMB 1998 (variety-of-organisms, has a diagram)
+
+The unrestricted pattern is represented by
+
+- A. I
+- B. II
+- C. III
+- D. IV
+
+**Marked:** B  **Our working suggests:** A
+
+Diagram: 9ae9dc41ec8eb96e.svg
+
+The diagram shows I as a sharp peak followed by rapid collapse (unrestricted use, no recycling or conservation), while II is the flat sustained line. The marked answer II looks like the conservation pattern, not the unrestricted one.
+
+## 148. JAMB 1999 (coordination-senses, has a diagram)
+
+The structure labelled II is known as
+
+- A. sweat gland
+- B. lymph vessel
+- C. blood vessel
+- D. nerve ending
+
+**Marked:** B  **Our working suggests:** D
+
+Diagram: 5ee9a158da94f9d9.svg
+
+In the skin diagram, II points to a small oval body among the fat cells that looks like a sensory (nerve) ending, not a lymph vessel. The picture does not clearly support the marked answer.
+
+## 149. JAMB 1999 (support-movement, has a diagram)
+
+Which of the bones is the radius?
+
+- A. I
+- B. II
+- C. III
+- D. IV
+
+**Marked:** D  **Our working suggests:** unsure
+
+Diagram: 8d741526b4c8be75.svg
+
+The two parallel forearm bones are III and IV, but they are drawn almost identically with no orientation or olecranon to tell radius from ulna, so the picture cannot settle which is the radius.
+
+## 150. JAMB 2004 (support-movement, has a diagram)
+
+Which of the following results is to be expected if the set up is left for several hours?
+
+- A. decrease in the size of the yam
+- B. movement of the salt solution into the water
+- C. decrease in the volume of water inside the yam
+- D. movement of water from the salt solution into the yam
+
+**Marked:** D  **Our working suggests:** C
+
+Diagram: 2f8915c44f88a6dc.svg
+
+Picture shows water inside the hollowed yam and salt solution outside, so water would move out of the yam into the salt solution and the water inside the yam would decrease (option C). Marked D describes the opposite direction.
+
+## 151. JAMB 1978 (support-movement, has a diagram)
+
+During the movement of the fish from point A to target B, one of these parts is not involved
+
+- A. 7
+- B. 5
+- C. 3
+- D. 6
+- E. 10
+
+**Marked:** E  **Our working suggests:** unsure
+
+Diagram: 9347ac2de9c5ed43.svg
+
+Question depends on a figure showing the fish moving from point A to target B; the diagram given is only a labelled side view with no A or B, and part 10 is an unlabelled dark oval, so the marked answer cannot be checked.
+
+## 152. JAMB 1983 (transport-respiration-excretion, has a diagram)
+
+The main function of 4 is to
+
+- A. surround inner tissues
+- B. produce cork
+- C. produce root hairs
+- D. produce lateral roots
+- E. produce more of 3
+
+**Marked:** A  **Our working suggests:** D
+
+Diagram: c36b50a1f50ed110.svg
+
+In the dicot root diagram, 3 is endodermis, 4 is the next ring (pericycle), 5 phloem, 6 cambium, 7 xylem. Pericycle produces lateral roots (option D), not 'surround inner tissues'; the marked answer does not fit label 4.
+
+## 153. JAMB 1984 (variety-of-organisms, has a diagram)
+
+Which parts provide food for the developing chick?
+
+- A. 2 and 3
+- B. 4 and 5
+- C. 3 and 4
+- D. 2 and 5
+- E. 1 and 2
+
+**Marked:** C  **Our working suggests:** unsure
+
+Diagram: 60fb273a0ac87991.svg
+
+Egg diagram: 3 is yolk, but 4 appears to be the air space at the blunt end (5 the membrane, 6 the shell), not albumen. Marked answer '3 and 4' is not clearly supported by the picture.
+
+## 154. JAMB 1990 (coordination-senses, has a diagram)
+
+All the cell bodies in the spinal cord are found in
+
+- A. 1
+- B. 2
+- C. 3
+- D. 4
+
+**Marked:** A  **Our working suggests:** C
+
+Diagram: f9fb2d35c42fc32e.svg
+
+In the reflex arc, 1 is the dorsal (sensory) root outside the cord; the centre of the cord (3) is the grey matter containing cell bodies. Marked answer 1 does not match the picture.
+
+## 155. JAMB 1991 (transport-respiration-excretion, has a diagram)
+
+The structure labelled 4 is for
+
+- A. feeding
+- B. attachment
+- C. excretion
+- D. respiration
+
+**Marked:** B  **Our working suggests:** unsure
+
+Diagram: f13cf40be3f2f868.svg
+
+In the tadpole figure, 2 is the sucker beneath the head (attachment) and 4 is a small structure at the base of the tail (anus or hind limb bud). Marked 'attachment' does not fit label 4.
+
+## 156. JAMB 2000 (variety-of-organisms, has a diagram)
+
+The part that will develop into an organ for feeling is labelled
+
+- A. IV
+- B. III
+- C. II
+- D. I
+
+**Marked:** D  **Our working suggests:** unsure
+
+Diagram: 14f9b0f5cdd5cb2e.svg
+
+The question asks which part of the pupa becomes the antenna. Label I points to the edge of the pupa near its free end, but the source figure is too small to confirm that this is the antenna.
