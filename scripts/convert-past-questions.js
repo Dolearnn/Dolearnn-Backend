@@ -783,6 +783,40 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'trade';
     },
   },
+  'financial-accounting': {
+    name: 'Financial Accounting',
+    sortOrder: 13,
+    tidyLines: true,
+    accounts: true,
+    topics: {
+      bookkeeping: ['bookkeeping', 'Bookkeeping and Double Entry'],
+      trial: ['trial-balance', 'Trial Balance and Errors'],
+      final: ['final-accounts', 'Final Accounts'],
+      depreciation: ['depreciation', 'Depreciation'],
+      bank: ['bank-reconciliation', 'Bank Reconciliation'],
+      concepts: ['accounting-concepts', 'Accounting Concepts'],
+      cash: ['cash-book-petty-cash', 'Cash Book and Petty Cash'],
+      control: ['control-incomplete-records', 'Control Accounts and Incomplete Records'],
+      partnership: ['partnership-company', 'Partnership and Company Accounts'],
+      public: ['not-for-profit-public-sector', 'Not-for-Profit and Public Sector Accounting'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['bank', /bank reconcil|reconciliation|bank statement|unpresented|uncredited|dishonou?red|standing order|bank charges|adjusted cash ?book/i],
+      ['cash', /cash ?book|petty cash|imprest|contra entr|discount column|three column|two column|\bfloat\b/i],
+      ['public', /government|public sector|consolidated (revenue )?fund|development fund|recurrent|capital expenditure (is|in) the public|accountant[- ]general|auditor[- ]general|\bvotes? book|\bvote\b|warrant|treasury|ministr|local council|receipts? and payments?|income and expenditure|subscription|\bclubs?\b|not[- ]for[- ]profit|non[- ]profit|accumulated fund|\bsociet(y|ies)\b|life member|donation|virement|budget|federation account|contingenc(y|ies) fund|members/i],
+      ['partnership', /partner|goodwill|\bshares?\b|debenture|dividend|compan(y|ies)\b|amalgamat|purchase of business|acquisition|acquired|vendor|appropriation|revaluation|realisation|realization|garner|issued|allot|forfeit|premium|underwrit|authori[sz]ed capital|ratio|profit sharing|current account|conversion|shareholder|prospectus|dissolution|liquidat|share capital/i],
+      ['depreciation', /depreciat|straight line|reducing balance|diminishing balance|scrap value|residual value|salvage|disposal of|useful life|amorti[sz]|deplet|sum[- ]of[- ]the/i],
+      ['control', /control account|sales ledger control|purchases ledger control|incomplete records|single entry|statement of affairs|self[- ]balancing|total debtors|total creditors|opening capital|missing figure|conversion of single/i],
+      ['trial', /trial balance|suspense|error of|errors? (of|that|which|in)|\berrors?\b|compensating|complete reversal|omission|commission error|casting/i],
+      ['concepts', /concept|convention|principle|accrual|going concern|consisten|prudence|conservatism|materiality|entity|matching|money measurement|reali[sz]ation concept|users? of accounting|accounting (is|information|standard|equation|report|process|period)|\bGAAP\b|\bSAS\b|\bIFRS\b|statement of accounting|book-?keeping (is|and)|accountant|historical cost|accounting equation/i],
+      ['final', /manufactur|prime cost|factory|work[- ]in[- ]progress|cost of (goods|production|raw)|gross profit|net profit|trading account|profit and loss|profit or loss|balance sheet|financial position|income statement|final account|closing stock|opening stock|\bstock\b|inventory|current (asset|liabilit)|fixed asset|working capital|capital expenditure|revenue expenditure|mark-?up|margin|provision|bad debt|doubtful|prepa(id|yment)|accrued|turnover|carriage|\bFIFO\b|\bLIFO\b|simple average|weighted average|branch|department|head office|consignment|joint venture|hire purchase|contract account|drawings|\bcapital\b|overhead|liabilit|\bprofit\b/i],
+      ['bookkeeping', /ledger|journal|double entry|debit|credit|voucher|invoice|day ?book|source document|posting|subsidiary book|book of original|nominal|personal account|real account|returns (inward|outward)|trade discount|folio|entry|\baccounts?\b|\bsales\b|purchases|computer|software|data/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'bookkeeping';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
@@ -800,7 +834,7 @@ function pickTopic(rules, text) {
 // ---------------------------------------------------------------------------
 
 const ENTITIES = {
-  sum: '∑', ordm: 'º', nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", deg: '°', micro: 'µ', times: '×', divide: '÷',
+  cent: '¢', sum: '∑', ordm: 'º', nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", deg: '°', micro: 'µ', times: '×', divide: '÷',
   minus: '−', plusmn: '±', rarr: '→', larr: '←', harr: '↔', rlarr: '⇄', ndash: '–', mdash: '—', lsquo: '‘',
   rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', frac12: '½', frac14: '¼', frac34: '¾',
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
@@ -974,6 +1008,56 @@ function missingPicture(text, hasImage, hasTable) {
 
 // ---------------------------------------------------------------------------
 
+// Accounts typed with dots or spaces between the columns become "item | amount"
+// lines, the way tables are shown.
+function columnsFromLeaders(html) {
+  return html
+    .split(/(<table[\s\S]*?<\/table>)/i)
+    .map((part) => (/^<table/i.test(part) ? splitStackedRows(part) : leadersToColumns(part)))
+    .join('')
+    .replace(/<\/?(u|ins)>/gi, '');
+}
+
+// A row whose cells each hold a stack of lines is really several rows.
+function splitStackedRows(table) {
+  return table.replace(/<tr[^>]*>([\s\S]*?)<\/tr>/gi, (row, inner) => {
+    const cells = [...inner.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((cell) =>
+      cell[1].replace(/<\/p>\s*<p[^>]*>/gi, '<br>').split(/<br\s*\/?>/i).map((line) => line.replace(/<\/?(p|u|ins)[^>]*>/gi, '').replace(/&nbsp;|\s+/g, ' ').trim()),
+    );
+    if (cells.filter((lines) => lines.length >= 2).length < 2) return row;
+    const height = Math.max(...cells.map((lines) => lines.length));
+    let rows = '';
+    for (let i = 0; i < height; i++) {
+      if (cells.some((lines) => lines[i])) rows += `<tr>${cells.map((lines) => `<td>${lines[i] || ''}</td>`).join('')}</tr>`;
+    }
+    return rows;
+  });
+}
+
+function leadersToColumns(html) {
+  const parts = html.replace(/&nbsp;|\u00a0/g, ' ').split(/(<br\s*\/?>|<\/?(?:p|div)[^>]*>|\r?\n)/i);
+  const dotted = (html.match(/\.{4,}\s*[^\s.]|\.{2,}[N₦#]\s?\d/g) || []).length >= 2;
+  return parts
+    .map((part) => {
+      if (/^<|^\r?\n$/.test(part)) return part;
+      let line = part;
+      // Several items run together on one line.
+      if (dotted) line = line.replace(/(\.{4,}\s*[N₦#]?\d[\d, ]*(?:\.\d+)?)[ \t]+(?=[A-Z])/g, '$1<br>');
+      if (dotted) line = line.replace(/\.{3,}/g, ' | ').replace(/([a-z)])\.{1,2}(?=[N₦#]?\d|\?)/gi, '$1 | ').replace(/(\d|\?)\.{2,}(?=\s|$)/g, '$1');
+      line = line.trim().replace(/[ \t]{3,}/g, ' | ');
+      line = line.replace(/(\|\s*){2,}/g, '| ').replace(/^\s*\|\s*|\s*\|\s*$/g, '');
+      // "II | a check on cash" is a list, not a column.
+      return line.replace(/^(\(?[ivx]{1,4}[.)]?|[A-E][.)]?) \| /i, '$1 ');
+    })
+    .join('');
+}
+
+// "Use the information below" is fine when the figures themselves are written out.
+function figuresWritten(text) {
+  const amounts = text.match(/[N₦#$]\s?\d|\d[\d, ]*\d{3}|\| ?\d|\d+ ?(?:%|k\b|million)/g) || [];
+  return amounts.length >= 2 || /(^|\s)\(?ii[.)\s]/im.test(text) || /^one of the options below/i.test(text);
+}
+
 function parseSheet(html) {
   return html
     .split('<div class="q" onclick')
@@ -1117,6 +1201,7 @@ function collectedSources(file, subject, drop, fixes = {}) {
     if (passageText) bodyHtml = `${row.passage.description}<p></p>${bodyHtml}`;
     const bookLabel = setBook && subject.setBookLabel ? subject.setBookLabel(row.passage.title || '', wording) : '';
     if (bookLabel) bodyHtml = `<p>${bookLabel}</p>${bodyHtml}`;
+    if (subject.accounts) bodyHtml = columnsFromLeaders(bodyHtml);
     const optionWording = row.options.map((option) => plain(option.text || '')).join(' / ');
     const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording, setBook ? row.passage.title : '', Boolean(row.image))];
     if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
@@ -1124,6 +1209,7 @@ function collectedSources(file, subject, drop, fixes = {}) {
       topic,
       noPictures: Boolean(subject.missingExtract),
       tidyLines: Boolean(subject.tidyLines),
+      accounts: Boolean(subject.accounts),
       raw: {
         year: row.year,
         bodyHtml,
@@ -1165,7 +1251,7 @@ async function main() {
   const sources = fs.existsSync(collectedFile) ? collectedSources(collectedFile, subject, drop, loadSourceFixes(subjectSlug)) : sheetSources(packDir, subject);
 
   {
-    for (const { topic, raw, noPictures, tidyLines } of sources) {
+    for (const { topic, raw, noPictures, accounts, tidyLines } of sources) {
       if (raw.options.length < 4) { drop('no options (theory question)'); continue; }
       if (raw.options.filter((option) => option.correct).length !== 1) { drop('no single marked answer'); continue; }
 
@@ -1178,8 +1264,9 @@ async function main() {
       const optionTexts = options.map((option) => option.text);
       if (body.text.length < 5) { drop('no question text'); continue; }
       if (optionTexts.some((text) => !text)) { drop('blank option'); continue; }
+      if (accounts && (body.text.match(/ \| /g) || []).length >= 2) body.text = body.text.replace(/^([A-Za-z][^|\d₦#]*?)[ ]+([N₦#] ?\d[\d, ]*)$/gm, '$1 | $2');
       if (new Set(optionTexts).size !== optionTexts.length) { drop('repeated options'); continue; }
-      if (!noPictures && missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
+      if (!noPictures && !(accounts && figuresWritten(body.text)) && missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
 
       let explanation = clean(raw.explanationHtml).text;
       if (/^no explanation available\.?$/i.test(explanation) || explanation.length < 3) explanation = '';

@@ -119,5 +119,26 @@
     "80301": {"drop": "the question itself is missing on the source"},
     "80317": {"drop": "options are garbled on the source"},
     "80318": {"drop": "options are garbled on the source"}
+  },
+  "financial-accounting": {
+    "6679": {
+      "replace": [
+        [
+          "N20<br>",
+          "N20 000<br>"
+        ]
+      ]
+    },
+    "6680": {
+      "replace": [
+        [
+          "N20<br>",
+          "N20 000<br>"
+        ]
+      ]
+    },
+    "41264": {
+      "text": "<p>Use the information below to answer this question.</p><p>Raw materials jan. | 5,000<br />Raw materials dec. | 5,800<br />Purchase of raw materials | 45,000<br />Salary | 61,000<br />Factory lubricant | 2,050<br />Plant depreciation | 1,300<br />Factory insurance | 1,250</p><p>The prime cost for the company is</p>"
+    }
   }
 }
