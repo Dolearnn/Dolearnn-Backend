@@ -1,5 +1,5 @@
 {
-  "note": "Hand corrections to collected questions, by the source site's question id. 'replace' mends text the source garbled, in the question and its options; 'answerText' restores the marked option when the source pasted its own note into it; 'passage' swaps a picture of a reading passage for the typed-out text under 'passages'; 'drop' leaves out a question that cannot be answered as published. The marked answer is never changed here: doubtful answers go to explanations/<exam>-<subject>-to-review.md for a teacher.",
+  "note": "Hand corrections to collected questions, by the source site's question id. 'replace' mends text the source garbled, in the question and its options; 'text' restores a question whose parts the source shows in the wrong order; 'answerText' restores the marked option when the source pasted its own note into it; 'passage' swaps a picture of a reading passage for the typed-out text under 'passages'; 'drop' leaves out a question that cannot be answered as published. The marked answer is never changed here: doubtful answers go to explanations/<exam>-<subject>-to-review.md for a teacher.",
   "computer-studies": {
     "64120": {"replace":[["1/0","I/O"]]},
     "64310": {"replace":[["Crashinng","Crashing"]]},
@@ -92,5 +92,25 @@
   },
   "yoruba": {
     "79796": {"drop": "options run into each other on the source"}
+  },
+  "arabic": {
+    "75174": {"text": "في الجملة: \"إنّ اللهَ غفورٌ رحيمٌ\"، ما نوع \"إنَّ\"؟"},
+    "75202": {"text": "حدد نوع الجملة: \"يذاكرُ الطالبُ كلَّ يومٍ\""},
+    "75204": {"text": "اختر مرادف كلمة \"جميل\":"},
+    "75211": {"text": "ترجم إلى الإنجليزية: \"ذهب خالد إلى السوق.\""},
+    "75220": {"text": "ترجم إلى العربية: \"I will travel tomorrow.\""},
+    "75222": {"text": "أين الفاعل في الجملة: \"أكلَ محمدٌ التفاحةَ\"؟"},
+    "75248": {"text": "\"كالنار في الهشيم\" تعني؟"},
+    "75273": {"text": "ترجم إلى الإنجليزية: \"أنا أحب مدرستي.\""},
+    "75275": {"text": "ترجم: \"ذهب أبي إلى المستشفى.\""},
+    "75296": {"text": "\"لن يفشل المجتهد\" - ما أثر \"لن\" على الفعل؟"},
+    "75337": {"text": "\"إنَّ الصدقَ منجاةٌ\" - ما موقع \"الصدق\"؟"},
+    "75196": {"answerText": "هذا"},
+    "75291": {"answerText": "مفعل"},
+    "75347": {"drop": "options are garbled on the source"},
+    "80300": {"drop": "the question itself is missing on the source"},
+    "80301": {"drop": "the question itself is missing on the source"},
+    "80317": {"drop": "options are garbled on the source"},
+    "80318": {"drop": "options are garbled on the source"}
   }
 }

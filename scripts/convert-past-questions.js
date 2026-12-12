@@ -621,6 +621,98 @@ const SUBJECTS = {
       return 'vocabulary';
     },
   },
+  arabic: {
+    name: 'Arabic',
+    sortOrder: 30,
+    tidyLines: true,
+    topics: {
+      fahm: ['comprehension', 'الفهم (Comprehension)'],
+      nahw: ['grammar', 'النحو والصرف (Grammar)'],
+      tarjama: ['translation-vocabulary', 'الترجمة والمفردات (Translation and Vocabulary)'],
+      adab: ['literature', 'الأدب (Literature)'],
+      insha: ['composition', 'الإنشاء (Composition and Expression)'],
+      thaqafa: ['culture', 'الثقافة الإسلامية (Islamic Culture)'],
+    },
+    // The source was scanned by a program that read ث as ت and used a few
+    // Persian letters. Only words that can be nothing else are put back.
+    mend(text) {
+      const words = [['التمينة', 'الثمينة'], ['تمين', 'ثمين'], ['تلاتي', 'ثلاثي'], ['النتر', 'النثر'], ['عتمان', 'عثمان'], ['تؤتر', 'تؤثر'],
+        ['المأتورة', 'المأثورة'], ['تانوي', 'ثانوي'], ['تابت', 'ثابت'], ['بتمن', 'بثمن'], ['تروة', 'ثروة'], ['المتابرة', 'المثابرة'], ['الحداتية', 'الحداثية'],
+        ['تم شرح', 'ثم شرح'], ['تم عادوا .إلى', 'ثم عادوا إلى'], ['تحت على', 'تحث على'], ['استقادوه', 'استفادوه'], ['ابن المتفع', 'ابن المقفع'], ['ابن المقفح', 'ابن المقفع'],
+        ['يسجّع', 'يشجّع'], ['مهنبة', 'مهذبة'], ['لا تكنب', 'لا تكذب'], ['نقيطٌ', 'نشيطٌ'], ['الدرم', 'الدرس'], ['غدًّا', 'غدًا'], ['محمدٌّ', 'محمدٌ'], ['الدرسّ', 'الدرسَ'], ['بما .دون', 'بما دون'],
+        ['below. .العقل زينة"', 'below. "العقل زينة"'], ['below. الوقت كالسيف', 'below. "الوقت كالسيف']];
+      let out = decodeEntities(text.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      out = out.replace(/ی(?![؀-ۿ])/g, 'ى').replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/ۀ/g, 'ة');
+      for (const [from, to] of words) out = out.split(from).join(to);
+      out = out.replace(/([\u0600-\u06ff"]) \.(?=[\u0600-\u06ff])/g, '$1. ');
+      // The passage, then the question, each on its own line.
+      out = out.replace(/(below\.|follow:) (?=["\u0600-\u06ff])/, '$1<br>').replace(/(لتحقيق الأهداف|المجد والكرامة|تلك الزيارة) /, '$1.<br>');
+      // Full stops and colons the source shows at the wrong end of the line.
+      return out.replace(/^([.:])\s*(?=[؀-ۿ])(.*?)$/, '$2$1').replace(/\s+[(O]$/, '').replace(/؟\.$/, '؟');
+    },
+    classify(wording, hasPassage) {
+      const w = wording.replace(/[ً-ْ]/g, '');
+      if (hasPassage || wording.length > 260) return 'fahm';
+      if (/Translate|ترجم|معنى|مرادف|ضد كلمة|تعني/i.test(w)) return 'tarjama';
+      if (/كتابة|إنشائي|وصف رحلة|المقال|للتحية|الاستئذان|المساعدة|ماذا تقول/.test(w)) return 'insha';
+      if (/الشاعر|شعراء|الشعر|الأدب|أدب|مؤلف|الكاتب|كتاب البخلاء|المدرسة التي|رسالة الغفران|فن أدبي/.test(w)) return 'adab';
+      if (/الإسلام|القرآن|النبي|مكة|الخلفاء|آية|من آمن/.test(w)) return 'thaqafa';
+      return 'nahw';
+    },
+  },
+  music: {
+    name: 'Music',
+    sortOrder: 24,
+    tidyLines: true,
+    topics: {
+      rudiments: ['rudiments', 'Rudiments of Music'],
+      harmony: ['harmony', 'Harmony and Keys'],
+      history: ['music-history', 'History of Western Music'],
+      african: ['african-music', 'African Music'],
+      terms: ['musical-terms', 'Musical Terms, Signs and Ornaments'],
+      form: ['form-and-analysis', 'Form and Analysis'],
+      instruments: ['orchestral-instruments', 'Instruments of the Orchestra'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['african', /africa|nigeria|ghana|yoruba|igbo|hausa|tiv\b|ibibio|efik|benin|masquerade|mesquerade|griot|senegambia|highlife|juju|fuji|apala|sakara|waka|afro|fela|\bkwaa|umoja|shata|goge|kalangu|talking drum|dundun|bata\b|gangan|ogene|ekwe|udu\b|traditional|folk|song entit?led|hit song|popular (music|song)|reggae|jazz|blues|hip ?hop|highlife|album|band leader|sowande|akin euba|bankole|ekwueme|phillips|calypso|onyeka|sunny ade|osadebe|e\.? ?t\.? ?mensah|idiophone|membranophone|chordophone|aerophone/i],
+      ['harmony', /triad|chord|cadence|key of|interval|inversion|modulat|tonic|dominant|mediant|relative (minor|major)|key signature|scale|harmon|alto|tenor|motion|transpos|leading note|seventh|parallel fifth/i],
+      ['form', /\bform\b|binary|ternary|rondo|sonata|fugue|allemande|suite\b|opera\b|oratorio|cantata|symphony|concerto|theme and|dance in|minuet|strophic|recitative|aria\b/i],
+      ['instruments', /instrument|violin|viola|cello|double bass|quartet|flute|oboe|clarinet|bassoon|trumpet|trombone|\bhorn|tuba|timpani|percussion|woodwind|brass|strings?\b|piano\b(?!.*(term|means))|orchestra/i],
+      ['history', /period|baroque|renaissance|romantic|classical|medieval|ars nova|composer|composed by|born|bach|handel|mozart|haydn|beethoven|chopin|schubert|palestrina|plainsong|century|twentieth|atonal/i],
+      ['terms', /means\b|italian|term\b|sign\b|ornament|trill|turn\b|mordent|appoggiatura|tempo|allegro|andante|dynamics|abbreviat|staccato|legato|pizzicato|crescendo/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || (/key|major|minor|triad/i.test(optionWording) ? 'harmony' : 'rudiments');
+    },
+  },
+  'fine-arts': {
+    name: 'Fine Arts',
+    sortOrder: 31,
+    tidyLines: true,
+    topics: {
+      elements: ['elements-principles', 'Elements and Principles of Art'],
+      drawing: ['drawing-painting', 'Drawing and Painting'],
+      sculpture: ['sculpture-ceramics', 'Sculpture and Ceramics'],
+      design: ['graphics-textiles-crafts', 'Graphics, Textiles and Crafts'],
+      african: ['nigerian-african-art', 'Nigerian and African Art'],
+      world: ['world-art-history', 'World Art History'],
+      general: ['art-appreciation', 'Art Appreciation and Careers'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['general', /appreciat|performing art|ephemeral|career|art critic|fine art and applied/i],
+      ['african', /nigeria|africa|\bnok\b|\bife\b|benin|igbo-?ukwu|esie|tsoede|owo\b|yoruba|igbo|hausa|uli\b|mbari|zaria|enwonwu|onabolu|grillo|onobrakpeya|fakeye|uche okeke|ekeada|aina|okeke|osogbo|oshogbo|festival|gelede|masquerade|mask|akwanshi|ikom|festac|terracotta|kano|bida|national museum|jimoh|wenger|yusuf/i],
+      ['world', /egypt|greek|greece|roman|renaissance|impression|cubis|surreal|express?ionis|baroque|gothic|prehistoric|cave|leonardo|michelangelo|picasso|van gogh|mona lisa|medieval|byzantine|pop art|movement(s)? in art|romantic|fauv|dada|mesopotam|pyramid|sphinx|modern art/i],
+      ['sculpture', /sculpt|carv|model+ing|casting|cast\b|armature|clay|potter|ceramic|kiln|glaz|bisque|firing|relief|lost[- ]wax|cire|mould|chisel|bronze|three-dimensional|3-?d\b|papier/i],
+      ['design', /textile|fabric|dye|batik|tie[- ]and|tie-dye|weav|loom|print|lino|screen|poster|lettering|typograph|calligraph|logo|graphic|packag|advert|layout|leather|basket|bead|jewel|mosaic|collage|tattoo|tatoo|embroid|computer|photo|stencil|illustrat/i],
+      ['elements', /element|principle|colou?r|hue|tint|shade\b|tone|value|texture|balance|symmetr|harmony|unity|rhythm|emphasis|contrast|proportion|line\b|lines\b|shape|form\b|space|variety|domina|analogous|warm|visual/i],
+      ['drawing', /draw|paint|perspective|eye level|horizon|vanishing|still[- ]life|portrait|landscape|sketch|charcoal|pencil|pastel|canvas|easel|palette|brush|composition|foreshorten|figure|hatching|shading|mural|fresco|medium|gouache|crayon/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'general';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
@@ -909,6 +1001,7 @@ function applySourceFix(row, fix) {
       item[key] = to.includes(from) ? item[key].split(to).map(mend).join(to) : mend(item[key]);
     }
   }
+  if (fix.text) row.question = fix.text;
   if (fix.answerText) row.options.find((option) => option.id === row.answerId).text = fix.answerText;
   if (fix.keepFirstSentence) row.question = plain(row.question).replace(/^(.*?[?.]).*$/s, '$1');
 }
