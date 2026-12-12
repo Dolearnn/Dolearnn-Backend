@@ -42,6 +42,33 @@ function loadExplanations(file) {
   return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : {};
 }
 
+// The source's marked answers are not always right. Ours are kept in
+// corrections/<exam>-<subject>.json, keyed by the same row hash (taken from the
+// text as collected, so a correction never makes a second question):
+//   { "<row hash>": { "was": "B", "answer": "C", "text": "...", "options": ["..."], "dropImage": true, "hide": true, "why": "..." } }
+// "was" is the source's answer; "text" and "options" mend misprints;
+// "dropImage" takes off a picture that belongs to another question; "hide" keeps
+// a question that cannot be answered as published out of students' sight.
+function loadCorrections(file) {
+  const target = path.join(PAST_DIR, 'corrections', file);
+  return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : {};
+}
+
+function assertCorrections(file, pack, corrections) {
+  const rows = new Map(pack.questions.map((row) => [rowHash(row), row]));
+  for (const [hash, fix] of Object.entries(corrections)) {
+    const row = rows.get(hash);
+    if (!row) throw new Error(`corrections/${file}: no question ${hash}`);
+    if (fix.was !== OPTION_IDS[row.answer]) throw new Error(`corrections/${file}: ${hash} is marked ${OPTION_IDS[row.answer]}, not ${fix.was}`);
+    if (fix.answer && !OPTION_IDS.slice(0, row.options.length).includes(fix.answer)) throw new Error(`corrections/${file}: bad answer for ${hash}`);
+    if (fix.options && fix.options.length !== row.options.length) throw new Error(`corrections/${file}: wrong number of options for ${hash}`);
+  }
+}
+
+const toOptions = (texts) => texts.map((text, i) => ({ id: OPTION_IDS[i], text }));
+const sameOptions = (stored, texts) =>
+  Array.isArray(stored) && stored.length === texts.length && stored.every((option, i) => option.id === OPTION_IDS[i] && option.text === texts[i]);
+
 function assertValid(file, pack) {
   const topicSlugs = new Set(pack.topics.map((topic) => topic.slug));
   if (!exams.some((exam) => exam.slug === pack.exam)) throw new Error(`${file}: unknown exam "${pack.exam}"`);
@@ -60,7 +87,11 @@ async function main() {
   const files = fs.readdirSync(PAST_DIR).filter((file) => /^jamb-.*\.json$/.test(file)).sort();
   const packs = files.map((file) => ({ file, ...JSON.parse(fs.readFileSync(path.join(PAST_DIR, file), 'utf8')) }));
   // Validate everything before touching the database.
-  for (const pack of packs) assertValid(pack.file, pack);
+  for (const pack of packs) {
+    assertValid(pack.file, pack);
+    pack.corrections = loadCorrections(pack.file);
+    assertCorrections(pack.file, pack, pack.corrections);
+  }
 
   let inserted = 0;
   for (const pack of packs) {
@@ -84,18 +115,19 @@ async function main() {
     }
 
     const explanations = loadExplanations(pack.file);
-    const data = pack.questions.map((row) => ({
+    const { corrections } = pack;
+    const data = pack.questions.map((row) => ({ row, fix: corrections[rowHash(row)] ?? {} })).map(({ row, fix }) => ({
       sourceKey: sourceKey(pack, row),
       examId: examRow.id,
       subjectId: subjectRow.id,
       topicId: topicIds.get(row.topic),
       year: row.year ?? null,
-      text: row.text,
-      imageUrl: row.image ?? null,
-      options: row.options.map((text, i) => ({ id: OPTION_IDS[i], text })),
-      correctOptionId: OPTION_IDS[row.answer],
+      text: fix.text ?? row.text,
+      imageUrl: fix.dropImage ? null : (row.image ?? null),
+      options: toOptions(fix.options ?? row.options),
+      correctOptionId: fix.answer ?? OPTION_IDS[row.answer],
       explanation: row.explanation ?? explanations[rowHash(row)] ?? null,
-      status: row.hold ? QuestionStatus.DRAFT : status,
+      status: row.hold || fix.hide ? QuestionStatus.DRAFT : status,
     }));
 
     let added = 0;
@@ -133,6 +165,41 @@ async function main() {
       data: { imageUrl: null },
     });
     if (cleared.count) console.log(`  ${pack.file}: ${cleared.count} existing questions had a wrong diagram removed`);
+
+    // A correction made since an earlier run: apply it to the question already in
+    // the database, but only where that still has what the source gave, so a
+    // change made in admin is never undone.
+    const corrected = new Map(
+      pack.questions.filter((row) => corrections[rowHash(row)]).map((row) => [sourceKey(pack, row), { row, fix: corrections[rowHash(row)] }]),
+    );
+    const uncorrected = await prisma.question.findMany({
+      where: { sourceKey: { in: [...corrected.keys()] } },
+      select: { id: true, sourceKey: true, text: true, options: true, correctOptionId: true, status: true, createdAt: true, updatedAt: true },
+    });
+    const changes = { answers: 0, misprints: 0, hidden: 0 };
+    for (const stored of uncorrected) {
+      const { row, fix } = corrected.get(stored.sourceKey);
+      const change = {};
+      if (fix.answer && fix.answer !== fix.was && stored.correctOptionId === fix.was) {
+        change.correctOptionId = fix.answer;
+        changes.answers += 1;
+      }
+      const mendText = fix.text && fix.text !== row.text && stored.text === row.text;
+      const mendOptions = fix.options && sameOptions(stored.options, row.options) && !sameOptions(stored.options, fix.options);
+      if (mendText) change.text = fix.text;
+      if (mendOptions) change.options = toOptions(fix.options);
+      if (mendText || mendOptions) changes.misprints += 1;
+      // Never touched since it was imported; one published again in admin stays.
+      const untouched = Math.abs(stored.updatedAt - stored.createdAt) < 5 * 60 * 1000;
+      if (fix.hide && stored.status === QuestionStatus.PUBLISHED && untouched) {
+        change.status = QuestionStatus.DRAFT;
+        changes.hidden += 1;
+      }
+      if (Object.keys(change).length) await prisma.question.update({ where: { id: stored.id }, data: change });
+    }
+    if (changes.answers) console.log(`  ${pack.file}: ${changes.answers} existing questions had a wrong answer corrected`);
+    if (changes.misprints) console.log(`  ${pack.file}: ${changes.misprints} existing questions had a misprint mended`);
+    if (changes.hidden) console.log(`  ${pack.file}: ${changes.hidden} existing questions hidden (cannot be answered as published)`);
 
     // An explanation written since an earlier run: add it to the question
     // already in the database, unless that one has an explanation of its own.
