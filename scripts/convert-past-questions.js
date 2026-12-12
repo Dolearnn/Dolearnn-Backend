@@ -750,6 +750,39 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'concepts';
     },
   },
+  commerce: {
+    name: 'Commerce',
+    sortOrder: 12,
+    tidyLines: true,
+    topics: {
+      trade: ['trade', 'Home and Foreign Trade'],
+      business: ['business-organisations', 'Business Organisations'],
+      aids: ['aids-to-trade', 'Aids to Trade'],
+      insurance: ['insurance', 'Insurance'],
+      documents: ['documents', 'Business Documents'],
+      ecommerce: ['e-commerce', 'E-Commerce'],
+      production: ['occupations-production', 'Occupations and Production'],
+      money: ['money-banking-finance', 'Money, Banking and Finance'],
+      marketing: ['advertising-marketing', 'Advertising and Marketing'],
+      management: ['management-consumer-protection', 'Business Management and Consumer Protection'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['ecommerce', /e-?commerce|computer|internet|\bwebsite|online|e-?mail|software|hardware|\bICT\b|information technology|electronic (data|fund|transact|business|payment)|data processing|modem|intranet|\bATM\b|automated teller/i],
+      ['insurance', /insur|premium(?! bond)|indemnity|uberrim|utmost good faith|subrogation|underwrit(?!ing (of )?shares)|actuar|\bpolicy holder|average adjuster|fidelity|jettison|annuity|proximate cause|reinsur/i],
+      ['documents', /invoice|bill of lading|delivery note|consignment note|advice note|debit note|credit note|\bquotation|\bindent\b|certificate of origin|statement of account|receipt\b|\bwaybill|letter of (credit|inquiry|enquiry)|inquiry|enquiry|price list|catalogue|\bC\.?O\.?D\b|\bC\.?W\.?O\b|\bF\.?O\.?B\b|\bC\.?I\.?F\b|\bE\.? ?& ?O\.? ?E\b|\bE\.?O\.?E\b|ship'?s manifest|charter party|trade discount|cash discount|quantity discount|purchase order|order form|proforma|pro-forma|terms of payment/i],
+      ['marketing', /advert|goodwill for its|market(ing)? (research|segment|mix|concept)|\bmarketing\b(?! board)|sales promotion|promot(e|ion|ional) (of )?(sales|mix|tool)?|public relation|publicity|personal selling|brand|packag|after-?sales|salesman|window display|4ps|four ps|product life|merchandis|trade fair|exhibition|customer service/i],
+      ['money', /\bbanks?\b|banking|cheque|money|legal tender|barter|\bloans?\b|overdraft|\bcredit (sale|facilit|card|creation|transact|purchase|buyer)|hire[- ]purchase|deferred payment|bill(s)? of exchange|promissory|stock exchange|capital market|securit(y|ies)\b(?! guard)|broker|jobber|\bbulls?\b|\bbears?\b|\bstag\b|\bshares?\b|debenture|\bcapital\b|dividend|working capital|current (asset|liabilit|ratio)|turnover|gross profit|net profit|mark-?up|rate of (stock|return)|balance sheet|financ|unit trust|treasury bill|discount house|\binterest\b|quoted|\bprofit\b|liquid/i],
+      ['aids', /transport|warehous|communicat|post office|postal|\bpost\b|NIPOST|telegram|telephone|telex|courier|\bport\b|seaport|\bports\b|airport|shipping|\bship\b|\bships\b|liner|tramp|pipeline|\brail(way)?|\broad\b|\bair\b|freight|containeri[sz]|aids? to trade|auxiliar(y|ies) to|bonded|cargo|parcel|poste restante|aviation|haulage|vehicle|canal|customs? (and excise )?authorit/i],
+      ['trade', /retail|wholesal|middlem[ae]n|import|export|foreign trade|international trade|home trade|internal trade|external trade|visible|invisible|balance of (trade|payment)|terms of trade|entrepot|tariff|quota|embargo|customs|excise|dut(y|ies)\b|\bshops?\b|supermarket|department(al)? store|chain store|multiple (shop|store)|hypermarket|mail order|vending|hawk|itinerant|peddl|self-?service|distribut|\btrad(e|er|ers|ing)\b|comparative|exchange rate|del credere|factor\b(?!s)|agent|ECOWAS|export promotion|stock level|buyer|market\b/i],
+      ['business', /sole (trader|propriet)|partner|public (limited|liability|corporation|enterprise|compan)|private (limited|compan|enterprise)|joint[- ]stock|limited (liability|compan)|co-?operative|compan(y|ies)\b|memorandum|articles? of association|prospectus|holding compan|subsidiar|amalgamat|merger|merge|integration|cartel|consortium|trust\b|chamber of commerce|trade association|privati[sz]|commerciali[sz]|nationali[sz]|indigeni[sz]|shareholder|director|annual general|certificate of (incorporation|trading)|liquidat|bankrupt|dissolution|dissol|winding up|business (organi|unit|ownership|enterprise)|statutory corporation|multinational|credit union|thrift|parastatal|registrar|proprietor|corporation|statutory/i],
+      ['management', /management|manag(er|ing)|consumer(ism| protection| association|s')?|contract|offer and|\boffer\b|sale of goods|agency|standards organi|\bSON\b|NAFDAC|trade ?mark|patent|copyright|weights and measures|price control|hire purchase act|trade description|food and drug|plan(ning)?\b|organi[sz](ing|ation(al)? (chart|structure|principle))|controlling|staffing|delegat|span of control|unity of command|authority|responsibilit|line and staff|functional|line organi|motivat|leadership|department|personnel|recruit|social responsib|environment|pollut|ethic|regulat|legislation|\blaw\b|\bact\b|human (resource|relation)|co-?ordinat|chain of command/i],
+      ['production', /production|produc(e|er|t|ts)\b|occupation|industr|extract|manufactur|construct|\bdirect services|indirect|division of labou?r|speciali[sz]|factors? of|entrepreneur|\bland\b|labou?r|commerce\b|utility|tertiary|primary|secondary|mass production|services?\b|farm|mining|wants/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'trade';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
