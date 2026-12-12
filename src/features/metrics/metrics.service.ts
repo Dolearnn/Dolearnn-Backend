@@ -1,8 +1,31 @@
-import { PlanPurchaseStatus, Prisma, Role } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { createTtlCache } from '../../lib/ttl-cache';
-import { classFit } from '../classes/classes.rules';
-import { placementsFor } from '../classes/classes.service';
+import {
+  COMPARED_UNITS,
+  MIN_STUDENTS,
+  PERCENT_THRESHOLD,
+  POINTS_THRESHOLD,
+  biggestMovers,
+  byImportance,
+  changeOf,
+  valueOf,
+  type MetricUnit,
+  type MetricValue,
+} from './compare';
+import { learnerSql, learnerWhere } from './learners';
+import {
+  COMPARED_KEYS,
+  activeLearnerCount,
+  cohortFigures,
+  loadObservations,
+  type ComparedKey,
+  type Dimension,
+  type Observations,
+  type Period,
+} from './observations';
+
+export { cohortFigures, learnerSql, learnerWhere };
 
 /*
  * The one place admin numbers are defined (Launch and Growth Plan, section 7).
@@ -11,21 +34,15 @@ import { placementsFor } from '../classes/classes.service';
  * same everywhere.
  *
  * Rules for every number: Lagos time (UTC+1, no daylight saving); only learner
- * accounts (role STUDENT, or PARENT from before single accounts), never staff,
- * teachers or accounts marked isTest; page views never count as activity.
+ * accounts (learners.ts), never staff, teachers or accounts marked isTest; page
+ * views never count as activity. A number stands as it was at the end of its
+ * period, so this week so far and the same days last week are a fair match.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LAGOS_OFFSET_MS = 60 * 60 * 1000;
-const METRICS_TTL_MS = 60 * 1000;
-
-export const LEARNER_ROLES = [Role.STUDENT, Role.PARENT];
-
-/** Prisma filter for "a learner" (see the rules above). */
-export const learnerWhere: Prisma.UserWhereInput = { role: { in: LEARNER_ROLES }, isTest: false };
-
-/** The same rule in SQL, for a "User" row aliased u. */
-export const learnerSql = Prisma.sql`u."role" IN ('STUDENT', 'PARENT') AND NOT u."isTest"`;
+// The plan allows up to 5 minutes; the report covers 8 weeks, so it is kept for 2.
+const METRICS_TTL_MS = 2 * 60 * 1000;
 
 export type MetricKey =
   | 'learners'
@@ -41,8 +58,6 @@ export type MetricKey =
   | 'classAttendance'
   | 'renewal'
   | 'failedActions';
-
-export type MetricUnit = 'count' | 'percent' | 'points' | 'naira';
 
 export type MetricDefinition = { key: MetricKey; label: string; unit: MetricUnit; definition: string };
 
@@ -121,7 +136,7 @@ export const METRIC_DEFINITIONS: MetricDefinition[] = [
     label: 'Renewal',
     unit: 'percent',
     definition:
-      'Pro payments whose time ended in the period: the share paid again before the end or within 7 days after it. Endings less than 7 days old and not yet renewed wait.',
+      'Pro payments whose 7 days to renew ran out in the period (their time ended up to a week before): the share paid again before the end or within those 7 days.',
   },
   {
     key: 'failedActions',
@@ -135,8 +150,7 @@ export const METRIC_DEFINITIONS: MetricDefinition[] = [
 // Periods
 // ---------------------------------------------------------------------------
 
-export type Period = { from: Date; to: Date };
-export const PERIOD_KINDS = ['week', 'month'] as const;
+export const PERIOD_KINDS = ['week', 'last_week', 'month'] as const;
 export type PeriodKind = (typeof PERIOD_KINDS)[number];
 
 /** Midnight at the start of `date`'s Lagos day, as a UTC instant. */
@@ -158,9 +172,15 @@ function lagosMonthStartOf(date: Date, monthsBack = 0) {
 
 /**
  * This week (or month) so far, and the same span of the one before: on a
- * Wednesday afternoon, Monday to Wednesday afternoon of both weeks.
+ * Wednesday afternoon, Monday to Wednesday afternoon of both weeks. last_week
+ * is the last full week against the one before it, for a Monday morning.
  */
 export function periodsFor(kind: PeriodKind, now = new Date()): { current: Period; previous: Period } {
+  if (kind === 'last_week') {
+    const to = lagosWeekStartOf(now);
+    const from = new Date(to.getTime() - 7 * DAY_MS);
+    return { current: { from, to }, previous: { from: new Date(from.getTime() - 7 * DAY_MS), to: from } };
+  }
   if (kind === 'week') {
     const from = lagosWeekStartOf(now);
     return {
@@ -178,130 +198,15 @@ export function periodsFor(kind: PeriodKind, now = new Date()): { current: Perio
 // Values
 // ---------------------------------------------------------------------------
 
-export type MetricValue = {
-  value: number | null;
-  /** For rates: how many of how many. For averages: how many learners or retakes behind it. */
-  numerator?: number;
-  denominator?: number;
-};
-
 const n = (value: unknown) => (value === null || value === undefined ? 0 : Number(value));
-const rate = (numerator: number, denominator: number): MetricValue => ({
-  value: denominator === 0 ? null : Math.round((numerator / denominator) * 1000) / 10,
-  numerator,
-  denominator,
-});
+const rate = (numerator: number, denominator: number) =>
+  denominator === 0 ? null : Math.round((numerator / denominator) * 1000) / 10;
 const round1 = (value: number | null) => (value === null ? null : Math.round(value * 10) / 10);
 
-type CohortRow = { source: string; signups: bigint; activated: bigint; came_back: bigint; paid: bigint };
-
-/** Sign-ups in the period and what they did next: activated, came back, paid. */
-export async function cohortFigures({ from, to }: Period) {
-  const rows = await prisma.$queryRaw<CohortRow[]>(Prisma.sql`
-    WITH cohort AS (
-      SELECT u."id", u."createdAt", COALESCE(u."signupSource", 'unknown') AS source
-      FROM "User" u
-      WHERE ${learnerSql} AND u."createdAt" >= ${from} AND u."createdAt" < ${to}
-    ),
-    q AS (
-      SELECT a."userId", a."submittedAt"
-      FROM "QuizAttempt" a
-      JOIN cohort c ON c."id" = a."userId"
-      WHERE a."status" = 'SUBMITTED' AND a."submittedAt" IS NOT NULL AND NOT a."isReview"
-    ),
-    per AS (
-      SELECT c."id", c.source,
-             EXISTS (
-               SELECT 1 FROM q WHERE q."userId" = c."id" AND q."submittedAt" <= c."createdAt" + INTERVAL '24 hours'
-             ) AS activated,
-             (
-               SELECT COUNT(DISTINCT DATE(q."submittedAt" + INTERVAL '1 hour'))
-               FROM q WHERE q."userId" = c."id" AND q."submittedAt" <= c."createdAt" + INTERVAL '7 days'
-             ) AS days7,
-             EXISTS (
-               SELECT 1 FROM "PlanPurchase" p
-               WHERE p."userId" = c."id" AND p."status" = 'PAID' AND p."paidAt" <= c."createdAt" + INTERVAL '30 days'
-             ) AS paid30
-      FROM cohort c
-    )
-    SELECT source,
-           COUNT(*) AS signups,
-           COUNT(*) FILTER (WHERE activated) AS activated,
-           COUNT(*) FILTER (WHERE activated AND days7 >= 2) AS came_back,
-           COUNT(*) FILTER (WHERE activated AND paid30) AS paid
-    FROM per
-    GROUP BY source
-    ORDER BY COUNT(*) DESC
-  `);
-  const bySource = rows.map((row) => ({
-    source: row.source,
-    signups: n(row.signups),
-    activated: n(row.activated),
-    cameBack: n(row.came_back),
-    paid: n(row.paid),
-  }));
-  const total = (key: 'signups' | 'activated' | 'cameBack' | 'paid') => bySource.reduce((sum, row) => sum + row[key], 0);
-  return {
-    signups: total('signups'),
-    activated: total('activated'),
-    cameBack: total('cameBack'),
-    paid: total('paid'),
-    bySource,
-  };
-}
-
-/** Learners with a quiz, mock, Daily or Arena game in [from, to). Arena games are quiz attempts. */
-async function activeLearnerCount(from: Date, to: Date) {
-  const rows = await prisma.$queryRaw<Array<{ active: bigint }>>(Prisma.sql`
-    WITH act AS (
-      SELECT a."userId" AS uid FROM "QuizAttempt" a
-      WHERE a."status" = 'SUBMITTED' AND a."submittedAt" >= ${from} AND a."submittedAt" < ${to}
-      UNION
-      SELECT d."userId" FROM "DailyEntry" d
-      WHERE d."userId" IS NOT NULL AND d."finishedAt" >= ${from} AND d."finishedAt" < ${to}
-    )
-    SELECT COUNT(*) AS active FROM act JOIN "User" u ON u."id" = act.uid WHERE ${learnerSql}
-  `);
-  return n(rows[0]?.active);
-}
-
-type ScoreRow = { pairs: bigint; improved: bigint; avg_first: number | null; avg_latest: number | null };
 type RetakeRow = { retakes: bigint; improved: bigint; avg_before: number | null; avg_after: number | null };
 
-async function scoreFigures({ from, to }: Period) {
-  const [scores, retakes] = await Promise.all([
-    prisma.$queryRaw<ScoreRow[]>(Prisma.sql`
-      WITH s AS (
-        SELECT a."userId" AS learner, a."subjectId", a."scorePercent", a."submittedAt"
-        FROM "QuizAttempt" a
-        JOIN "User" u ON u."id" = a."userId"
-        WHERE ${learnerSql}
-          AND a."status" = 'SUBMITTED' AND a."scorePercent" IS NOT NULL AND a."submittedAt" < ${to}
-          AND NOT a."isReview" AND a."retakeOfAttemptId" IS NULL
-      ),
-      ranked AS (
-        SELECT learner, "subjectId", "scorePercent", "submittedAt",
-               ROW_NUMBER() OVER (PARTITION BY learner, "subjectId" ORDER BY "submittedAt" ASC) AS rn_first,
-               ROW_NUMBER() OVER (PARTITION BY learner, "subjectId" ORDER BY "submittedAt" DESC) AS rn_last,
-               COUNT(*) OVER (PARTITION BY learner, "subjectId") AS cnt
-        FROM s
-      ),
-      pairs AS (
-        SELECT MAX("scorePercent") FILTER (WHERE rn_first = 1) AS first_score,
-               MAX("scorePercent") FILTER (WHERE rn_last = 1) AS latest_score,
-               MAX("submittedAt") AS latest_at
-        FROM ranked
-        WHERE cnt >= 2
-        GROUP BY learner, "subjectId"
-      )
-      SELECT COUNT(*) AS pairs,
-             COUNT(*) FILTER (WHERE latest_score > first_score) AS improved,
-             AVG(first_score)::float8 AS avg_first,
-             AVG(latest_score)::float8 AS avg_latest
-      FROM pairs
-      WHERE latest_at >= ${from}
-    `),
-    prisma.$queryRaw<RetakeRow[]>(Prisma.sql`
+async function retakeFigures({ from, to }: Period) {
+  const retakes = await prisma.$queryRaw<RetakeRow[]>(Prisma.sql`
       WITH rt AS (
         SELECT r."id", r."topicBreakdown" AS after_b, o."topicBreakdown" AS before_b
         FROM "QuizAttempt" r
@@ -327,124 +232,32 @@ async function scoreFigures({ from, to }: Period) {
              AVG(after_pct)::float8 AS avg_after
       FROM per
       WHERE before_pct IS NOT NULL AND after_pct IS NOT NULL
-    `),
-  ]);
-  const score = scores[0];
-  const retake = retakes[0];
-  const avgFirst = score?.avg_first ?? null;
-  const avgLatest = score?.avg_latest ?? null;
-  const before = retake?.avg_before ?? null;
-  const after = retake?.avg_after ?? null;
+    `);
+  const row = retakes[0];
+  const before = row?.avg_before ?? null;
+  const after = row?.avg_after ?? null;
   return {
-    scoreChange: {
-      value: avgFirst === null || avgLatest === null ? null : round1(avgLatest - avgFirst),
-      numerator: n(score?.improved),
-      denominator: n(score?.pairs),
-    },
-    scoreDetail: { averageFirst: round1(avgFirst), averageLatest: round1(avgLatest), improved: n(score?.improved), pairs: n(score?.pairs) },
-    retakeChange: {
-      value: before === null || after === null ? null : round1(after - before),
-      numerator: n(retake?.improved),
-      denominator: n(retake?.retakes),
-    },
-    retakeDetail: { averageBefore: round1(before), averageAfter: round1(after), improved: n(retake?.improved), retakes: n(retake?.retakes) },
+    value: before === null || after === null ? null : round1(after - before),
+    numerator: n(row?.improved),
+    denominator: n(row?.retakes),
   };
 }
 
-/** Pro payments received in the period, less refunds made in it. Same rule as the payments page. */
-export async function proRevenue({ from, to }: Period, extra: Prisma.PlanPurchaseWhereInput = {}) {
-  const result = await prisma.planPurchase.aggregate({
-    where: {
-      ...extra,
-      status: { in: [PlanPurchaseStatus.PAID, PlanPurchaseStatus.REVERSAL] },
-      paidAt: { gte: from, lt: to },
-      user: { ...learnerWhere, ...((extra.user as Prisma.UserWhereInput | undefined) ?? {}) },
-    },
-    _sum: { amount: true },
-  });
-  const payments = await prisma.planPurchase.count({
-    where: { ...extra, status: PlanPurchaseStatus.PAID, paidAt: { gte: from, lt: to }, user: learnerWhere },
-  });
-  return { amount: result._sum.amount ?? 0, payments };
-}
-
-type RenewalRow = { ended: bigint; renewed: bigint; waiting: bigint };
-
-async function renewalFigures({ from, to }: Period, now: Date) {
-  const rows = await prisma.$queryRaw<RenewalRow[]>(Prisma.sql`
-    WITH ending AS (
-      SELECT p."id", p."endsAt",
-             EXISTS (
-               SELECT 1 FROM "PlanPurchase" nx
-               WHERE nx."userId" = p."userId" AND nx."id" <> p."id"
-                 AND nx."status" = 'PAID' AND nx."refundedAt" IS NULL
-                 AND nx."paidAt" > p."paidAt" AND nx."paidAt" <= p."endsAt" + INTERVAL '7 days'
-             ) AS renewed
-      FROM "PlanPurchase" p
-      JOIN "User" u ON u."id" = p."userId"
-      WHERE ${learnerSql}
-        AND p."status" = 'PAID' AND p."refundedAt" IS NULL
-        AND p."endsAt" >= ${from} AND p."endsAt" < ${to}
-    )
-    SELECT COUNT(*) FILTER (WHERE renewed OR "endsAt" + INTERVAL '7 days' <= ${now}) AS ended,
-           COUNT(*) FILTER (WHERE renewed) AS renewed,
-           COUNT(*) FILTER (WHERE NOT renewed AND "endsAt" + INTERVAL '7 days' > ${now}) AS waiting
-    FROM ending
+/** Pro payments that ended in the last 7 days of the period and are not renewed yet. */
+async function renewalsWaiting({ to }: Period) {
+  const rows = await prisma.$queryRaw<Array<{ waiting: bigint }>>(Prisma.sql`
+    SELECT COUNT(*) AS waiting
+    FROM "PlanPurchase" p
+    JOIN "User" u ON u."id" = p."userId"
+    WHERE ${learnerSql} AND p."status" = 'PAID' AND p."refundedAt" IS NULL
+      AND p."endsAt" < ${to} AND p."endsAt" + INTERVAL '7 days' >= ${to}
+      AND NOT EXISTS (
+        SELECT 1 FROM "PlanPurchase" nx
+        WHERE nx."userId" = p."userId" AND nx."id" <> p."id" AND nx."status" = 'PAID'
+          AND nx."refundedAt" IS NULL AND nx."paidAt" > p."paidAt" AND nx."paidAt" < ${to}
+      )
   `);
-  const row = rows[0];
-  return { ...rate(n(row?.renewed), n(row?.ended)), waiting: n(row?.waiting) };
-}
-
-/**
- * Seats joined out of seats scheduled. A seat is a Pro learner (Pro when the
- * class started) placed in a published class that was not cancelled.
- * Placement uses today's practice results, as the class pages do.
- */
-async function attendanceFigures({ from, to }: Period, now: Date) {
-  const until = new Date(Math.min(to.getTime(), now.getTime()));
-  const classes = await prisma.liveClass.findMany({
-    where: { published: true, cancelledAt: null, startsAt: { gte: from, lt: until } },
-    select: { id: true, kind: true, department: true, startsAt: true, attendance: { select: { userId: true } } },
-  });
-  if (classes.length === 0) return { ...rate(0, 0), classes: 0, joins: 0 };
-
-  const earliest = classes.reduce((min, row) => (row.startsAt < min ? row.startsAt : min), classes[0].startsAt);
-  const latest = classes.reduce((max, row) => (row.startsAt > max ? row.startsAt : max), classes[0].startsAt);
-  const purchases = await prisma.planPurchase.findMany({
-    where: {
-      status: PlanPurchaseStatus.PAID,
-      refundedAt: null,
-      startsAt: { lte: latest },
-      endsAt: { gt: earliest },
-      user: learnerWhere,
-    },
-    select: { userId: true, startsAt: true, endsAt: true },
-  });
-  const users = await prisma.user.findMany({
-    where: { id: { in: [...new Set(purchases.map((purchase) => purchase.userId))] } },
-    select: { id: true, learnerProfile: { select: { department: true } } },
-  });
-  const placements = await placementsFor(users);
-
-  let seats = 0;
-  let joined = 0;
-  let joins = 0;
-  for (const liveClass of classes) {
-    const attended = new Set(liveClass.attendance.map((row) => row.userId));
-    joins += attended.size;
-    const proThen = new Set(
-      purchases
-        .filter((purchase) => purchase.startsAt! <= liveClass.startsAt && purchase.endsAt! > liveClass.startsAt)
-        .map((purchase) => purchase.userId),
-    );
-    for (const userId of proThen) {
-      const placement = placements.get(userId);
-      if (!placement || classFit(liveClass, placement) !== 'PLACED') continue;
-      seats += 1;
-      if (attended.has(userId)) joined += 1;
-    }
-  }
-  return { ...rate(joined, seats), classes: classes.length, joins };
+  return n(rows[0]?.waiting);
 }
 
 type FailedRow = { action: string; reason: string; count: bigint };
@@ -463,49 +276,80 @@ async function failedFigures({ from, to }: Period) {
   return { total: groups.reduce((sum, row) => sum + row.count, 0), top: groups.slice(0, 10) };
 }
 
-/** Every metric for one period. */
-export async function metricsFor(period: Period, now = new Date()) {
-  const [learners, cohort, weeklyActive, activeLearners, scores, revenue, renewal, attendance, failed] = await Promise.all([
+/** Every metric for one period, with the observations they were worked out from. */
+export async function metricsFor(period: Period) {
+  const [learners, loaded, activeLearners, retakeChange, waiting, failed] = await Promise.all([
     prisma.user.count({ where: { ...learnerWhere, createdAt: { lt: period.to } } }),
-    cohortFigures(period),
-    activeLearnerCount(new Date(period.to.getTime() - 7 * DAY_MS), period.to),
+    loadObservations(period),
     activeLearnerCount(period.from, period.to),
-    scoreFigures(period),
-    proRevenue(period),
-    renewalFigures(period, now),
-    attendanceFigures(period, now),
+    retakeFigures(period),
+    renewalsWaiting(period),
     failedFigures(period),
   ]);
-
+  const compared = Object.fromEntries(
+    COMPARED_KEYS.map((key) => [key, valueOf(key, loaded.observations[key])]),
+  ) as Record<ComparedKey, MetricValue>;
   const values: Record<MetricKey, MetricValue> = {
+    ...compared,
     learners: { value: learners },
-    newSignups: { value: cohort.signups },
-    activated: rate(cohort.activated, cohort.signups),
-    cameBack: rate(cohort.cameBack, cohort.activated),
-    weeklyActive: { value: weeklyActive },
     activeLearners: { value: activeLearners },
-    scoreChange: scores.scoreChange,
-    retakeChange: scores.retakeChange,
-    freeToPro: rate(cohort.paid, cohort.activated),
-    proRevenue: { value: revenue.amount, numerator: revenue.payments },
-    classAttendance: { value: attendance.value, numerator: attendance.numerator, denominator: attendance.denominator },
-    renewal: { value: renewal.value, numerator: renewal.numerator, denominator: renewal.denominator },
+    retakeChange,
     failedActions: { value: failed.total },
   };
-
   return {
     from: period.from.toISOString(),
     to: period.to.toISOString(),
     values,
     details: {
-      signupsBySource: cohort.bySource,
-      score: scores.scoreDetail,
-      retakes: scores.retakeDetail,
-      proPayments: revenue.payments,
-      classes: { held: attendance.classes, joins: attendance.joins },
-      renewalsWaiting: renewal.waiting,
+      proPayments: values.proRevenue.numerator ?? 0,
+      classes: loaded.classes,
+      renewalsWaiting: waiting,
       failedTop: failed.top,
     },
+    observations: loaded.observations,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// This week against last week
+// ---------------------------------------------------------------------------
+
+const TREND_WEEKS = 8;
+
+/** The same span of each of the 8 weeks up to this one, oldest first. */
+async function trendBefore(current: Period) {
+  const weeks: Array<{ from: Date; observations: Observations }> = [];
+  // One week at a time, so the report never takes every database connection.
+  for (let back = TREND_WEEKS - 1; back >= 2; back -= 1) {
+    const shift = (date: Date) => new Date(date.getTime() - back * 7 * DAY_MS);
+    const period = { from: shift(current.from), to: shift(current.to) };
+    weeks.push({ from: period.from, observations: (await loadObservations(period)).observations });
+  }
+  return weeks;
+}
+
+type Measured = Awaited<ReturnType<typeof metricsFor>>;
+
+/** One row per metric, biggest real drop first, with its 8-week trend. */
+export async function weeklyComparison(periods: { current: Period; previous: Period }, current: Measured, previous: Measured) {
+  const weeks = [
+    ...(await trendBefore(periods.current)),
+    { from: periods.previous.from, observations: previous.observations },
+    { from: periods.current.from, observations: current.observations },
+  ];
+  const rows = COMPARED_KEYS.map((key) => ({
+    key,
+    unit: COMPARED_UNITS[key],
+    now: current.values[key],
+    before: previous.values[key],
+    ...changeOf(key, current.values[key], previous.values[key]),
+    trend: weeks.map((week) => valueOf(key, week.observations[key]).value),
+  })).sort(byImportance);
+  return {
+    weekStarts: weeks.map((week) => week.from.toISOString()),
+    rows,
+    movers: biggestMovers(current.observations, previous.observations),
+    rules: { points: POINTS_THRESHOLD, percent: PERCENT_THRESHOLD, students: MIN_STUDENTS },
   };
 }
 
@@ -565,7 +409,7 @@ export async function retentionCohorts(now = new Date()) {
     // The last learner of the group signed up by the end of its week.
     const lastSignup = weekStart.getTime() + 7 * DAY_MS;
     const at = (week: number, count: bigint) =>
-      lastSignup + (week + 1) * 7 * DAY_MS > now.getTime() ? null : rate(n(count), size).value;
+      lastSignup + (week + 1) * 7 * DAY_MS > now.getTime() ? null : rate(n(count), size);
     return {
       weekStart: weekStart.toISOString(),
       size,
@@ -585,15 +429,28 @@ export type MetricsReport = Awaited<ReturnType<typeof buildMetricsReport>>;
 
 async function buildMetricsReport(kind: PeriodKind, now: Date) {
   const periods = periodsFor(kind, now);
-  const [current, previous, cohorts] = await Promise.all([
-    metricsFor(periods.current, now),
-    metricsFor(periods.previous, now),
+  const [current, previous, cohorts, activeToday] = await Promise.all([
+    metricsFor(periods.current),
+    metricsFor(periods.previous),
     retentionCohorts(now),
+    activeLearnerCount(lagosMidnight(now), now),
   ]);
-  return { generatedAt: now.toISOString(), period: kind, definitions: METRIC_DEFINITIONS, current, previous, cohorts };
+  const comparison = kind !== 'month' ? await weeklyComparison(periods, current, previous) : null;
+  const { observations: _current, ...currentReport } = current;
+  const { observations: _previous, ...previousReport } = previous;
+  return {
+    generatedAt: now.toISOString(),
+    period: kind,
+    definitions: METRIC_DEFINITIONS,
+    activeToday,
+    current: currentReport,
+    previous: previousReport,
+    comparison,
+    cohorts,
+  };
 }
 
-// Admin pages poll; the numbers are computed at most once a minute per period.
+// Admin pages poll; the numbers are computed at most once every 2 minutes per period.
 const reportCache = createTtlCache<MetricsReport>(METRICS_TTL_MS, PERIOD_KINDS.length);
 
 export function getMetricsReport(kind: PeriodKind) {
@@ -603,4 +460,81 @@ export function getMetricsReport(kind: PeriodKind) {
 /** After a change that alters who counts (a test account marked), show it at once. */
 export function clearMetricsCache() {
   reportCache.clear();
+}
+
+// ---------------------------------------------------------------------------
+// The students behind a number
+// ---------------------------------------------------------------------------
+
+const LIST_LIMIT = 200;
+
+/**
+ * The learners a number was worked out from, for the same from and to as the
+ * report that showed it. For rates, `show` picks those who did it or did not.
+ */
+export async function studentsBehind(input: {
+  metric: ComparedKey;
+  from: Date;
+  to: Date;
+  show: 'all' | 'done' | 'missed';
+  dimension?: Dimension;
+  group?: string;
+}) {
+  const { observations } = await loadObservations({ from: input.from, to: input.to });
+  const unit = COMPARED_UNITS[input.metric];
+  const rows = observations[input.metric].filter((row) => !input.dimension || row.dims[input.dimension] === input.group);
+
+  const byUser = new Map<string, typeof rows>();
+  for (const row of rows) byUser.set(row.userId, [...(byUser.get(row.userId) ?? []), row]);
+  const matching = [...byUser].filter(([, own]) => {
+    if (unit !== 'percent' || input.show === 'all') return true;
+    return own.some((row) => row.done === (input.show === 'done'));
+  });
+
+  const ids = matching.map(([id]) => id).slice(0, LIST_LIMIT);
+  const [users, quizzes, dailies] = await Promise.all([
+    prisma.user.findMany({
+      where: { id: { in: ids } },
+      select: {
+        id: true,
+        name: true,
+        createdAt: true,
+        signupSource: true,
+        learnerProfile: { select: { department: true, whatsapp: true } },
+      },
+    }),
+    prisma.quizAttempt.groupBy({ by: ['userId'], where: { userId: { in: ids }, status: 'SUBMITTED' }, _max: { submittedAt: true } }),
+    prisma.dailyEntry.groupBy({ by: ['userId'], where: { userId: { in: ids }, finishedAt: { not: null } }, _max: { finishedAt: true } }),
+  ]);
+  const lastActive = new Map<string, number>();
+  const seen = (id: string | null, at: Date | null) => {
+    if (id && at) lastActive.set(id, Math.max(lastActive.get(id) ?? 0, at.getTime()));
+  };
+  quizzes.forEach((row) => seen(row.userId, row._max.submittedAt));
+  dailies.forEach((row) => seen(row.userId, row._max.finishedAt));
+
+  const detail = (own: typeof rows) => {
+    if (input.metric === 'classAttendance') {
+      const missed = [...new Set(own.filter((row) => !row.done).map((row) => row.note))];
+      const joined = own.filter((row) => row.done).length;
+      return `Joined ${joined} of ${own.length}${missed.length ? `, missed ${missed.join(', ')}` : ''}`;
+    }
+    if (unit === 'naira') return `\u20A6${own.reduce((sum, row) => sum + (row.value ?? 0), 0).toLocaleString('en-NG')}`;
+    const notes = [...new Set(own.flatMap((row) => row.note ?? []))];
+    return notes.length ? notes.join(', ') : null;
+  };
+  const students = users
+    .map((user) => ({
+      id: user.id,
+      name: user.name,
+      department: user.learnerProfile?.department ?? null,
+      source: user.signupSource,
+      whatsapp: user.learnerProfile?.whatsapp ?? null,
+      signedUpAt: user.createdAt.toISOString(),
+      lastActiveAt: lastActive.has(user.id) ? new Date(lastActive.get(user.id)!).toISOString() : null,
+      detail: detail(byUser.get(user.id)!),
+    }))
+    // Longest quiet first: those are the ones to reach.
+    .sort((a, b) => (a.lastActiveAt ?? '').localeCompare(b.lastActiveAt ?? ''));
+  return { total: matching.length, students };
 }

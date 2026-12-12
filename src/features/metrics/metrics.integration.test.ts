@@ -9,7 +9,8 @@ import { deviceOf, withRequestContext } from '../../lib/request-context';
 import { assertCanStartQuiz, recordOfflinePurchase } from '../billing/billing.service';
 import { getRules, invalidatePlans } from '../billing/plans';
 import { ProductEvent, eventAction, messageSent, trackEvent } from './events';
-import { metricsFor, periodsFor, retentionCohorts } from './metrics.service';
+import { changeOf, valueOf } from './compare';
+import { cohortFigures, metricsFor, periodsFor, retentionCohorts, studentsBehind, weeklyComparison } from './metrics.service';
 import { signupFields, sourceLabel } from './signup-source';
 
 /*
@@ -64,7 +65,6 @@ const EMAIL_DOMAIN = '@metrics-itest.local';
 // A week nobody else's test data reaches: Monday 8 January 2029, Lagos.
 const MONDAY = new Date('2029-01-07T23:00:00Z');
 const WEEK = { from: MONDAY, to: new Date(MONDAY.getTime() + 7 * DAY) };
-const LATER = new Date(MONDAY.getTime() + 60 * DAY);
 
 /** Waits for fire-and-forget log entries. */
 async function logEntries(where: Prisma.AuditLogWhereInput, expected = 1) {
@@ -85,6 +85,24 @@ function asRequest<T>(userAgent: string, fn: () => Promise<T>) {
     });
   });
 }
+
+describe('what counts as a real change', () => {
+  const rateOf = (done: number, total: number) => valueOf('cameBack', Array.from({ length: total }, (_, i) => ({ userId: `u${i}`, done: i < done, dims: {} })));
+  const countOf = (total: number) => valueOf('newSignups', Array.from({ length: total }, (_, i) => ({ userId: `u${i}`, dims: {} })));
+
+  test('rates move in points: 5 or more, with 10 or more students in both weeks', () => {
+    assert.equal(changeOf('cameBack', rateOf(5, 20), rateOf(6, 20)).flag, 'drop');
+    assert.equal(changeOf('cameBack', rateOf(48, 100), rateOf(52, 100)).flag, null, '4 points');
+    assert.equal(changeOf('cameBack', rateOf(0, 9), rateOf(20, 20)).flag, null, 'only 9 students');
+  });
+
+  test('counts move in percent: 20 or more, and nothing to compare is not a change', () => {
+    assert.deepEqual([changeOf('newSignups', countOf(12), countOf(10)).change, changeOf('newSignups', countOf(12), countOf(10)).flag], [20, 'rise']);
+    assert.equal(changeOf('newSignups', countOf(31), countOf(27)).flag, null);
+    assert.equal(changeOf('newSignups', countOf(0), countOf(15)).flag, 'drop', 'a fall to nothing still counts');
+    assert.equal(changeOf('newSignups', countOf(15), countOf(0)).change, null);
+  });
+});
 
 describe('metrics integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_URL to a test database to run' }, () => {
   let admin: { id: string; role: Role; email: string };
@@ -197,11 +215,11 @@ describe('metrics integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
       ],
     });
 
-    const report = await metricsFor(WEEK, LATER);
+    const report = await metricsFor(WEEK);
     const v = report.values;
     assert.equal(v.newSignups.value, 3, 'Ada, Bola, Chidi');
     assert.deepEqual(
-      report.details.signupsBySource.map((row) => [row.source, row.signups]),
+      (await cohortFigures(WEEK)).bySource.map((row) => [row.source, row.signups]),
       [['whatsapp', 2], ['direct', 1]],
     );
     assert.deepEqual([v.activated.numerator, v.activated.denominator, v.activated.value], [2, 3, 66.7]);
@@ -211,16 +229,16 @@ describe('metrics integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
     assert.equal(v.scoreChange.value, 30, 'Ada: 40 then 70');
     assert.equal(v.scoreChange.denominator, 1, 'the review is not a second score for Chidi');
     assert.equal(v.proRevenue.value, adaPurchase.amount + (await prisma.planPurchase.findFirst({ where: { userId: dayo.id, paidAt: at(120) } }))!.amount);
-    assert.deepEqual([v.renewal.numerator, v.renewal.denominator, v.renewal.value], [1, 2, 50]);
     assert.equal(v.failedActions.value, 1);
     assert.equal(report.details.failedTop[0].reason, 'Network');
     assert.equal(v.learners.value! >= 5, true);
 
-    // Seen just after the week, Efe's month ended under 7 days ago: she may
-    // still renew, so she waits and is not yet counted as not renewing.
-    const early = await metricsFor(WEEK, new Date(WEEK.to.getTime() + HOUR));
-    assert.equal(early.details.renewalsWaiting, 1);
-    assert.deepEqual([early.values.renewal.numerator, early.values.renewal.denominator], [1, 1]);
+    // At the end of the week both months ended under 7 days ago, so neither is
+    // in the rate yet; Efe is still waiting. A week later both have had 7 days.
+    assert.equal(v.renewal.value, null);
+    assert.equal(report.details.renewalsWaiting, 1);
+    const nextWeek = await metricsFor({ from: WEEK.to, to: new Date(WEEK.to.getTime() + 7 * DAY) });
+    assert.deepEqual([nextWeek.values.renewal.numerator, nextWeek.values.renewal.denominator, nextWeek.values.renewal.value], [1, 2, 50]);
 
     // Retention: Ada's group has a week-1 figure once every member has lived week 1.
     await quiz(ada.id, at(24 * 9), 75);
@@ -229,6 +247,58 @@ describe('metrics integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
     assert.equal(ours.size, 3);
     assert.equal(ours.week1, 33.3, 'Ada was active in her second week');
     assert.equal(ours.week8, null, 'week 8 has not happened yet');
+  });
+
+  test('a 14-point drop shows first and opens its students', async () => {
+    const start = new Date(MONDAY.getTime() + 28 * DAY);
+    const periods = {
+      current: { from: start, to: new Date(start.getTime() + 7 * DAY) },
+      previous: { from: new Date(start.getTime() - 7 * DAY), to: start },
+    };
+    // 50 sign-ups each week, all activated: 19 came back, then 12 (38% to 24%).
+    const seed = async (from: Date, cameBack: number) => {
+      const people = Array.from({ length: 50 }, (_, i) => ({
+        id: `mdrop-${from.getTime()}-${i}`,
+        email: `mdrop-${from.getTime()}-${i}${EMAIL_DOMAIN}`,
+        name: `Drop Learner ${i}`,
+        role: Role.STUDENT,
+        signupSource: i % 2 ? 'direct' : 'whatsapp',
+        createdAt: new Date(from.getTime() + 10 * HOUR),
+      }));
+      await prisma.user.createMany({ data: people });
+      const attempt = (userId: string, hours: number) => ({
+        userId,
+        subjectId,
+        mode: QuizMode.PRACTICE,
+        status: 'SUBMITTED' as const,
+        questionIds: [],
+        totalQuestions: 10,
+        startedAt: new Date(from.getTime() + hours * HOUR),
+        submittedAt: new Date(from.getTime() + hours * HOUR),
+        scorePercent: 50,
+        answers: {},
+      });
+      await prisma.quizAttempt.createMany({
+        data: [...people.map((row) => attempt(row.id, 12)), ...people.slice(0, cameBack).map((row) => attempt(row.id, 60))],
+      });
+    };
+    await seed(periods.previous.from, 19);
+    await seed(periods.current.from, 12);
+
+    const [current, previous] = [await metricsFor(periods.current), await metricsFor(periods.previous)];
+    const comparison = await weeklyComparison(periods, current, previous);
+    const first = comparison.rows[0];
+    assert.deepEqual([first.key, first.now.value, first.before.value, first.change, first.flag], ['cameBack', 24, 38, -14, 'drop']);
+    assert.deepEqual([first.trend.length, first.trend[6], first.trend[7]], [8, 38, 24]);
+    assert.equal(comparison.rows.find((row) => row.key === 'newSignups')!.flag, null);
+    assert.equal(comparison.movers.drops.length > 0 && comparison.movers.drops.every((row) => row.key === 'cameBack'), true);
+
+    // Last week's students who practised after it ended do not change its figure.
+    const missed = await studentsBehind({ metric: 'cameBack', ...periods.current, show: 'missed' });
+    assert.equal(missed.total, 38, 'the 38 who did not come back');
+    assert.equal(missed.students.length, 38);
+    const fromWhatsapp = await studentsBehind({ metric: 'cameBack', ...periods.current, show: 'missed', dimension: 'source', group: 'whatsapp' });
+    assert.equal(fromWhatsapp.total, 19);
   });
 
   test('events: once per action, with the learner and the device', async () => {
