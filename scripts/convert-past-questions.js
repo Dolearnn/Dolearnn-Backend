@@ -314,6 +314,78 @@ const SUBJECTS = {
       return pickTopic(this.rules, wording) || pickTopic(this.rules, optionWording) || 'home';
     },
   },
+  'literature-in-english': {
+    name: 'Literature in English',
+    sortOrder: 14,
+    // Verse is quoted line by line: no blank lines between the lines. Set only
+    // for subjects new to the bank, since it changes a question's sourceKey.
+    tidyLines: true,
+    topics: {
+      devices: ['literary-devices', 'Literary Devices'],
+      poetry: ['poetry', 'Poetry'],
+      drama: ['drama', 'Drama'],
+      prose: ['prose', 'Prose'],
+      form: ['poetry-form', 'Poetry Form and Metre'],
+      oral: ['oral-literature', 'Oral and African Literature'],
+      appreciation: ['literary-appreciation', 'Literary Appreciation'],
+    },
+    // The kind of book each set text is; the title as it should be shown.
+    books: [
+      ['drama', /romeo and juliet/i, 'Romeo and Juliet'], ['drama', /macbeth/i, 'Macbeth'], ['drama', /she stoops/i, 'She Stoops to Conquer'],
+      ['drama', /sons and daughters/i, 'Sons and Daughters'], ['drama', /lion and the jewel/i, 'The Lion and the Jewel'], ['drama', /brother jero/i, 'The Trials of Brother Jero'],
+      ['drama', /twelfth night/i, 'Twelfth Night'], ['drama', /julius c(ea|ae)sar/i, 'Julius Caesar'], ['drama', /gods are not to blame/i, 'The Gods Are Not to Blame'],
+      ['drama', /wives'? revolt/i, "The Wives' Revolt"], ['drama', /marriage of anansewa/i, 'The Marriage of Anansewa'], ['drama', /\bothello\b/i, 'Othello'],
+      ['drama', /\bhamlet\b/i, 'Hamlet'], ['drama', /attahiru/i, 'Attahiru'], ['drama', /morountodun/i, 'Morountodun'], ['drama', /ovonramwen/i, 'Ovonramwen Nogbaisi'],
+      ['drama', /arms and the man/i, 'Arms and the Man'], ['drama', /harvest of corruption/i, 'Harvest of Corruption'], ['drama', /antony (&|and) cleopatra/i, 'Antony and Cleopatra'],
+      ['drama', /look back in anger/i, 'Look Back in Anger'], ['drama', /as you like it/i, 'As You Like It'], ['drama', /kongi's harvest/i, "Kongi's Harvest"],
+      ['drama', /the new man/i, 'The New Man'], ['drama', /\btempest\b/i, 'The Tempest'], ['drama', /women of owu/i, 'Women of Owu'], ['drama', /\bozidi\b/i, 'Ozidi'],
+      ['prose', /great expectation/i, 'Great Expectations'], ['prose', /nineteen eighty/i, 'Nineteen Eighty-Four'], ['prose', /animal farm/i, 'Animal Farm'],
+      ['prose', /joys? of motherhood/i, 'The Joys of Motherhood'], ['prose', /beautiful ones/i, 'The Beautiful Ones Are Not Yet Born'], ['prose', /mayor of casterbridge/i, 'The Mayor of Casterbridge'],
+      ['prose', /man and the medal/i, 'The Old Man and the Medal'], ['prose', /man and the sea/i, 'The Old Man and the Sea'], ['prose', /second[- ]class citizen/i, 'Second Class Citizen'],
+      ['prose', /stillborn/i, 'The Stillborn'], ['prose', /arrow of god/i, 'Arrow of God'], ['prose', /mine boy/i, 'Mine Boy'], ['prose', /so long a letter/i, 'So Long a Letter'],
+      ['prose', /so the path/i, 'So the Path Does Not Die'], ['prose', /witness(es)? to tears/i, 'Witnesses to Tears'], ['prose', /lord of the flies/i, 'Lord of the Flies'],
+      ['prose', /things fall apart/i, 'Things Fall Apart'], ['prose', /tess of the/i, "Tess of the D'Urbervilles"], ['prose', /african child/i, 'The African Child'],
+      ['prose', /native son/i, 'Native Son'], ['prose', /wuthering heights/i, 'Wuthering Heights'], ['prose', /path of lucas/i, 'Path of Lucas: The Journey He Endured'],
+      ['prose', /redemption road/i, 'Redemption Road'], ['prose', /mission to kala/i, 'Mission to Kala'], ['prose', /the victims/i, 'The Victims'], ['prose', /\bfragments\b/i, 'Fragments'],
+      ['prose', /water lily/i, 'The Triumph of the Water Lily'], ['prose', /\bfaceless\b/i, 'Faceless'], ['prose', /lonely days/i, 'Lonely Days'], ['prose', /zambia shall/i, 'Zambia Shall Be Free'],
+      ['prose', /unexpected joy/i, 'Unexpected Joy at Dawn'], ['prose', /narrow path/i, 'The Narrow Path'], ['prose', /kossoh town/i, 'Kossoh Town Boy'], ['prose', /the concubine/i, 'The Concubine'],
+      ['prose', /purple hibiscus/i, 'Purple Hibiscus'], ['prose', /woman in her prime/i, 'A Woman in Her Prime'], ['prose', /no longer at ease/i, 'No Longer at Ease'],
+      ['prose', /family and other animals/i, 'My Family and Other Animals'], ['prose', /mister johnson/i, 'Mister Johnson'], ['prose', /tell freedom/i, 'Tell Freedom'],
+      ['prose', /tom sawyer/i, 'The Adventures of Tom Sawyer'], ['prose', /silas marner/i, 'Silas Marner'], ['prose', /middle passage/i, 'The Middle Passage'],
+      ['poetry', /canterbury tales/i, 'The Canterbury Tales'],
+    ],
+    // First match wins; these sort the questions that are not on a set book.
+    rules: [
+      ['poetry', /selected poems|west african verse|poems? of black africa|new poetry|hearty garlands|\bthe poem\b.*\b(by|of)\b|'s poem|poem,? '|in the poem '/i],
+      ['oral', /oral (literature|tradition|narrative|poetry)|folk ?(tale|lore|song)|\bmyth|legend|proverb|riddle|\bgriot|trickster|african (literature|poetry|writer|drama|novel)|epic|fable|incantation|dirge/i],
+      ['form', /sonnet|stanza|\brhym|\bmet(re|er|ric|rical)\b|iamb|trochee|anapa?est|dactyl|spondee|\bfoot\b|\bfeet\b|quatrain|couplet|octave|sestet|tercet|blank verse|free verse|scansion|enjamb|run-on|caesura|ballad|\bode\b|\belegy|elegiac|\blyric|pastoral|limerick|villanelle|refrain|poetic licen|verse form/i],
+      ['drama', /\bdrama|\bplays?\b|playwright|\bstage|theatre|tragedy|tragic|comedy|comic relief|soliloqu|\baside\b|\bacts?\b|\bscenes?\b|\bactors?\b|catastrophe|denouement|protagonist|antagonist|hamartia|catharsis|dramatis|costume|audience|prologue|epilogue|chorus|farce|melodrama|opera\b|pantomime|\bmime\b|tetralogy/i],
+      ['appreciation', /literary appreciation|\b(lines?|passage|extract|excerpt|stanza|verse)\b.{0,25}\b(above|is|are|suggest|show|express|quoted|illustrat|contain|describ|depict|convey)|the (speaker|poet|persona|writer)\b|the (mood|tone|subject matter|theme|dominant)/i],
+      ['prose', /\bnovel|\bprose|narrat|point of view|\bfiction|short story|\bplot\b|\bsub-?plot|flashback|\bsetting|biograph|memoir|bildungsroman|picaresque|episodic|epistolary|stream of consciousness|novella|characteri[sz]/i],
+      ['poetry', /\bpoem|\bpoet(ry|ic|s)?\b/i],
+    ],
+    classify(wording, hasPassage, optionWording = '', bookTitle = '') {
+      const book = this.books.find(([, pattern]) => pattern.test(wording)) || this.books.find(([, pattern]) => pattern.test(bookTitle));
+      if (book) return book[0];
+      if (bookTitle) return 'poetry';
+      if (hasPassage) return 'appreciation';
+      return pickTopic(this.rules, wording) || 'devices';
+    },
+    // Extracts are normally quoted in the question itself. True when a question
+    // points at one that is not there.
+    missingExtract(wording) {
+      const own = wording.replace(/.*?based? on.*?(\.|principles|appreciation)\s/i, '');
+      const points = /\b(passage|extract|excerpt|lines?|stanza|verse|quotation|quote|speaker|sentence|expression|statement|dialogue|poem)\b.{0,12}\babove\b|\babove\b.{0,12}\b(passage|extract|excerpt|lines?|stanza|verse|quotation|speaker|sentence|poem)\b|\bin this (passage|extract|excerpt|line)\b/i;
+      return points.test(own) && own.length < 120 && /^\s*(the|what|which|who|in (the|this)|from)\b/i.test(own) && !/['"‘’“”].{12,}['"‘’“”]/.test(own);
+    },
+    // Names the set book when the question does not. A question that names any
+    // known set book is left alone (the source sometimes files it under another).
+    setBookLabel(bookTitle, wording) {
+      if (/based? on/i.test(wording) || this.books.some(([, pattern]) => pattern.test(wording))) return '';
+      const book = this.books.find(([, pattern]) => pattern.test(bookTitle));
+      return book ? `This question is based on ${book[2]}.` : '';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
@@ -481,7 +553,8 @@ const POINTS_BACK =
 
 function missingPicture(text, hasImage, hasTable) {
   if (hasImage || hasTable) return false;
-  if (PICTURE_WORDS.test(text)) return true;
+  // "Figure of speech" is not a picture.
+  if (PICTURE_WORDS.test(text.replace(/\bfig(ure)?s? of speech/gi, ''))) return true;
   const back = text.match(POINTS_BACK);
   if (!back) return false;
   // "The reaction above" is fine when the reaction is written before it.
@@ -585,7 +658,8 @@ function applySourceFix(row, fix) {
     for (const item of holders) {
       const key = item === row ? 'question' : 'text';
       // Skip text that already reads as corrected ("by pressing" contains "y pressing").
-      if (!to || !item[key].includes(to)) item[key] = item[key].split(from).join(to);
+      const mend = (text) => text.split(from).join(to);
+      item[key] = to.includes(from) ? item[key].split(to).map(mend).join(to) : mend(item[key]);
     }
   }
   if (fix.keepFirstSentence) row.question = plain(row.question).replace(/^(.*?[?.]).*$/s, '$1');
@@ -613,16 +687,22 @@ function collectedSources(file, subject, drop, fixes = {}) {
     // A reference with no passage text is a set book: the question is about the
     // whole book, unless its wording points at a passage we do not have.
     const setBook = Boolean(row.passage) && !passageText;
-    if (setBook && /\b(passage|paragraph|extract)\b/i.test(wording)) { drop('passage missing on the source site'); continue; }
+    if (subject.missingExtract) {
+      if (!passageText && subject.missingExtract(wording)) { drop('refers to an extract the source does not show'); continue; }
+    } else if (setBook && /\b(passage|paragraph|extract)\b/i.test(wording)) { drop('passage missing on the source site'); continue; }
     // Diagram file names and site-relative addresses become full addresses.
     bodyHtml = bodyHtml.replace(/(<img[^>]*src=")\/(?!\/)/gi, `$1${COLLECTED_SITE}/`);
     if (row.image) bodyHtml += `<img src="${/^https?:/.test(row.image) ? row.image : `${COLLECTED_SITE}/storage/classroom/${row.image}`}">`;
     if (passageText) bodyHtml = `${row.passage.description}<p></p>${bodyHtml}`;
+    const bookLabel = setBook && subject.setBookLabel ? subject.setBookLabel(row.passage.title || '', wording) : '';
+    if (bookLabel) bodyHtml = `<p>${bookLabel}</p>${bodyHtml}`;
     const optionWording = row.options.map((option) => plain(option.text || '')).join(' / ');
-    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording)];
+    const topic = subject.topics[setBook && subject.topics.text ? 'text' : subject.classify(wording, Boolean(passageText), optionWording, setBook ? row.passage.title : '')];
     if (!topic) throw new Error(`classify() returned an unknown topic for question ${row.id}`);
     sources.push({
       topic,
+      noPictures: Boolean(subject.missingExtract),
+      tidyLines: Boolean(subject.tidyLines),
       raw: {
         year: row.year,
         bodyHtml,
@@ -664,18 +744,21 @@ async function main() {
   const sources = fs.existsSync(collectedFile) ? collectedSources(collectedFile, subject, drop, loadSourceFixes(subjectSlug)) : sheetSources(packDir, subject);
 
   {
-    for (const { topic, raw } of sources) {
+    for (const { topic, raw, noPictures, tidyLines } of sources) {
       if (raw.options.length < 4) { drop('no options (theory question)'); continue; }
       if (raw.options.filter((option) => option.correct).length !== 1) { drop('no single marked answer'); continue; }
 
       const body = clean(raw.bodyHtml);
       const options = raw.options.map((option) => clean(option.html));
       if (options.some((option) => option.images.length > 0) || body.images.length > 1) { drop('diagram inside an option / several diagrams'); continue; }
+      if (tidyLines) {
+        for (const part of [body, ...options]) part.text = part.text.replace(/[ \t]*\r?\n\s*/g, '\n').trim();
+      }
       const optionTexts = options.map((option) => option.text);
       if (body.text.length < 5) { drop('no question text'); continue; }
       if (optionTexts.some((text) => !text)) { drop('blank option'); continue; }
       if (new Set(optionTexts).size !== optionTexts.length) { drop('repeated options'); continue; }
-      if (missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
+      if (!noPictures && missingPicture(body.text, body.images.length > 0, /<table/i.test(raw.bodyHtml))) { drop('refers to a diagram the pack does not have'); continue; }
 
       let explanation = clean(raw.explanationHtml).text;
       if (/^no explanation available\.?$/i.test(explanation) || explanation.length < 3) explanation = '';

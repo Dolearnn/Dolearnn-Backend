@@ -31,5 +31,16 @@
     "73507": {"replace":[["Yanzere","Tanzere"]]},
     "73600": {"replace":[["avoided by busing","avoided by using"]]},
     "74935": {"replace":[["A seller providing clear and transparent information about their product A seller providing clear and transparent information about\r\ntheir product","A seller providing clear and transparent information about their product"]]}
+  },
+  "literature-in-english": {
+    "11994": {"replace": [["�Literary", "Literary"]]},
+    "11995": {"replace": [["�Literary", "Literary"]]},
+    "11997": {"replace": [["�Literary", "Literary"]]},
+    "11999": {"replace": [["�Literary", "Literary"]]},
+    "12001": {"replace": [["�Literary", "Literary"]]},
+    "12005": {"replace": [["�Literary", "Literary"]]},
+    "12022": {"replace": [["�Literary", "Literary"]]},
+    "13825": {"replace": [["&Iacute; am ugly", "I am ugly"]]},
+    "74693": {"replace": [["Bront&euml;", "Brontë"]]}
   }
 }
