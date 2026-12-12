@@ -125,6 +125,15 @@ async function main() {
     }
     if (redrawn) console.log(`  ${pack.file}: ${redrawn} existing questions switched to their redrawn diagram`);
 
+    // A picture the pack no longer has (it belonged to another question): take
+    // it off the question already in the database. Pictures added in admin stay.
+    const withoutDiagram = data.filter((row) => !row.imageUrl).map((row) => row.sourceKey);
+    const cleared = await prisma.question.updateMany({
+      where: { sourceKey: { in: withoutDiagram }, imageUrl: { startsWith: '/question-images/' } },
+      data: { imageUrl: null },
+    });
+    if (cleared.count) console.log(`  ${pack.file}: ${cleared.count} existing questions had a wrong diagram removed`);
+
     // An explanation written since an earlier run: add it to the question
     // already in the database, unless that one has an explanation of its own.
     const explained = new Map(data.filter((row) => row.explanation).map((row) => [row.sourceKey, row.explanation]));
