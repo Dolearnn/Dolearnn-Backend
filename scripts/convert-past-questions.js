@@ -386,6 +386,38 @@ const SUBJECTS = {
       return book ? `This question is based on ${book[2]}.` : '';
     },
   },
+  government: {
+    name: 'Government',
+    sortOrder: 11,
+    tidyLines: true,
+    topics: {
+      concepts: ['basic-concepts', 'Basic Concepts of Government'],
+      constitution: ['constitution', 'Constitutions and Systems of Government'],
+      arms: ['arms-of-government', 'Arms of Government'],
+      elections: ['electoral-process', 'Elections and Political Parties'],
+      history: ['nigerian-history', 'Nigerian Constitutional History'],
+      organisations: ['international-organisations', 'International Organisations'],
+      foreign: ['foreign-policy', 'Foreign Policy'],
+      precolonial: ['pre-colonial-systems', 'Pre-colonial Political Systems'],
+      administration: ['public-administration', 'Public Administration and Local Government'],
+      military: ['military-rule-federalism', 'Military Rule and Federalism in Nigeria'],
+    },
+    // The first rule that matches wins.
+    rules: [
+      ['organisations', /\bO\.?A\.?U\b|organi[sz]ation of african unity|african union|\bA\.?U\b|ECOWAS|economic community of west|\bU\.?N\.?(O|ESCO|ICEF|DP)?\b|united nations|security council|secretary[- ]general|commonwealth(?! of nigeria)|\bOPEC\b|petroleum exporting|league of nations|ECOMOG|international (organi[sz]ation|court)|world bank|\bIMF\b|\bNATO\b|\bWHO\b(?= |$)(?=.*health)|\bNEPAD\b|specialised agenc/],
+      ['foreign', /foreign (policy|relation|affairs|minist)|non-?align|diplomati?c|diplomacy|apartheid|afro-?centric|technical aid corps|bakassi|frontline state|bilateral|multilateral|national interest|concert of medium|(diplomatic relations|embassy|high commission)|decoloni[sz]ation|big brother/i],
+      ['precolonial', /pre-?colonial|\balaafin|\boyo\b|\boba\b|ogboni|oyomesi|bashorun|yoruba (political|traditional|kingdom|empire|constitution)|hausa[- /]*fulani|\bemir(s|ate|ates)?\b|sokoto|caliph|jihad|\balkali|\bigbo (political|traditional|society|communit)|(traditional|acephalous) .*(igbo|society|system|rule)|age[- ]?grade|acephalous|umunna|\bofo\b|\bozo\b|waziri|galadima|sarkin|aremo|\bbaale\b|sarauta|segmentary|kanem|\btiv\b|palace|traditional political/i],
+      ['history', /indirect rule|lugard|clifford|richards|macpherson|lyttleton|lyttelton|colon(y|ial)|amalgamation|protectorate|warrant chief|nationalis[mt]|macaulay|azikiwe|\bzik\b|awolowo|independence|self[- ]?government|(19(14|22|46|51|54|57|58|60)) constitution|constitution of 19|willink|minorit(y|ies)|legislative council|royal niger company|goldie|aba women|native (authority|court)|constitutional (conference|development)|\bNCNC\b|\bNNDP\b|nigerian youth movement|lagos youth|\bN\.?Y\.?M\b|\bWASU\b|national congress of british|egba|taxation .*women|motion for/i],
+      ['military', /military|\bcoup|gowon|murtala|obasanjo|buhari|babangida|abacha|abdulsalami|shonekan|ironsi|civil war|biafra|aburi|creation of (more )?states|state creation|states were created|states? (was|were) created|region was created|mid-?west|revenue allocation|derivation|federalism|federal character|federation|federal structure|nigerian federa|decree|unification|1966|interim national government|quota system|resource control|niger delta/i],
+      ['administration', /civil serv|public (corporation|service|enterprise|administration|complaint)|local government|ombudsman|bureaucra|statutory corporation|privati[sz]|commerciali[sz]|parastatal|permanent secretar|director[- ]general|deconcentration|anonymity|red[- ]?tape|administrative|efcc|icpc|code of conduct/i],
+      ['elections', /elect(ion|ions|oral|orate|ed|ing)\b|political part(y|ies)|party system|\bvot(e|es|er|ers|ing)\b|suffrage|franchise|ballot|constituenc|gerrymander|pressure group|interest group|public opinion|propaganda|manifesto|by-?election|one[- ]party|two[- ]party|multi[- ]?party|\b(NPC|NPN|UPN|APC|PDP|ANPP|SDP|NRC|NEPU|GNPP|INEC|NEC|FEDECO|AD|APP|AG|PRP|NPP)\b|action group|people'?s congress|lobby|proportional representation|referendum|plebiscite|campaign|candidate/],
+      ['arms', /legislat|(national|state) assembly|house of assembly|arms? of government|parliament|senat|house of representatives|\bbills?\b|judicia|\bcourts?\b|\bjudges?\b|chief justice|attorney|executive|cabinet|minister|president\b|prime minister|head of (state|government)|separation of powers|checks and balances|bicameral|unicameral|veto|impeach|filibuster|prorog|speaker|committee|statut|habeas corpus|injunction|law-?making/i],
+      ['constitution', /constitution|presidential|parliamentary|unitary|federal|confedera|monarch|republic|system of government|form of government/i],
+    ],
+    classify(wording, hasPassage, optionWording = '') {
+      return pickTopic(this.rules, wording) || (/democra|sovereign|power|authority|legitima|state\b|nation\b|citizen|rule of law|communis|socialis|capitalis|fascis|feudal|rights|politic|liberty|government is/i.test(wording) ? 'concepts' : pickTopic(this.rules, optionWording)) || 'concepts';
+    },
+  },
 };
 
 // For subjects sorted by keyword: the key of the first [key, pattern] rule
