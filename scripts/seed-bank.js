@@ -25,11 +25,12 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const { PrismaClient, QuestionStatus } = require('@prisma/client');
+const { QuestionStatus } = require('@prisma/client');
 const exams = require('./data/bank/exams');
 const { OPTION_IDS, shuffleRow, stableKey, assertValidRows } = require('./lib/question-rows');
+const { createSeedClient } = require('./lib/seed-db');
 
-const prisma = new PrismaClient();
+const prisma = createSeedClient();
 const SUBJECTS_DIR = path.join(__dirname, 'data', 'bank', 'subjects');
 
 function loadSubjectFiles() {

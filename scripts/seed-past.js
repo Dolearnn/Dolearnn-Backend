@@ -15,10 +15,11 @@ require('dotenv').config();
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { PrismaClient, QuestionStatus } = require('@prisma/client');
+const { QuestionStatus } = require('@prisma/client');
 const exams = require('./data/bank/exams');
+const { createSeedClient, setExplanations } = require('./lib/seed-db');
 
-const prisma = new PrismaClient();
+const prisma = createSeedClient();
 const PAST_DIR = path.join(__dirname, 'data', 'past');
 const OPTION_IDS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -208,14 +209,11 @@ async function main() {
       where: { subjectId: subjectRow.id, examId: examRow.id, explanation: null, sourceKey: { startsWith: 'past-' } },
       select: { id: true, sourceKey: true },
     });
-    let filled = 0;
-    for (const row of unexplained) {
-      const explanation = explained.get(row.sourceKey);
-      if (!explanation) continue;
-      await prisma.question.update({ where: { id: row.id }, data: { explanation } });
-      filled += 1;
-    }
-    if (filled) console.log(`  ${pack.file}: ${filled} existing questions given an explanation`);
+    const toFill = unexplained
+      .filter((row) => explained.has(row.sourceKey))
+      .map((row) => ({ id: row.id, explanation: explained.get(row.sourceKey) }));
+    await setExplanations(prisma, toFill);
+    if (toFill.length) console.log(`  ${pack.file}: ${toFill.length} existing questions given an explanation`);
 
     // --replace-explanations: make every past question already in the database
     // carry the explanation this run would give it (ours, or none), replacing
@@ -226,13 +224,11 @@ async function main() {
         where: { subjectId: subjectRow.id, examId: examRow.id, sourceKey: { startsWith: 'past-' } },
         select: { id: true, sourceKey: true, explanation: true },
       });
-      let replaced = 0;
-      for (const row of existing) {
-        if (!wanted.has(row.sourceKey) || wanted.get(row.sourceKey) === row.explanation) continue;
-        await prisma.question.update({ where: { id: row.id }, data: { explanation: wanted.get(row.sourceKey) } });
-        replaced += 1;
-      }
-      if (replaced) console.log(`  ${pack.file}: ${replaced} existing questions had their explanation replaced`);
+      const toReplace = existing
+        .filter((row) => wanted.has(row.sourceKey) && wanted.get(row.sourceKey) !== row.explanation)
+        .map((row) => ({ id: row.id, explanation: wanted.get(row.sourceKey) }));
+      await setExplanations(prisma, toReplace);
+      if (toReplace.length) console.log(`  ${pack.file}: ${toReplace.length} existing questions had their explanation replaced`);
     }
 
     const onHold = pack.questions.filter((row) => row.hold).length;
