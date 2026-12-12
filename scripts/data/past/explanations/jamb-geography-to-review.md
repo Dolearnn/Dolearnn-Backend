@@ -1,6 +1,6 @@
 # JAMB Geography past questions hidden from students
 
-Three separate solves could not settle these 175 questions: the map cannot be read, the picture or data is missing or wrong, or no single option is right. They import as drafts. To bring one back, mend it in admin > Question bank and publish it. Answers we changed are listed, with the reason, in corrections/jamb-geography.json.
+Three separate solves could not settle these 183 questions: the map cannot be read, the picture or data is missing or wrong, or no single option is right. They import as drafts. To bring one back, mend it in admin > Question bank and publish it. Answers we changed are listed, with the reason, in corrections/jamb-geography.json.
 
 ### 1. JAMB 2025
 
@@ -2460,4 +2460,127 @@ Name the most important industrial mineral of Ghana
 **Marked in the source:** D
 
 Gold is Ghana's leading mineral, but it is not chiefly an industrial mineral, so manganese or bauxite could be meant.
+
+### 176. JAMB 1983
+
+The above diagram on which the contour are in metres, shows a
+
+Diagram: `/question-images/jamb/7f35062918042919.svg`
+
+- A. drumlin
+- B. knoll
+- C. volcanic cone
+- D. Block mountain
+- E. mesa
+
+**Marked in the source:** B
+
+Two different contours are both labelled 1000 in the original too and no other heights are given, so knoll, mesa and drumlin cannot be separated with certainty.
+
+### 177. JAMB 1984
+
+Two points, T and S on the ground as shown in the above diagram, also appear on a topographical map covering the area. Which of the following statements is true about the two points?
+
+Diagram: `/question-images/jamb/cc8fb0c74023df74.svg`
+
+- A. The distance between the two points will no longer on the topographical map than the ground
+- B. The distance between the two points will be longer than on the topographical map than on the ground
+- C. Points S will appear on the western side of point T on the topographical map
+- D. Point S will appear directly south of point T on the topographical map
+- E. The two points are inter visible on both the topographical map and on the ground
+
+**Marked in the source:** D
+
+The first two options are garbled and the diagram, a side view, has no compass direction, so no option can be shown to be right.
+
+### 178. JAMB 1984
+
+Referring to the above diagram, it is FALSE to deduce that under normal circumstances
+
+Diagram: `/question-images/jamb/70a4614c1ebb1683.svg`
+
+- A. the temperature at 2 is less than that of 4
+- B. The temperature is lowest at 3
+- C. at 4 the temperature is inverted
+- D. the temperature lower between 4 and 5
+- E. the temperature is highest at 5
+
+**Marked in the source:** B
+
+The third option is false, but the fourth is garbled and as printed is also false, since descending air warms between 4 and 5.
+
+### 179. JAMB 1990
+
+In which direction will the winds blow?
+
+Diagram: `/question-images/jamb/885dc2584716f2eb.svg`
+
+- A. clockwise
+- B. ani-clockwise
+- C. parallel to the isobars
+- D. at right angle to the isobars
+
+**Marked in the source:** A
+
+No hemisphere is given and the fronts are drawn the wrong way round, so clockwise and anti-clockwise can both be argued.
+
+### 180. JAMB 1993
+
+The most extensive vegetation type in the area marked Z is the
+
+Diagram: `/question-images/jamb/117d9f20d55f26fe.svg`
+
+- A. fresh water swamp
+- B. mangrove swamp
+- C. coastal thicket
+- D. rain forest
+
+**Marked in the source:** A
+
+The shaded coastal belt contains both mangrove and fresh water swamp, and the map does not show which the examiner took as the more extensive.
+
+### 181. JAMB 2000
+
+The modal temperature for the town is
+
+Diagram: `/question-images/jamb/985f8b3af3f090ce.svg`
+
+- A. 23°C
+- B. 25°C
+- C. 29°C
+- D. 30°C
+
+**Marked in the source:** A
+
+The original shows several equal pairs of months (about 21, 22 and 26°C) and no single mode, and none of the pairs matches an option.
+
+### 182. JAMB 2006
+
+The area lies mainly in the
+
+Diagram: `/question-images/jamb/1ec511535afbc9c2.svg`
+
+- A. Guinea savanna
+- B. Sudan savanna
+- C. derived savanna
+- D. Sahel savanna
+
+**Marked in the source:** A
+
+In the original the shading runs from the Niger valley and the confluence down to the edge of the delta, across Guinea savanna, derived savanna and forest, so no one option clearly fits.
+
+### 183. JAMB 2006
+
+The shaded area is the
+
+Diagram: `/question-images/jamb/7e65df919d10321d.svg`
+
+- A. Niger-Benue syncline
+- B. Niger-Benue confluence
+- C. Niger-Benue Basin
+- D. Niger-Benue trough
+
+**Marked in the source:** D
+
+The map is titled as a soil group and the shaded patches avoid the rivers and include a south-western strip, so trough, basin and syncline cannot be separated.
 
