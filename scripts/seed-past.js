@@ -57,7 +57,7 @@ function assertValid(file, pack) {
 async function main() {
   const status = process.argv.includes('--draft') ? QuestionStatus.DRAFT : QuestionStatus.PUBLISHED;
   // Packs are named <exam>-<subject>.json; held-images.json is the converter's list.
-  const files = fs.readdirSync(PAST_DIR).filter((file) => file.endsWith('.json') && file !== 'held-images.json').sort();
+  const files = fs.readdirSync(PAST_DIR).filter((file) => /^jamb-.*\.json$/.test(file)).sort();
   const packs = files.map((file) => ({ file, ...JSON.parse(fs.readFileSync(path.join(PAST_DIR, file), 'utf8')) }));
   // Validate everything before touching the database.
   for (const pack of packs) assertValid(pack.file, pack);
