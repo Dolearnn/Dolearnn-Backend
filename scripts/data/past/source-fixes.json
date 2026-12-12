@@ -1,0 +1,35 @@
+{
+  "note": "Hand corrections to collected questions, by the source site's question id. 'replace' mends text the source garbled, in the question and its options; 'drop' leaves out a question that cannot be answered as published. The marked answer is never changed here: doubtful answers go to explanations/<exam>-<subject>-to-review.md for a teacher.",
+  "computer-studies": {
+    "64120": {"replace":[["1/0","I/O"]]},
+    "64310": {"replace":[["Crashinng","Crashing"]]},
+    "64377": {"replace":[["first commuters were programed","first computers were programmed"]]},
+    "67837": {"replace":[["y pressing the Ctrl + Alt keys","by pressing the Ctrl + Alt keys"],["y pressing the Ctrl + Alt + F1","by pressing the Ctrl + Alt + F1"],["y pressing the Ctrl + Del","by pressing the Ctrl + Del"]]},
+    "70757": {"replace":[["Dreamwaver","Dreamweaver"]]},
+    "70792": {"replace":[["o\r\nA record and a file","A record and a file"]]},
+    "70805": {"replace":[["A B+BC","\\(\\overline{A}B + BC\\)"]]},
+    "70970": {"replace":[["hardvvare","hardware"]]},
+    "70977": {"keepFirstSentence":true},
+    "71373": {"replace":[["pmcessing","processing"]]}
+  },
+  "physical-and-health-education": {
+    "68294": {"drop":"belongs to another subject"},
+    "68311": {"drop":"belongs to another subject"},
+    "76316": {"replace":[["Speedj","Speed"]]},
+    "78791": {"replace":[["industrial automation\r\nmodern computer technology","industrial automation"]]},
+    "78793": {"replace":[["yphosis","kyphosis"]]}
+  },
+  "home-economics": {
+    "73193": {"drop":"part of the question is missing on the source site"},
+    "73200": {"replace":[["Smoking","Smocking"]]},
+    "73255": {"drop":"options belong to another question"},
+    "73262": {"drop":"options belong to another question"},
+    "73324": {"replace":[[" (Note: This is likely a typo in the option, as B.O.G is not a common vaccine name, and the intended vaccine is often BCG for Tuberculosis, which is also commonly given at birth in many regions.)",""]]},
+    "73328": {"replace":[["followin,g","following,"]]},
+    "73384": {"replace":[["Smoking","Smocking"]]},
+    "73404": {"drop":"no option is correct (the same question is kept from 2018 and 2021)"},
+    "73507": {"replace":[["Yanzere","Tanzere"]]},
+    "73600": {"replace":[["avoided by busing","avoided by using"]]},
+    "74935": {"replace":[["A seller providing clear and transparent information about their product A seller providing clear and transparent information about\r\ntheir product","A seller providing clear and transparent information about their product"]]}
+  }
+}

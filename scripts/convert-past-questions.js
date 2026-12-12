@@ -570,13 +570,37 @@ const plain = (html) => decodeEntities(String(html || '').replace(/<[^>]*>/g, ' 
 // Questions saved by collect-myschool.js. The site gives no topic, so the
 // subject's classify() picks one from the wording. A shared passage is put in
 // front of each question that uses it, because a question is stored on its own.
-function collectedSources(file, subject, drop) {
+// Hand corrections for one subject, keyed by the source site's question id.
+function loadSourceFixes(subjectSlug) {
+  const file = path.join(__dirname, 'data', 'past', 'source-fixes.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))[subjectSlug] || {} : {};
+}
+
+// Applies one correction to a collected row. Throws when the text it mends is
+// no longer there, so a stale correction is noticed.
+function applySourceFix(row, fix) {
+  for (const [from, to] of fix.replace || []) {
+    const holders = [row, ...row.options].filter((item) => (item === row ? row.question : item.text).includes(from));
+    if (!holders.length) throw new Error(`source-fixes.json: "${from}" not found in question ${row.id}`);
+    for (const item of holders) {
+      const key = item === row ? 'question' : 'text';
+      // Skip text that already reads as corrected ("by pressing" contains "y pressing").
+      if (!to || !item[key].includes(to)) item[key] = item[key].split(from).join(to);
+    }
+  }
+  if (fix.keepFirstSentence) row.question = plain(row.question).replace(/^(.*?[?.]).*$/s, '$1');
+}
+
+function collectedSources(file, subject, drop, fixes = {}) {
   if (!subject.classify) throw new Error(`${subject.name} has no classify() for collected questions`);
   const thisYear = new Date().getFullYear();
   const sources = [];
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
     if (!line) continue;
     const row = JSON.parse(line);
+    const fix = fixes[row.id];
+    if (fix?.drop) { drop(fix.drop); continue; }
+    if (fix) applySourceFix(row, fix);
     if (row.type && row.type !== 'obj') { drop('no options (theory question)'); continue; }
     if (!row.year || row.year > thisYear) { drop('year missing or in the future on the source site'); continue; }
     let bodyHtml = row.question || '';
@@ -637,7 +661,7 @@ async function main() {
   const redrawDir = path.join(__dirname, 'data', 'past', 'raw', 'to-redraw');
   const toRedraw = [];
   const collectedFile = path.join(packDir, 'questions.jsonl');
-  const sources = fs.existsSync(collectedFile) ? collectedSources(collectedFile, subject, drop) : sheetSources(packDir, subject);
+  const sources = fs.existsSync(collectedFile) ? collectedSources(collectedFile, subject, drop, loadSourceFixes(subjectSlug)) : sheetSources(packDir, subject);
 
   {
     for (const { topic, raw } of sources) {
