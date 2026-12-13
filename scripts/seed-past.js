@@ -48,7 +48,7 @@ function loadExplanations(file) {
 // text as collected, so a correction never makes a second question):
 //   { "<row hash>": { "was": "B", "answer": "C", "text": "...", "options": ["..."], "dropImage": true, "hide": true, "why": "..." } }
 // "was" is the source's answer; "text" and "options" mend misprints;
-// "before" is the text an earlier version of the correction gave;
+// "before" and "beforeOptions" are what an earlier version of the correction gave;
 // "dropImage" takes off a picture that belongs to another question; "hide" keeps
 // a question that cannot be answered as published out of students' sight, and
 // "hide": "always" does so even if the question was changed after it was imported.
@@ -188,7 +188,8 @@ async function main() {
         changes.answers += 1;
       }
       const mendText = fix.text && fix.text !== stored.text && [row.text, fix.before].includes(stored.text);
-      const mendOptions = fix.options && sameOptions(stored.options, row.options) && !sameOptions(stored.options, fix.options);
+      const mendOptions = fix.options && !sameOptions(stored.options, fix.options) &&
+        [row.options, fix.beforeOptions].some((texts) => texts && sameOptions(stored.options, texts));
       if (mendText) change.text = fix.text;
       if (mendOptions) change.options = toOptions(fix.options);
       if (mendText || mendOptions) changes.misprints += 1;
