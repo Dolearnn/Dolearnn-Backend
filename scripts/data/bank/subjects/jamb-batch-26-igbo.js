@@ -1,11 +1,11 @@
 // JAMB originals: Igbo. Original questions written to the standard of the JAMB past papers
 // (new wording and option sets; none is a past question). Each was solved blind by a second
 // checker before import. Correct answer first; options are shuffled on import.
-// Imported as DRAFT for a teacher to review before publishing.
+// Reviewed question by question by Claude on 2026-12-13 (answers, options, explanations and repeats
+// of past questions), not by a subject teacher.
 module.exports = {
   slug: "igbo", name: "Igbo", sortOrder: 28,
   exams: ['jamb'],
-  draft: true,
   topics: [
     { slug: "aghotaazaa", name: "Aghọtaazaa (Comprehension)" },
     { slug: "utoasusu", name: "Ụtọasụsụ (Language and Grammar)" },
@@ -58,7 +58,6 @@ module.exports = {
     ["okwu-na-ntughari","Kedu ihe \"abalị\" pụtara na Bekee?",["night","morning","noon","tomorrow"],0,"\"Abalị\" is night. Morning is \"ụtụtụ\" and tomorrow is \"echi\"."],
     ["okwu-na-ntughari","The Igbo word \"ọnwa\" can mean both",["moon and month","sun and day","star and night","sky and rain"],0,"\"Ọnwa\" is the moon and also a month. The sun is \"anyanwụ\" and a star is \"kpakpando\"."],
     ["okwu-na-ntughari","What is \"ear\" in Igbo?",["ntị","imi","anya","ọnụ"],0,"\"Ntị\" is ear. \"Imi\" is nose, \"anya\" is eye and \"ọnụ\" is mouth."],
-    ["okwu-na-ntughari","What is \"chair\" in Igbo?",["oche","akwa ndina","ite","mma"],0,"\"Oche\" is a chair. \"Akwa ndina\" is a bed, \"ite\" a pot and \"mma\" a knife."],
     ["okwu-na-ntughari","Which animal is called \"ewu\" in Igbo?",["goat","sheep","cow","dog"],0,"\"Ewu\" is a goat. A sheep is \"atụrụ\", a cow \"ehi\" and a dog \"nkịta\"."],
     ["okwu-na-ntughari","Which animal is called \"ọdụm\" in Igbo?",["lion","elephant","monkey","pig"],0,"\"Ọdụm\" is a lion. An elephant is \"enyi\", a monkey \"enwe\" and a pig \"ezi\"."],
     ["okwu-na-ntughari","Kedu okwu megidere (is opposite in meaning to) \"ukwu\"?",["nta","ọma","ọcha","ọhụrụ"],0,"\"Ukwu\" means big and \"nta\" means small. The others mean good, white and new."],

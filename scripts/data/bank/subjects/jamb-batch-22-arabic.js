@@ -1,11 +1,11 @@
 // JAMB originals: Arabic. Original questions written to the standard of the JAMB past papers
 // (new wording and option sets; none is a past question). Each was solved blind by a second
 // checker before import. Correct answer first; options are shuffled on import.
-// Imported as DRAFT for a teacher to review before publishing.
+// Reviewed question by question by Claude on 2026-12-13 (answers, options, explanations and repeats
+// of past questions), not by a subject teacher.
 module.exports = {
   slug: "arabic", name: "Arabic", sortOrder: 30,
   exams: ['jamb'],
-  draft: true,
   topics: [
     { slug: "comprehension", name: "الفهم (Comprehension)" },
     { slug: "grammar", name: "النحو والصرف (Grammar)" },

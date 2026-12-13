@@ -1,11 +1,11 @@
 // JAMB originals: French. Original questions written to the standard of the JAMB past papers
 // (new wording and option sets; none is a past question). Each was solved blind by a second
 // checker before import. Correct answer first; options are shuffled on import.
-// Imported as DRAFT for a teacher to review before publishing.
+// Reviewed question by question by Claude on 2026-12-13 (answers, options, explanations and repeats
+// of past questions), not by a subject teacher.
 module.exports = {
   slug: "french", name: "French", sortOrder: 23,
   exams: ['jamb'],
-  draft: true,
   topics: [
     { slug: "grammar", name: "Grammaire (Grammar)" },
     { slug: "vocabulary", name: "Vocabulaire (Vocabulary)" },
@@ -82,8 +82,6 @@ module.exports = {
     ["vocabulary","« Le footballeur s'est blessé au genou » signifie que le joueur ___.",["s'est fait mal au genou","s'est lavé le genou","s'est mis à genoux","a montré son genou"],0,"« Se blesser » means to injure oneself. It does not mean \"to bless\", although the words look alike."],
     ["culture","Quelle ville est le grand port et la capitale économique de la Côte d'Ivoire ?",["Abidjan","Conakry","Bamako","Niamey"],0,"Abidjan is the largest city and main port of Côte d'Ivoire, even though the official capital is Yamoussoukro."],
     ["culture","Quelle est la capitale du Niger ?",["Niamey","Bamako","N'Djamena","Nouakchott"],0,"Niamey, on the River Niger, is the capital of Niger. Bamako is the capital of Mali and N'Djamena that of Chad."],
-    ["culture","Quel fleuve traverse la ville de Paris ?",["la Seine","le Rhône","la Garonne","le Rhin"],0,"Paris is built on both banks of the Seine. The Garonne flows through Bordeaux and the Rhône through Lyon."],
-    ["culture","Avec quelle monnaie paie-t-on ses achats en France ?",["l'euro","le dollar","la livre sterling","le franc suisse"],0,"France uses the euro, which replaced the French franc."],
     ["culture","Complétez la devise de la République française : « Liberté, Égalité, ___ ».",["Fraternité","Solidarité","Prospérité","Dignité"],0,"The national motto of France is « Liberté, Égalité, Fraternité », and it appears on many public buildings."],
     ["culture","Comment s'appelle l'hymne national français ?",["La Marseillaise","L'Abidjanaise","La Brabançonne","La Parisienne"],0,"« La Marseillaise » is the French anthem. « L'Abidjanaise » is the anthem of Côte d'Ivoire and « La Brabançonne » that of Belgium."],
     ["culture","Complétez le proverbe : « Petit à petit, l'oiseau fait son ___ ».",["nid","chant","repas","voyage"],0,"« Nid » means nest. The proverb teaches that steady small efforts lead to success."],

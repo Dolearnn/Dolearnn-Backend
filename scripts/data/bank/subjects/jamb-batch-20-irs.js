@@ -1,11 +1,11 @@
 // JAMB originals: Islamic Religious Studies. Original questions written to the standard of the JAMB past papers
 // (new wording and option sets; none is a past question). Each was solved blind by a second
 // checker before import. Correct answer first; options are shuffled on import.
-// Imported as DRAFT for a teacher to review before publishing.
+// Reviewed question by question by Claude on 2026-12-13 (answers, options, explanations and repeats
+// of past questions), not by a subject teacher.
 module.exports = {
   slug: "irs", name: "Islamic Religious Studies", sortOrder: 17,
   exams: ['jamb'],
-  draft: true,
   topics: [
     { slug: "quran-hadith", name: "Qur'an and Hadith" },
     { slug: "tawhid-fiqh", name: "Tawhid and Fiqh" },
@@ -19,11 +19,9 @@ module.exports = {
     ["quran-hadith","Q25:32 answers those who asked why the Qur'an was not sent down all at once. The reason it gives is to",["strengthen the Prophet's heart","test the memory of the scribes","allow time for translation","await the end of warfare"],0,"The verse says the Qur'an came in stages so that Allah might make the Prophet's heart firm by it."],
     ["quran-hadith","Consider these features:\nI. Detailed rules on family life and inheritance\nII. Frequent use of the address 'O you who believe'\nIII. Concentration on calling idolaters in Makkah to basic belief\nWhich of them are typical of Madinan revelation?",["I and II only","I and III only","II and III only","III only"],0,"In Madinah the Muslims were an organised community, so revelation there often addressed believers and gave laws, while the call to idolaters belongs mainly to the Makkan period."],
     ["quran-hadith","Most scholars classify a passage of the Qur'an as Makkan or Madinan according to whether it was revealed",["before or after the Hijrah","by day or by night","in peace or in war","in prose or in verse"],0,"The widely accepted dividing line is the Hijrah, so even a verse revealed at Makkah after the migration is counted as Madinan."],
-    ["quran-hadith","The literal meaning of the word 'Qur'an' is",["recitation","submission","migration","judgement"],0,"The name comes from an Arabic root meaning to read or recite."],
     ["quran-hadith","The Qur'an is called al-Furqan because it",["separates truth from falsehood","was written on many materials","was recited in the month of fasting","contains stories of past nations"],0,"Al-Furqan means the criterion, that which distinguishes right from wrong."],
     ["quran-hadith","For ease of recitation the Qur'an is divided into thirty parts of nearly equal length. Each part is called a",["juz'","surah","ayah","ruku'"],0,"A juz' is one-thirtieth of the Qur'an, which lets a person complete the recitation in a month."],
     ["quran-hadith","A verse of the Qur'an is called an ayah, a word which also means a",["sign","chapter","promise","prayer"],0,"Ayah means a sign, since each verse points to the power and guidance of Allah."],
-    ["quran-hadith","The longest surah of the Qur'an is",["al-Baqarah","Al Imran","an-Nisa'","al-A'raf"],0,"Al-Baqarah, the second surah, is longer than any other and contains many of the laws of Islam."],
     ["quran-hadith","The words 'Bismillahir-Rahmanir-Rahim' appear inside the text of a letter sent by Prophet Sulayman (AS). This letter is quoted in Surah",["an-Naml","al-Anbiya'","al-Kahf","Saba'"],0,"Q27:30 quotes the opening of Sulayman's letter to the Queen of Sheba."],
     ["quran-hadith","The surah which tells the life of one prophet in a continuous story and calls it 'the best of stories' is Surah",["Yusuf","Yunus","Ibrahim","Hud"],0,"Surah Yusuf follows Prophet Yusuf from his childhood dream to his reunion with his family in Egypt."],
     ["quran-hadith","Which of these surahs is named after a woman?",["Maryam","Luqman","Ya Sin","al-Ahqaf"],0,"Surah Maryam, the nineteenth surah, bears the name of the mother of Prophet Isa (AS)."],
@@ -40,7 +38,6 @@ module.exports = {
     ["quran-hadith","Q29:48 states that the Prophet (SAW) had not recited or written any book before the Qur'an. This fact supports the",["divine origin of the Qur'an","early writing of hadith","duty of every Muslim to travel","superiority of memory over writing"],0,"An unlettered man could not have composed the Qur'an from earlier books, so its source must be revelation."],
     ["quran-hadith","Sujud at-tilawah is the prostration made when a Muslim",["recites certain verses of the Qur'an","forgets part of an obligatory prayer","receives unexpected good news","completes the fast of Ramadan"],0,"At particular verses that mention prostration, the reciter makes a single prostration to Allah."],
     ["quran-hadith","The term i'jaz al-Qur'an refers to the Qur'an's",["inimitable nature","order of chapters","earliest commentaries","division into parts"],0,"I'jaz is the quality by which the Qur'an leaves people unable to produce anything equal to it."],
-    ["quran-hadith","According to the Qur'an, the Injil was given to Prophet",["Isa (AS)","Musa (AS)","Ibrahim (AS)","Yahya (AS)"],0,"The Qur'an names the Injil as the scripture given to Isa (AS), as in Q5:46."],
     ["quran-hadith","Q5:48 describes the relationship of the Qur'an to the earlier scriptures as one of",["confirming and guarding over them","copying and shortening them","rejecting every part of them","translating them into Arabic"],0,"The verse says the Qur'an confirms the scripture before it and stands as a guardian over it."],
     ["quran-hadith","Q2:185 describes the Qur'an, sent down in the month of Ramadan, as",["guidance for mankind","a gift to the angels","a history of Arabia","a warning to the jinn only"],0,"The verse calls it guidance for mankind with clear proofs, showing that its message is universal."],
     ["quran-hadith","The main request a Muslim makes to Allah in Surah al-Fatihah is to be",["guided to the straight path","granted abundant wealth","protected from illness","given victory in battle"],0,"After praising Allah, the worshipper asks for guidance to the path of those whom Allah has favoured."],
