@@ -1,0 +1,11 @@
+{
+"3dbecd77e1ecae": {"was":"C","options":["critical thinking","SDLC","waterfall","prototype"],"answer":"A","why":"Waterfall is a well-known model; critical thinking is a mental skill."},
+"a369f71faa2cd0": {"was":"C","answer":"B","why":"Cloud access is only one case; using files from another computer is by definition remote access."},
+"57efc34729f61e": {"was":"D","answer":"A","why":"Replicate programs are not a recognised type of software, so the combined choice fails."},
+"831a005d8c98fd": {"was":"C","answer":"A","why":"The cursor is the blinking text mark; the arrow moved by the mouse is the pointer."},
+"1ac7ee662e703d": {"was":"D","answer":"A","why":"Data and instructions come into memory from the input unit; the ALU works on data supplied by memory."},
+"3d3e8483dd7a6b": {"was":"D","hide":true,"why":"A title, accessibility, being modifiable and location can all describe a file, so no exception exists."},
+"1058765f7baac0": {"was":"A","answer":"D","why":"File permissions only limit entry; encryption is the means of making data unreadable to prying eyes."},
+"cbcaca8d46d769": {"was":"D","answer":"C","why":"Charts and graphs show trends; a query retrieves the data that meet set conditions."},
+"2e74603fe9b031": {"was":"C","hide":true,"why":"The mill (processor), the store (memory) and punched cards were all key features, with nothing to separate them."}
+}
