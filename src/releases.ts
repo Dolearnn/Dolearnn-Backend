@@ -1,0 +1,19 @@
+/*
+ * What changed in the product, in plain words, for the Monday email to the
+ * admins. Add a line here with every release an admin or a student would
+ * notice, website changes included. `day` is the Lagos day it went live.
+ */
+export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-13', what: 'Monday email with last week’s numbers' },
+  { day: '2026-12-13', what: 'Weekly parent report on WhatsApp' },
+  { day: '2026-12-13', what: 'Activity log by student, with problems grouped' },
+  { day: '2026-12-13', what: 'Messages page: write to one student or a group' },
+  { day: '2026-12-13', what: 'Calmer student messages and one admin bell' },
+  { day: '2026-12-13', what: 'My week: weekly goal and Sunday check' },
+  { day: '2026-12-13', what: 'More JAMB past questions, explanations and diagrams' },
+  { day: '2026-12-12', what: 'Students to watch' },
+  { day: '2026-12-12', what: 'Overview compares this week with last week' },
+  { day: '2026-12-11', what: 'Live classes on Google Meet' },
+  { day: '2026-12-11', what: 'Pro Monthly and Pro 3 Months, with renewal reminders' },
+  { day: '2026-12-11', what: 'Sign-in and quiz fixes' },
+];
