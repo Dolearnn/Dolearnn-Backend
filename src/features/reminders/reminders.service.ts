@@ -91,6 +91,12 @@ export async function turnOffRemindersWithLink(userId: string, code: string) {
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
     throw new AppError(400, 'This link is not valid.');
   }
+  // Someone on the waitlist or newsletter, with no account to keep it on.
+  if (userId.startsWith('lead:')) {
+    const lead = await prisma.lead.findUnique({ where: { id: userId.slice('lead:'.length) }, select: { email: true } });
+    if (lead) await prisma.lead.updateMany({ where: { email: { equals: lead.email, mode: 'insensitive' } }, data: { emailOff: true } });
+    return;
+  }
   await prisma.user.updateMany({ where: { id: userId }, data: { emailRemindersOff: true } });
 }
 
@@ -249,6 +255,7 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
         body: '',
         cta: '',
         path: '/student',
+        vars: { streak: String(reminder.streak), questions: questions(reminder.mistakesDue) },
         email,
         // "Ends tonight" would be wrong by the time it is read in the app.
         inApp: false,

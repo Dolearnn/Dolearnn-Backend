@@ -158,12 +158,19 @@ export async function createNotifications(
   return result;
 }
 
-export function listNotifications(userId: string) {
-  return prisma.notification.findMany({
+export async function listNotifications(userId: string) {
+  const notifications = await prisma.notification.findMany({
     where: { userId },
     orderBy: { createdAt: 'desc' },
     take: 100,
   });
+  // A message's button carries the words it was sent with.
+  const sends = await prisma.messageSend.findMany({
+    where: { notificationId: { in: notifications.map(({ id }) => id) } },
+    select: { notificationId: true, cta: true },
+  });
+  const words = new Map(sends.map((send) => [send.notificationId, send.cta]));
+  return notifications.map((notification) => ({ ...notification, cta: words.get(notification.id) ?? null }));
 }
 
 export async function setNotificationRead(

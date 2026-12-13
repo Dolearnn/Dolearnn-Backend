@@ -4,6 +4,7 @@ import { env } from './config/env';
 import { startAttendanceAutoConfirm } from './features/sessions/attendance-auto-confirm';
 import { startLessonReminders } from './features/reminders/lesson-reminders';
 import { startStudentMessages } from './features/nudges/student-flow';
+import { startBroadcasts } from './features/messages/broadcast';
 import { startAdminAlerts } from './features/alerts/alerts.service';
 import { startClassReminders } from './features/classes/class-reminders';
 import { startWatchFlags } from './features/watch/watch.service';
@@ -26,6 +27,7 @@ const server = app.listen(env.PORT, () => {
   startAttendanceAutoConfirm();
   console.log(`Reminder emails: ${env.REMINDER_EMAILS_ENABLED ? 'on' : 'off (set REMINDER_EMAILS_ENABLED=true to turn on)'}`);
   startStudentMessages();
+  startBroadcasts();
   startLessonReminders();
   startClassReminders();
   startAdmissionsSweeper();

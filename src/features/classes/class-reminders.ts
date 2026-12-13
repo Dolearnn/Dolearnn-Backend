@@ -1,11 +1,9 @@
-import { env } from '../../config/env';
-import { sendEmail } from '../../lib/email';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { classFit } from './classes.rules';
-import { classEmail, listProLearners, placementsFor, tellWhoMissedLater } from './classes.service';
+import { listProLearners, placementsFor, sendClassMessage, tellWhoMissedLater } from './classes.service';
 import { isQuietHour } from '../nudges/nudges';
-import { messageSent } from '../metrics/events';
+import { isAutoOn } from '../messages/auto';
 
 /*
  * About an hour before each published class, the Pro learners placed in it get
@@ -21,7 +19,7 @@ function clock(date: Date) {
 
 export async function sendClassReminders(now = new Date()) {
   // Nothing between 9 pm and 7 am: a class before 8 am is announced at 7.
-  if (isQuietHour(now)) return { classes: 0, sent: 0 };
+  if (isQuietHour(now) || !(await isAutoOn('class_reminder'))) return { classes: 0, sent: 0 };
   const due = await prisma.liveClass.findMany({
     where: { published: true, cancelledAt: null, reminderSentAt: null, startsAt: { gt: now, lte: new Date(now.getTime() + LEAD_MS) } },
   });
@@ -40,19 +38,9 @@ export async function sendClassReminders(now = new Date()) {
     const path = `/student/classes/${row.id}`;
     const title = `${row.subjectName} class at ${clock(row.startsAt)}`;
     const body = `${row.topic ? `Today: ${row.topic}. ` : ''}Join opens 10 minutes before the start.`;
-    await prisma.notification.createMany({ data: placed.map((learner) => ({ userId: learner.id, role: learner.role, title, body, link: path })) });
-
+    const message = { title, body, cta: 'Open the class', path };
     for (const learner of placed) {
-      let emailed = false;
-      if (env.REMINDER_EMAILS_ENABLED && !learner.emailRemindersOff) {
-        emailed = await sendEmail(classEmail(learner, { title, body, cta: 'Open the class', path }))
-          .then(() => true)
-          .catch((error) => {
-            console.error('Class reminder email failed:', (error as Error).message);
-            return false;
-          });
-      }
-      messageSent({ user: learner, kind: 'class_reminder', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: path });
+      await sendClassMessage('class_reminder', learner, message, { subject: row.subjectName, time: clock(row.startsAt) }, now);
     }
     recordActivity({
       actor: null,

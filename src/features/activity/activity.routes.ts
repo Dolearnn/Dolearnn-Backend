@@ -1,3 +1,4 @@
+import { markClicked } from '../messages/results';
 import { Router } from 'express';
 import { z } from 'zod';
 import { asyncHandler } from '../../lib/http';
@@ -136,6 +137,7 @@ activityRoutes.post(
         metadata: { what: input.what, channel: input.channel },
       });
     } else {
+      await markClicked({ notificationId: input.notificationId, userId: user.id });
       // Only the learner's own messages, and each one counts once.
       const notification = await prisma.notification.findFirst({
         where: { id: input.notificationId, userId: user.id },

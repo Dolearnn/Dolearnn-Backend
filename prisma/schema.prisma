@@ -252,6 +252,9 @@ model User {
   selfChecks          SelfCheck[]
   nudges              Nudge[]
   handledAlerts       AdminAlert[]
+  messageSends        MessageSend[]
+  broadcasts          Broadcast[]
+  editedAutoMessages  AutoMessage[]
 
   // DoLearnn Admissions
   admProfile           AdmProfile?
@@ -853,6 +856,81 @@ model Nudge {
   @@index([kind, sentAt])
 }
 
+// A message an admin wrote for one student or a group (src/features/messages).
+// audience is the rule, worked out again when it is sent. status is SCHEDULED,
+// SENDING, SENT or CANCELLED.
+model Broadcast {
+  id            String    @id @default(cuid())
+  audience      Json
+  audienceLabel String
+  // in_app, email, whatsapp
+  channels      String[]
+  title         String
+  body          String
+  cta           String
+  // A key of DESTINATIONS: where the button leads.
+  destination   String
+  status        String
+  scheduledAt   DateTime
+  finishedAt    DateTime?
+  createdById   String?
+  createdAt     DateTime  @default(now())
+
+  createdBy User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  sends     MessageSend[]
+
+  @@index([status, scheduledAt])
+}
+
+// One message to one person, automatic ones included, and what came of it.
+// Indexes the schema cannot show (prisma/phase2-messages.sql) allow one admin
+// message per person per day (day is YYYY-MM-DD, Lagos).
+model MessageSend {
+  id             String    @id @default(cuid())
+  broadcastId    String?
+  userId         String?
+  leadId         String?
+  kind           String
+  // What the message is for: PRACTISE, PAY, CLASS... (messages/results.ts)
+  goal           String
+  title          String
+  body           String
+  cta            String
+  link           String
+  day            String
+  notificationId String?
+  emailed        Boolean   @default(false)
+  emailFailed    Boolean   @default(false)
+  whatsappAt     DateTime?
+  sentAt         DateTime  @default(now())
+  openedAt       DateTime?
+  clickedAt      DateTime?
+
+  broadcast Broadcast? @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lead      Lead?      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@unique([broadcastId, userId])
+  @@unique([broadcastId, leadId])
+  @@index([kind, sentAt])
+  @@index([userId, sentAt])
+  @@index([notificationId])
+}
+
+// An automatic message that was switched off or reworded. No row: on, with our
+// own words.
+model AutoMessage {
+  kind        String   @id
+  enabled     Boolean  @default(true)
+  title       String?
+  body        String?
+  cta         String?
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
 // The admin bell, one list for every admin. level is ACT_NOW, TODAY or FYI.
 // An index the schema cannot show (prisma/phase2-notifications.sql) allows one
 // row per key while resolvedAt is empty.
@@ -961,9 +1039,13 @@ model Lead {
   phone           String?
   userType        String?
   submissionCount Int        @default(1)
+  // They asked us to stop emailing them.
+  emailOff        Boolean    @default(false)
   lastSubmittedAt DateTime   @default(now())
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
+
+  messageSends MessageSend[]
 
   @@unique([source, email])
   @@index([source, status, createdAt])

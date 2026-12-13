@@ -153,6 +153,26 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   // Plans and payments. Checkout and class joins write their own product event
   // (src/features/metrics/events.ts); only failures come from here.
   r('PUT', '/admin/metrics/test-accounts', 'TEST_ACCOUNT_CHANGED', C.ADMIN, 'USER', 'Changed a test account', 'change a test account', { explicit: true }),
+  // ---- Messages ----
+  r('POST', '/admin/messages', 'MESSAGE_CREATED', C.ADMIN, 'BROADCAST', 'Sent or scheduled a message', 'send a message', {
+    detail: ({ response }) =>
+      join(str(response?.message?.title), `to ${response?.message?.audienceLabel} (${response?.message?.count})`, response?.message?.scheduledAt ? 'scheduled' : undefined),
+    entity: ({ response }) => str(response?.message?.id),
+  }),
+  r('POST', '/admin/messages/:id/cancel', 'MESSAGE_CANCELLED', C.ADMIN, 'BROADCAST', 'Cancelled a scheduled message', 'cancel a message', {
+    detail: ({ response }) => str(response?.message?.title),
+  }),
+  r('POST', '/admin/messages/:id/people/:sendId/whatsapp', 'MESSAGE_OPENED_IN_WHATSAPP', C.ADMIN, 'BROADCAST', 'Opened a message in WhatsApp', 'open a message in WhatsApp', {
+    detail: ({ response }) => str(response?.person?.name),
+  }),
+  r('PUT', '/admin/messages/auto/:kind', 'AUTO_MESSAGE_CHANGED', C.ADMIN, 'AUTO_MESSAGE', 'Changed an automatic message', 'change an automatic message', {
+    detail: ({ response }) =>
+      join(
+        str(response?.message?.name),
+        response?.message?.enabled === undefined ? undefined : response.message.enabled ? 'turned on' : 'turned off',
+        response?.message?.wording === undefined ? undefined : response.message.wording ? 'new wording' : 'back to our wording',
+      ),
+  }),
   r('POST', '/admin/alerts/:id/handle', 'ADMIN_ALERT_HANDLED', C.ADMIN, 'ADMIN_ALERT', 'Handled an Act-now item', 'handle an Act-now item', {
     detail: ({ response }) => str(response?.alert?.title),
   }),

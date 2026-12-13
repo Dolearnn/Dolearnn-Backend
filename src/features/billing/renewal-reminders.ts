@@ -189,7 +189,15 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
         createdAt: { gte: cycleStart(stage, proUntil) },
       },
     });
-    if (already > 0) continue;
+    // An admin may have changed the title, so the kind is checked as well.
+    const alreadyByKind = await prisma.nudge.count({
+      where: {
+        userId: user.id,
+        kind: { in: STAGE_ORDER.slice(STAGE_ORDER.indexOf(stage)).map((later) => `renewal_${later.toLowerCase()}`) },
+        sentAt: { gte: cycleStart(stage, proUntil) },
+      },
+    });
+    if (already + alreadyByKind > 0) continue;
 
     const lastProduct =
       sub.product ??
@@ -198,12 +206,8 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
     const plan = plans.find((row) => row.product === lastProduct && row.active) ?? plans.find((row) => row.product === PlanProduct.PRO_MONTH);
     const code = PLAN_CODES[plan?.product ?? PlanProduct.PRO_MONTH] ?? 'pro_monthly';
     const path = `/student/plan?plan=${code}`;
-    const message = renewalMessage(stage, {
-      productName: plan?.name ?? 'Pro',
-      price: plan?.price ?? null,
-      graceDays: rules.graceDays,
-      daysLeft: daysBetween(lagosDay(now), lagosDay(proUntil)),
-    });
+    const daysLeft = daysBetween(lagosDay(now), lagosDay(proUntil));
+    const message = renewalMessage(stage, { productName: plan?.name ?? 'Pro', price: plan?.price ?? null, graceDays: rules.graceDays, daysLeft });
     const byEmail = emailsAllowed(user);
     planned.push({ email: user.email, stage, byEmail });
     if (dryRun) continue;
@@ -217,6 +221,11 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
         path,
         email: buildRenewalEmail(user, message, `${frontend}${path}`),
         spacing: false,
+        vars: {
+          plan: plan?.name ?? 'Pro',
+          days: `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`,
+          ...(plan ? { price: `₦${plan.price.toLocaleString('en-NG')}` } : {}),
+        },
       },
       now,
     );

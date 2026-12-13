@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { turnOffRemindersWithLink } from '../reminders/reminders.service';
 import { Router } from 'express';
+import { markClicked } from '../messages/results';
 import { asyncHandler } from '../../lib/http';
 import { rateLimit } from '../../middleware/rate-limit';
 import {
@@ -56,6 +57,17 @@ publicRoutes.post(
     const { userId, code } = turnOffRemindersSchema.parse(req.body);
     await turnOffRemindersWithLink(userId, code);
     res.json({ ok: true });
+  }),
+);
+
+// A message's button was tapped in an email or WhatsApp. No sign-in: the tap
+// counts even if the learner has to log in first.
+publicRoutes.post(
+  '/messages/:id/click',
+  rateLimit({ keyPrefix: 'public-message-click', windowMs: 60 * 1000, max: 30, message: 'Too many requests.' }),
+  asyncHandler(async (req, res) => {
+    await markClicked({ id: z.string().uuid().parse(req.params.id) });
+    res.status(204).send();
   }),
 );
 

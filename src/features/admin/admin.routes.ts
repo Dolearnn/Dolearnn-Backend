@@ -14,6 +14,7 @@ import { studentAdminRoutes } from './students/student-admin.routes';
 import { teacherAdminRoutes } from './teachers/teacher-admin.routes';
 import { metricsAdminRoutes } from '../metrics/metrics.routes';
 import { alertAdminRoutes } from '../alerts/alerts.routes';
+import { messageAdminRoutes } from '../messages/messages.routes';
 import { watchAdminRoutes } from '../watch/watch.routes';
 
 export const adminRoutes = Router();
@@ -24,6 +25,7 @@ adminRoutes.use('/alerts', alertAdminRoutes);
 adminRoutes.use('/audit', auditAdminRoutes);
 adminRoutes.use('/classes', classAdminRoutes);
 adminRoutes.use('/leads', leadAdminRoutes);
+adminRoutes.use('/messages', messageAdminRoutes);
 adminRoutes.use('/metrics', metricsAdminRoutes);
 adminRoutes.use('/payments', paymentAdminRoutes);
 adminRoutes.use('/plans', planAdminRoutes);

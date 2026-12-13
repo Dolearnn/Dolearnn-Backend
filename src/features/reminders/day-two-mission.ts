@@ -131,6 +131,7 @@ export async function sendDayTwoMissions({ now = new Date(), dryRun = false } = 
         body: 'About five minutes. Tap to start.',
         cta: 'Go',
         path: mission.path,
+        vars: { topic: mission.focus },
         email: buildMissionEmail(learner, mission),
       },
       now,

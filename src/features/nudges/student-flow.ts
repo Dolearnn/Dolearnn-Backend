@@ -107,6 +107,7 @@ async function dayZero(now: Date) {
         body: `From your first quiz: ${weak.map((topic) => topic.name).join(', ')}.`,
         cta: 'See them',
         path: '/student/practice',
+        vars: { topics: weak.map((topic) => topic.name).join(', ') },
         email: false,
         spacing: false,
       },
@@ -126,6 +127,7 @@ async function quietNudge(learner: Row, now: Date): Promise<Nudge | null> {
       body: `On ${mission.focus}. About five minutes.`,
       cta: 'Start',
       path: mission.path,
+      vars: { topic: mission.focus },
     };
   }
   if (quiet >= 21 && quiet <= 23 && !(await alreadySent(learner.id, 'last_message', last))) {
@@ -152,6 +154,7 @@ async function proveItNudge(learner: Row): Promise<Nudge | null> {
     body: `You scored ${Math.round(weakest.percent)}% on it in your first quiz. New questions, same topics: see your score move.`,
     cta: 'Retake',
     path: `/student/practice?mission=retake:${first.id}`,
+    vars: { topic: weakest.name, score: String(Math.round(weakest.percent)) },
   };
 }
 
@@ -172,6 +175,7 @@ async function weekNudge(learner: Row, now: Date): Promise<Nudge | null> {
     body: `You practised on ${days} ${days === 1 ? 'day' : 'days'}. Answer 3 quick questions and see this week beside last week.`,
     cta: 'Open my week',
     path: '/student/week',
+    vars: { days: `${days} ${days === 1 ? 'day' : 'days'}` },
   };
 }
 

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { AppError, asyncHandler } from '../../lib/http';
 import { requireAuth } from '../../middleware/auth';
+import { markSeen } from '../messages/results';
 import { updateNotificationReadSchema } from './notification.schemas';
 import {
   listNotifications,
@@ -49,5 +50,14 @@ notificationRoutes.post(
   asyncHandler(async (req, res) => {
     const result = await markAllNotificationsRead(req.user!.id);
     res.json(result);
+  }),
+);
+
+// The learner opened their notifications page (the Messages report's "opened").
+notificationRoutes.post(
+  '/seen',
+  asyncHandler(async (req, res) => {
+    await markSeen(req.user!.id);
+    res.status(204).send();
   }),
 );

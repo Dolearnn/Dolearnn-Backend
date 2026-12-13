@@ -45,6 +45,11 @@ function emailProviderConfigError() {
   return null;
 }
 
+/** Whether email can be sent at all from this server. */
+export function emailReady() {
+  return emailProviderConfigError() === null;
+}
+
 function warnEmailDisabled() {
   if (warnedMissingEmailConfig) return;
   warnedMissingEmailConfig = true;

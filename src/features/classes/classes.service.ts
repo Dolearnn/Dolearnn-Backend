@@ -1,13 +1,14 @@
 import { PlanPurchaseStatus, Prisma, Role } from '@prisma/client';
 import { env } from '../../config/env';
-import { sendEmail } from '../../lib/email';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { getPlan, subscriptionOf } from '../billing/billing.service';
 import { getRules, invalidatePlans } from '../billing/plans';
 import { lagosDay } from '../quiz/quiz.service';
-import { isQuietHour } from '../nudges/nudges';
+import { goalOf, isAutoOn, worded } from '../messages/auto';
+import { deliver, messageEmail } from '../messages/deliver';
+import { emailsAllowed, isQuietHour, type Learner } from '../nudges/nudges';
 import { unsubscribeLink } from '../reminders/reminders.service';
 import {
   CLASS_DEPARTMENTS,
@@ -20,7 +21,7 @@ import {
   type ClassKind,
   type Placement,
 } from './classes.rules';
-import { ProductEvent, messageSent, trackEvent } from '../metrics/events';
+import { ProductEvent, trackEvent } from '../metrics/events';
 
 
 type Actor = { id: string; role: Role; email: string };
@@ -395,7 +396,30 @@ export async function tellWhoMissedLater(now = new Date()) {
   for (const row of rows) await tellWhoMissed(row);
 }
 
+/** One class message to one learner, in the admin's words if they changed them. */
+export async function sendClassMessage(
+  kind: 'class_reminder' | 'missed_class',
+  learner: Learner,
+  message: { title: string; body: string; cta: string; path: string },
+  vars: Record<string, string>,
+  now = new Date(),
+) {
+  const { message: final, edited } = await worded(kind, learner, message, vars);
+  return deliver(
+    learner,
+    {
+      ...final,
+      kind,
+      goal: goalOf(kind),
+      inApp: true,
+      email: emailsAllowed(learner) && (edited ? messageEmail(learner, final) : classEmail(learner, final)),
+    },
+    now,
+  );
+}
+
 async function tellWhoMissed(row: ClassRow) {
+  if (!(await isAutoOn('missed_class'))) return;
   const claimed = await prisma.liveClass.updateMany({ where: { id: row.id, missedSentAt: null }, data: { missedSentAt: new Date() } });
   if (claimed.count === 0) return;
 
@@ -408,19 +432,8 @@ async function tellWhoMissed(row: ClassRow) {
   const path = `/student/classes/${row.id}`;
   const title = `You missed ${row.subjectName}`;
   const body = `Notes and recording are ready${row.topic ? ` for ${row.topic}` : ''}. Watch it before the next class.`;
-  await prisma.notification.createMany({ data: missed.map((learner) => ({ userId: learner.id, role: learner.role, title, body, link: path })) });
-
   for (const learner of missed) {
-    let emailed = false;
-    if (env.REMINDER_EMAILS_ENABLED && !learner.emailRemindersOff) {
-      emailed = await sendEmail(classEmail(learner, { title, body, cta: 'Watch the recording', path }))
-        .then(() => true)
-        .catch((error) => {
-          console.error('Missed-class email failed:', (error as Error).message);
-          return false;
-        });
-    }
-    messageSent({ user: learner, kind: 'missed_class', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: path });
+    await sendClassMessage('missed_class', learner, { title, body, cta: 'Watch the recording', path }, { subject: row.subjectName });
   }
 }
 
