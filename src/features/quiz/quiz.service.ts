@@ -905,18 +905,20 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
 
 /**
  * Saves the answers chosen so far, so a reload, a dead battery or another
- * device never loses work. The whole map is sent each time, which makes a
- * repeated or late request harmless. Nothing is graded here.
+ * device never loses work. The whole map is sent each time and added to what is
+ * already here, so a repeated request, a late one, or a second phone that has
+ * seen fewer answers never removes any. Nothing is graded here.
  */
 export async function saveAnswers(user: QuizUser, attemptId: string, input: SubmitAttemptInput) {
   const attempt = await findOwnAttempt(user.id, attemptId);
   if (attempt.status !== QuizAttemptStatus.IN_PROGRESS) return { saved: false };
 
   const answers = savedAnswersOf({ answers: input.answers, questionIds: attempt.questionIds });
-  const { count } = await prisma.quizAttempt.updateMany({
-    where: { id: attempt.id, userId: user.id, status: QuizAttemptStatus.IN_PROGRESS },
-    data: { answers },
-  });
+  const count = await prisma.$executeRaw(Prisma.sql`
+    UPDATE "QuizAttempt"
+    SET "answers" = (CASE WHEN jsonb_typeof("answers") = 'object' THEN "answers" ELSE '{}'::jsonb END)
+      || ${JSON.stringify(answers)}::jsonb
+    WHERE "id" = ${attempt.id} AND "userId" = ${user.id} AND "status" = 'IN_PROGRESS'`);
   return { saved: count > 0 };
 }
 
@@ -1016,9 +1018,11 @@ export async function submitAttempt(
     return incompleteAttemptView(attempt);
   }
 
-  if (attempt.status === QuizAttemptStatus.EXPIRED) {
-    throw new AppError(410, 'This quiz attempt has expired. Please start a new one.');
-  }
+  // An attempt set aside as expired is still taken: the learner may have
+  // finished it with no network and only now got back online.
+  const open = { in: [QuizAttemptStatus.IN_PROGRESS, QuizAttemptStatus.EXPIRED] };
+  // Answers saved earlier count too, should this device be missing some.
+  const given = { ...savedAnswersOf(attempt), ...input.answers };
 
   const questions = await prisma.question.findMany({
     where: { id: { in: attempt.questionIds } },
@@ -1041,7 +1045,7 @@ export async function submitAttempt(
   let correctCount = 0;
 
   for (const question of questions) {
-    const chosen = input.answers[question.id];
+    const chosen = given[question.id];
     if (chosen !== undefined) answers[question.id] = chosen;
 
     const isCorrect = chosen === question.correctOptionId;
@@ -1069,7 +1073,7 @@ export async function submitAttempt(
     const inArena = (await prisma.arenaEntry.count({ where: { attemptId: attempt.id } })) > 0;
     if (!inArena) {
       await prisma.quizAttempt.updateMany({
-        where: { id: attempt.id, userId: user.id, status: QuizAttemptStatus.IN_PROGRESS },
+        where: { id: attempt.id, userId: user.id, status: open },
         data: { status: QuizAttemptStatus.INCOMPLETE, submittedAt, answers },
       });
       const saved = await findOwnAttempt(user.id, attempt.id);
@@ -1087,13 +1091,13 @@ export async function submitAttempt(
   const learnerId = attempt.studentId ?? user.id;
 
   const claimed = await prisma.$transaction(async (tx) => {
-    // Only one request can move the attempt out of IN_PROGRESS, so a double
+    // Only one request can move the attempt to SUBMITTED, so a double
     // tap or a retry can never count the same quiz twice.
     const update = await tx.quizAttempt.updateMany({
       where: {
         id: attempt.id,
         userId: user.id,
-        status: QuizAttemptStatus.IN_PROGRESS,
+        status: open,
       },
       data: {
         status: QuizAttemptStatus.SUBMITTED,

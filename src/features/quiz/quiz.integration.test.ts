@@ -317,6 +317,30 @@ describe('quiz integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_U
     assert.notEqual(fresh.attempt.id, started.attempt.id);
   });
 
+  test('no answer is lost: late saves, a second phone, and a paper handed in after it expired', async () => {
+    const user = await makeUser('STUDENT');
+    const { attempt, questions } = await startAttempt(user, { subjectId: ids.subject, examId: ids.jamb, count: 10, mode: 'PRACTICE' });
+    const right = allRight(questions);
+    const [a, b, ...rest] = questions.map((question) => question.id);
+    await saveAnswers(user, attempt.id, { answers: { [a]: right[a], [b]: right[b] } });
+    // A request that was held up, or a phone that has seen only one answer.
+    await saveAnswers(user, attempt.id, { answers: { [a]: right[a] } });
+    const reloaded = await getAttempt(user, attempt.id);
+    assert.ok('savedAnswers' in reloaded);
+    assert.deepEqual(reloaded.savedAnswers, { [a]: right[a], [b]: right[b] });
+
+    await prisma.quizAttempt.update({ where: { id: attempt.id }, data: { status: 'EXPIRED' } });
+    const others = Object.fromEntries(rest.map((id) => [id, right[id]]));
+    const [first, second] = await Promise.all([
+      submitAttempt(user, attempt.id, { answers: others }),
+      submitAttempt(user, attempt.id, { answers: others }),
+    ]);
+    assert.ok('result' in first && 'result' in second);
+    assert.equal(first.result.correctCount, questions.length);
+    const stats = await prisma.userTopicStat.aggregate({ where: { userId: user.id }, _sum: { attempted: true } });
+    assert.equal(stats._sum.attempted, questions.length, 'counted once');
+  });
+
   test('the day-2 mission goes once, to yesterday\'s sign-ups who have not practised today', async () => {
     const now = new Date(`${lagosDay(new Date())}T18:10:00+01:00`);
     const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
