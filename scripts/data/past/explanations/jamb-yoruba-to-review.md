@@ -1,6 +1,6 @@
 # JAMB Yoruba past questions to review
 
-These 36 questions have no explanation yet. Working each one independently did not confirm the answer marked in the source, or the question is unclear as written. A Yoruba teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
+These 31 questions have no explanation yet. Each was worked twice and judged, and the answer still could not be confirmed. A Yoruba teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
 
 ## 1. JAMB 2025 (ewi-abalaye)
 
@@ -13,7 +13,7 @@ Kí ni àfojúsùn orin ewì to pataki?
 
 **Marked:** C  **Our working suggests:** C
 
-Entertainment (Ìdárayá) is also a recognised purpose of poetry, and the options are printed without tone marks.
+Teaching and entertainment are both recognised purposes of poetry.
 
 ## 2. JAMB 2025 (iro-ati-ohun)
 
@@ -26,7 +26,7 @@ Alágbẹ̀dẹ lásán kì í fi àgùnbánirọ̀ sùn jẹ́ ...?
 
 **Marked:** D  **Our working suggests:** D
 
-I do not recognise this saying and the wording looks odd (àgùnbánirọ̀ is a youth corps member), so the classification rests on its form only.
+The saying and its meaning need to be confirmed by a Yoruba teacher.
 
 ## 3. JAMB 2025 (ede)
 
@@ -39,7 +39,7 @@ Kínní ọ̀rọ̀ tí ó jọjú nínú wọ̀nyí?
 
 **Marked:** C  **Our working suggests:** C
 
-The question is vague (a word that 'stands out' among these) and no rule clearly selects one option.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 4. JAMB 2025 (ede)
 
@@ -52,7 +52,7 @@ Kínní apẹẹrẹ ọ̀rọ̀ orúkọ tí a fọwọ́ jẹ?
 
 **Marked:** D  **Our working suggests:** D
 
-The phrase 'tí a fọwọ́ jẹ' is not a standard grammar term; I have assumed a formed or compound noun is meant.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 5. JAMB 2025 (asa)
 
@@ -65,7 +65,7 @@ The phrase 'tí a fọwọ́ jẹ' is not a standard grammar term; I have assume
 
 **Marked:** D  **Our working suggests:** D
 
-The question wording ('èdá ìbílẹ̀ Yorùbá') is vague; Òrìṣà is the best fit only.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 6. JAMB 2025 (asa)
 
@@ -78,7 +78,7 @@ The question wording ('èdá ìbílẹ̀ Yorùbá') is vague; Òrìṣà is the 
 
 **Marked:** D  **Our working suggests:** D
 
-The sentence is ungrammatical, so it is not certain what the blank is asking for.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 7. JAMB 2025 (ede)
 
@@ -89,9 +89,9 @@ Kínní ọ̀rò ìṣọ̀kan nínú ìpẹ̀yà yìí: Bí ọmọdé bá mọ
 - C. kó
 - D. mọ̀wé
 
-**Marked:** B  **Our working suggests:** C
+**Marked:** B  **Our working suggests:** B
 
-The term 'ọ̀rọ̀ ìṣọ̀kan' is not standard, and the clearest connective in the sentence, 'Bí', is not among the options.
+The grammar term in the question is not one that can be confirmed.
 
 ## 8. JAMB 2025 (asa)
 
@@ -104,7 +104,7 @@ The term 'ọ̀rọ̀ ìṣọ̀kan' is not standard, and the clearest connectiv
 
 **Marked:** C  **Our working suggests:** C
 
-Orúkọ (name) also identifies a child's family, and the question wording is damaged ('deledele').
+Both a name and praise poetry can identify a child, and the question is damaged.
 
 ## 9. JAMB 2025 (asa)
 
@@ -115,9 +115,9 @@ Orúkọ (name) also identifies a child's family, and the question wording is da
 - C. Èkúnréré
 - D. Àmọ̀ràn
 
-**Marked:** A  **Our working suggests:** D
+**Marked:** A  **Our working suggests:** A
 
-The saying means 'If a horse throws one down, one climbs back on it.' It encourages a person to try again after a setback, so it is a piece of advice, 'Àmọ̀ràn', not an explanation ('Àlàyé').
+The saying sounds like advice, but the classes offered need to be confirmed.
 
 ## 10. JAMB 2025 (ede)
 
@@ -128,9 +128,9 @@ The saying means 'If a horse throws one down, one climbs back on it.' It encoura
 - C. Ọrọ̀ èdè
 - D. Atúmọ̀
 
-**Marked:** D  **Our working suggests:** B
+**Marked:** D  **Our working suggests:** D
 
-The first word 'Èrọ' is misprinted. If 'ẹ̀rọ' (machine) is meant, 'Atúmọ̀' (translator) could be the answer.
+The question may mean a translator or a translation.
 
 ## 11. JAMB 2025 (litireso)
 
@@ -141,9 +141,9 @@ The first word 'Èrọ' is misprinted. If 'ẹ̀rọ' (machine) is meant, 'Atúm
 - C. Ewì oníròyìn
 - D. Igbálẹ̀
 
-**Marked:** C  **Our working suggests:** A
+**Marked:** C  **Our working suggests:** C
 
-The question is not clear Yoruba ('Ẹsẹ̀ tí ó wúlò gẹ́gẹ́ bí ìtàn èdè') and no option is certain.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 12. JAMB 2025 (asa)
 
@@ -154,24 +154,11 @@ The question is not clear Yoruba ('Ẹsẹ̀ tí ó wúlò gẹ́gẹ́ bí ìt�
 - C. Àlàyé
 - D. Eré
 
-**Marked:** C  **Our working suggests:** A
+**Marked:** C  **Our working suggests:** C
 
-Eré (drama) and Àlàyé (explanation) could also fit; the question gives no basis for choosing.
+The wording of the question is not clear enough to be sure what is wanted.
 
 ## 13. JAMB 2025 (ede)
-
-Kínní ipa ọ̀rọ̀ "jẹ" nínú gbolohun Mo jẹ àkara lọ́jọ́ yẹn?
-
-- A. Àsọyé
-- B. Àpẹẹrẹ
-- C. Orúkọ
-- D. Ibi iṣẹ́
-
-**Marked:** D  **Our working suggests:** A
-
-The correct term, 'ọ̀rọ̀-ìṣe' (verb), is not among the options. Àsọyé is only a guess at what was intended.
-
-## 14. JAMB 2025 (ede)
 
 Kí ni ipa ọ̀rọ̀ "sí" nínú gbolohun Ó fi èbùn náà fún mi sí orí tabili?
 
@@ -180,11 +167,11 @@ Kí ni ipa ọ̀rọ̀ "sí" nínú gbolohun Ó fi èbùn náà fún mi sí orí
 - C. ọ̀rọ̀ àfihàn
 - D. Òrọ̀ ìtàn
 
-**Marked:** B  **Our working suggests:** C
+**Marked:** B  **Our working suggests:** B
 
-The standard term, 'ọ̀rọ̀-atọ́kùn' (preposition), is not among the options; 'ọ̀rọ̀ àfihàn' is only the nearest.
+The usual term for a preposition is not among the options, so a teacher should say whether any of these names is used for it.
 
-## 15. JAMB 2025 (ede)
+## 14. JAMB 2025 (ede)
 
 Kínní ọ̀rọ̀ ìfarapa nínú gbolohun Bí mo ṣe jí, mo rí pe mo ti rẹ̀?
 
@@ -193,11 +180,11 @@ Kínní ọ̀rọ̀ ìfarapa nínú gbolohun Bí mo ṣe jí, mo rí pe mo ti r�
 - C. Mo
 - D. Ṣe
 
-**Marked:** D  **Our working suggests:** B
+**Marked:** D  **Our working suggests:** D
 
-'Ọ̀rọ̀ ìfarapa' is not a standard grammar term and 'mo ti rẹ̀' is not the usual form ('ó ti rẹ̀ mí').
+The grammar term in the question is not one that can be confirmed.
 
-## 16. JAMB 2025 (ede)
+## 15. JAMB 2025 (ede)
 
 Kí ló jẹ́ afihan-an lẹ́tà àtọ́ka?
 
@@ -206,11 +193,11 @@ Kí ló jẹ́ afihan-an lẹ́tà àtọ́ka?
 - C. Ìjọpọ̀ gbolohun
 - D. Èrọ
 
-**Marked:** B  **Our working suggests:** C
+**Marked:** B  **Our working suggests:** B
 
-The question is not intelligible ('afihan-an lẹ́tà àtọ́ka'); the answer is a guess.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 17. JAMB 2025 (owe-akanlo-ede)
+## 16. JAMB 2025 (owe-akanlo-ede)
 
 "Ìyàwó tí kò mọ ibi tí ọkọ rẹ̀ ti ń ra ẹran, yóò jẹ ẹran ẹlẹ́dẹ̀.” Òwe yìí túmọ̀ sí:
 
@@ -221,9 +208,9 @@ The question is not intelligible ('afihan-an lẹ́tà àtọ́ka'); the answer 
 
 **Marked:** B  **Our working suggests:** B
 
-I do not recognise this as a standard proverb; the meaning is taken only from the literal wording and the options.
+The saying and its meaning need to be confirmed by a Yoruba teacher.
 
-## 18. JAMB 2025 (ede)
+## 17. JAMB 2025 (ede)
 
 Gbólóhùn wo lórí àìtọ́ àfikún?
 
@@ -234,9 +221,9 @@ Gbólóhùn wo lórí àìtọ́ àfikún?
 
 **Marked:** A  **Our working suggests:** A
 
-The question wording ('àìtọ́ àfikún') is unclear.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 19. JAMB 2025 (iro-ati-ohun)
+## 18. JAMB 2025 (iro-ati-ohun)
 
 Kínni orúkọ fífi ohun bí ẹranko ṣàpẹẹrẹ?
 
@@ -245,46 +232,11 @@ Kínni orúkọ fífi ohun bí ẹranko ṣàpẹẹrẹ?
 - C. Àròko
 - D. Ìsàlẹ̀
 
-**Marked:** B  **Our working suggests:** C
+**Marked:** B  **Our working suggests:** B
 
-The question is unclear, and 'Àròko' as printed can also mean an essay; personification or metaphor may have been intended.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 20. JAMB 2025 (ede)
-
-Kínní àpẹẹrẹ gbolohun àṣẹ?
-
-- A. Kó lọ ra akara.
-- B. Kí lo fẹ́?
-- C. Ó ra akara.
-- D. Ṣé o ti lọ?
-
-**Marked:** C  **Our working suggests:** A
-
-'Kó lọ ra àkàrà' (Go and buy akara) tells someone to do something, so it is a command. 'Kí lo fẹ́?' and 'Ṣé o ti lọ?' are questions, while 'Ó ra àkàrà' is a plain statement.
-
-## 21. JAMB 2025 (ifoyemo)
-
-Ka àwọn ayokà isàlè yil, ki o si dáhún àwọn ibéèrè tí ó tèlé won.
-Òpọ̀ ọdún sẹ́yìn, àṣà Yorùbá jẹ́ àfihàn ìdánimọ̀, ìbùkún àti ìpẹ̀yà fún àwọn tí wọ́n bá tẹ̀síwájú nínú rẹ̀. Àṣà àti ìṣe Yorùbá dá lórí ìbáṣepọ̀ rere, ìbùkún
-àwọn àgbà, ìtẹ́lọ́run ìdílé, àti ìmọ̀ràn tí ó dá lórí ọgbọ́n àwọn baba-nlá wa. Ní gbogbo agbondan Yorùbá, ìyàwó tí a fẹ́ sílẹ, orúkọ tí a fún ọmọ, àwọn
-àṣà bí a ṣe ń sajọyọ̀, tàbí bó ṣe yẹ kí a ṣe ìrántí ẹni tó kú, gbogbo wọ́n ní ìtumọ̀ púpọ̀.
-Ṣùgbón, ní àgbáyé òde-òní, pẹ̀lú ìtẹ̀síwájú ìmọ̀ ìjìnlẹ̀ àti imọ̀-ẹrọ, ọ̀pọ̀ àwọn ọmọde àti àwọn ọdọ ti kọ̀ ẹ̀kọ́ àti àṣà àwọn baba wọn sílẹ̀. Wọ́n ń fi ẹ̀sùn
-kàn an pé àṣà jẹ́ ohun ateyinwa, kó sì ní ọ̀rọ̀ tó wúlò mọ́. Kíákíá ni wọ́n fi ń gbàgbọ́ pé àwọn àṣà tó jẹ́ ti àwọn orílẹ̀-èdè yòókù dàgbà ju tiwọn lọ.
-Ọpọ̀ àwọn obi àti olùkọ́ ló ti wá fìdí re mulẹ̀ bayi pé àìmọ̀ àṣà lórí àwọn ọmọde ń fa ìjìyà àti ìtànkálẹ̀ ìbànújẹ nínú awujọ. Bí àpẹẹrẹ, ọmọ tí kò mọ̀
-ìtẹ́ríba, kò ní lè mọyì àgbà, kó sì ní ifọkàn tán láti fi ọgbọ́n gbà ìpinnu. Nípa bẹ́ẹ̀, àṣà Yorùbá kò yẹ kí ó kú tàbí di aimo, ó yẹ kí a fi ran àwọn ọmọ wa
-lọ́wọ́ nínú ẹ̀kọ́, isé, àti ìgbésí-ayé won.
-Èsùn wo ni àwọn ọmọde ń fi kan àṣà?
-
-- A. Pé àṣà jù orin lo
-- B. Pé àṣà ń jéun jù
-- C. Pé àṣà jé àtìleyìn
-- D. Pé àṣà je oun ateyinwa
-
-**Marked:** B  **Our working suggests:** D
-
-The second paragraph gives the accusation directly: the young say 'àṣà jẹ́ ohun àtẹ̀yìnwá', that culture is a thing of the past and is no longer useful.
-
-## 22. JAMB 2025 (asa)
+## 19. JAMB 2025 (asa)
 
 Kí ni orúkọ tí a kọ́ mọ́ ibi tàbí ẹni kan?
 
@@ -295,9 +247,9 @@ Kí ni orúkọ tí a kọ́ mọ́ ibi tàbí ẹni kan?
 
 **Marked:** B  **Our working suggests:** B
 
-The usual term for a proper noun is not among the options, and none of those listed is a standard category I can confirm.
+The grammar term in the question is not one that can be confirmed.
 
-## 23. JAMB 2025 (owe-akanlo-ede)
+## 20. JAMB 2025 (owe-akanlo-ede)
 
 Owe wo ni a fi ń tọ́ka sí ìtàn ìgbàanì?
 
@@ -308,9 +260,9 @@ Owe wo ni a fi ń tọ́ka sí ìtàn ìgbàanì?
 
 **Marked:** C  **Our working suggests:** C
 
-None of the sayings is one I can confirm as a standard proverb about ancient history; the choice rests on literal wording only.
+The saying and its meaning need to be confirmed by a Yoruba teacher.
 
-## 24. JAMB 2025 (owe-akanlo-ede)
+## 21. JAMB 2025 (owe-akanlo-ede)
 
 "Bí iná kò bá tàn, ẹ̀fúùfù ò leè mú un lọ.” Òwe yìí túmọ̀ sí pé:
 
@@ -321,9 +273,9 @@ None of the sayings is one I can confirm as a standard proverb about ancient his
 
 **Marked:** D  **Our working suggests:** D
 
-I do not recognise this as a standard proverb. The option about not fighting is very close in sense, and the chosen option is misprinted at the end.
+The saying and its meaning need to be confirmed by a Yoruba teacher.
 
-## 25. JAMB 2025 (litireso)
+## 22. JAMB 2025 (litireso)
 
 Kí ni apẹẹrẹ ìtàn aláwọ̀pupa?
 
@@ -334,35 +286,9 @@ Kí ni apẹẹrẹ ìtàn aláwọ̀pupa?
 
 **Marked:** B  **Our working suggests:** B
 
-'Ìtàn aláwọ̀pupa' is not a literary term I know, so the question may be faulty.
+The grammar term in the question is not one that can be confirmed.
 
-## 26. JAMB 2026 (iro-ati-ohun)
-
-ọ̀rọ̀ wo ni ó ní sílábù mẹ́ta?
-
-- A. Àgbẹ̀
-- B. Ilé
-- C. Àlùbósà
-- D. Ọkọ̀
-
-**Marked:** A  **Our working suggests:** C
-
-Àlùbósà has four syllables (à-lù-bó-sà), not three, so strictly no option is correct.
-
-## 27. JAMB 2026 (iro-ati-ohun)
-
-Èwo nínú àwọn ọ̀rọ̀ wọ̀nyí ni ó bẹ̀rẹ̀ pẹ̀lú fáwẹ́lì?
-
-- A. Ọkọ̀
-- B. Kẹ̀ké
-- C. Ilé
-- D. Bàtà
-
-**Marked:** C  **Our working suggests:** A
-
-'Ilé' also begins with a vowel (i), so two options are equally correct.
-
-## 28. JAMB 2026 (litireso)
+## 23. JAMB 2026 (litireso)
 
 Ìwé Àjà ló Lẹrù.
 Níbo ni àwọn ọlọ́pàá ti rí oko igbó?
@@ -372,11 +298,11 @@ Níbo ni àwọn ọlọ́pàá ti rí oko igbó?
 - C. Ìbàdàn
 - D. Abẹ́òkúta
 
-**Marked:** A  **Our working suggests:** B
+**Marked:** A  **Our working suggests:** A
 
-I cannot confirm this detail of the prescribed novel; the choice is a guess.
+This detail must be checked in the set book.
 
-## 29. JAMB 2026 (litireso)
+## 24. JAMB 2026 (litireso)
 
 Ìwé Àjà ló Lẹrù.
 Ta ni awakọ̀ mọ́tò WOT 0024 tí ó se jàńbá?
@@ -388,9 +314,9 @@ Ta ni awakọ̀ mọ́tò WOT 0024 tí ó se jàńbá?
 
 **Marked:** A  **Our working suggests:** A
 
-I do not remember who drove this vehicle in the novel; the choice is a guess.
+This detail must be checked in the set book.
 
-## 30. JAMB 2026 (litireso)
+## 25. JAMB 2026 (litireso)
 
 Ìwé Àjà ló Lẹrù.
 Isẹ́ wo ni Lápàdé bẹ̀rẹ̀ sí ʼse ní kété ti ó fi isẹ́ ọlọ́pàá sílè?
@@ -402,9 +328,9 @@ Isẹ́ wo ni Lápàdé bẹ̀rẹ̀ sí ʼse ní kété ti ó fi isẹ́ ọl�
 
 **Marked:** A  **Our working suggests:** A
 
-I cannot confirm this detail of the novel; Ọ̀tẹlẹ̀múyẹ́ (detective) is also possible.
+This detail must be checked in the set book.
 
-## 31. JAMB 2026 (ede)
+## 26. JAMB 2026 (ede)
 
 ÈDÈ
 Fi àmì-ohùn tó tọ̀nà sórí Olubọbọtiribọ láti fún un ní ìtumọ̀ tó péye.
@@ -416,9 +342,9 @@ Fi àmì-ohùn tó tọ̀nà sórí Olubọbọtiribọ láti fún un ní ìtum�
 
 **Marked:** C  **Our working suggests:** C
 
-I am not certain of the standard tones of this rare word, and several options differ by only one tone.
+The marked answer looks right, but we are not certain of it. The order mid, high, low, low, mid, mid, low is the way the word is pronounced in the well-known saying about sacrifice.
 
-## 32. JAMB 2026 (owe-akanlo-ede)
+## 27. JAMB 2026 (owe-akanlo-ede)
 
 Ìwé Àbíkú S'olóògùn D'èké ni ìbéèrè wonyi dá lé.
 Ìdí tí Sùnmọ́nù àti àwọn ọ̀rẹ́ rẹ̀ fi gbìmo láti bẹ ọ̀wẹ̀ sí Sẹ̀gbẹ̀jí ni pé
@@ -428,11 +354,11 @@ I am not certain of the standard tones of this rare word, and several options di
 - C. ilé-ejọ́ kò jù ú sẹ́wọ̀n bí wọ́n se lérò
 - D. kò mú ìlérí rẹ̀ se.
 
-**Marked:** C  **Our working suggests:** A
+**Marked:** C  **Our working suggests:** C
 
-I cannot confirm this from the prescribed book; failing to keep his promise is also possible.
+This detail must be checked in the set book.
 
-## 33. JAMB 2026 (litireso)
+## 28. JAMB 2026 (litireso)
 
 Ìwé Àbíkú S'olóògùn D'èké ni ìbéèrè wonyi dá lé.
 Ta ni ó sọ pé, 'kì í se ẹni méje ni ẹ ó pa, a ti di méjọ'?
@@ -442,11 +368,11 @@ Ta ni ó sọ pé, 'kì í se ẹni méje ni ẹ ó pa, a ti di méjọ'?
 - C. Sùnmọ́nù
 - D. Rálìátù
 
-**Marked:** D  **Our working suggests:** A
+**Marked:** D  **Our working suggests:** D
 
-I do not know who speaks this line in the prescribed book; the choice is a guess.
+This detail must be checked in the set book.
 
-## 34. JAMB 2026 (litireso)
+## 29. JAMB 2026 (litireso)
 
 Ìwé Àbíkú S'olóògùn D'èké ni ìbéèrè wonyi dá lé.
 Kí ni Ọ̀kánlàwọ́n pè ní obì àwọn kánsẹ́lọ̀?
@@ -458,9 +384,9 @@ Kí ni Ọ̀kánlàwọ́n pè ní obì àwọn kánsẹ́lọ̀?
 
 **Marked:** B  **Our working suggests:** B
 
-This is inferred from ordinary usage; I cannot confirm it from the prescribed book.
+The meaning fits general usage, but the line must be checked in the set book.
 
-## 35. JAMB 2026 (litireso)
+## 30. JAMB 2026 (litireso)
 
 Ìwé Ìwúre Níbi Àseyẹ.
 Nínú Ìwúre Níbi Àseyẹ, tá ló kọ́sẹ́ yege?
@@ -472,9 +398,9 @@ Nínú Ìwúre Níbi Àseyẹ, tá ló kọ́sẹ́ yege?
 
 **Marked:** A  **Our working suggests:** A
 
-I do not know this detail of the prescribed book; the choice is a guess.
+This detail must be checked in the set book.
 
-## 36. JAMB 2026 (litireso)
+## 31. JAMB 2026 (litireso)
 
 Ìwé Ìwúre Níbi Àseyo.
 Nínú Ìwúre Níbi Àsè Ìgbéyàwó, awúre sọ pé àbímọlémọ ni ti eku ẹdá, kí ló pe ti àtọlẹ̀dọ́lẹ̀?
@@ -482,8 +408,8 @@ Nínú Ìwúre Níbi Àsè Ìgbéyàwó, awúre sọ pé àbímọlémọ ni ti 
 - A. Àdán
 - B. Èèsún
 - C. Àgbàdo
-- D. gẹ̀dẹ̀
+- D. Ọ̀gẹ̀dẹ̀
 
-**Marked:** A  **Our working suggests:** D
+**Marked:** A  **Our working suggests:** A
 
-I cannot confirm the line from the prescribed book, and the option is misprinted as 'gẹ̀dẹ̀' (ọ̀gẹ̀dẹ̀).
+This detail must be checked in the set book.

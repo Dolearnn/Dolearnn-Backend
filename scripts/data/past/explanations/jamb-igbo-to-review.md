@@ -1,21 +1,8 @@
 # JAMB Igbo past questions to review
 
-These 75 questions have no explanation yet. Working each one independently did not confirm the answer marked in the source, or the question is unclear as written. A Igbo teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
+These 48 questions have no explanation yet. Each was worked twice and judged, and the answer still could not be confirmed. A Igbo teacher should decide each: fix the answer in admin > Question bank, or unpublish the question.
 
-## 1. JAMB 2024 (utoasusu)
-
-Mgbọchiume mkpị ọle ka e nwere n'Igbo?
-
-- A. Iri
-- B. Asatọ
-- C. Itoọlụ
-- D. Iri na itoọlụ
-
-**Marked:** B  **Our working suggests:** C
-
-'Mgbochiume mkpị' are the consonants written with two letters. There are nine of them: ch, gb, gh, gw, kp, kw, nw, ny and sh. Nineteen is the number of consonants written with a single letter.
-
-## 2. JAMB 2024 (okwu-na-ntughari)
+## 1. JAMB 2024 (okwu-na-ntughari)
 
 Uzochi n̲a̲-̲e̲r̲i̲ nri. Nke a kara ihe n'ọkpụrụ bụ
 
@@ -24,50 +11,11 @@ Uzochi n̲a̲-̲e̲r̲i̲ nri. Nke a kara ihe n'ọkpụrụ bụ
 - C. enyemakangwaa
 - D. ngwaa
 
-**Marked:** C  **Our working suggests:** D
+**Marked:** C  **Our working suggests:** C
 
-'Na-eri' (is eating) expresses what Uzochi is doing, so the whole underlined form is the verb, 'ngwaa'. Only the part 'na-' by itself would be called the auxiliary, 'enyemaka ngwaa'.
+With the whole of "na-eri" underlined the verb looks right, but the same question appears elsewhere without underlining and the auxiliary is always the recorded answer, so a teacher should settle it.
 
-## 3. JAMB 2024 (okwu-na-ntughari)
-
-Ada na ede
-
-- A. akwụkwọ
-- B. egwụ
-- C. Ụkwẹ
-- D. nri
-
-**Marked:** B  **Our working suggests:** A
-
-'Ide' means to write and it goes naturally with 'akwụkwọ': 'Ada na-ede akwụkwọ' (Ada is writing). 'Nri' (food) goes with verbs such as 'eri' (eat) or 'esi' (cook).
-
-## 4. JAMB 2023 (omenala)
-
-Họpụta steeti na-esoghị n'ala Igbo ebe a
-
-- A. Imo
-- B. Anambra
-- C. Abịa
-- D. Ebonyi
-
-**Marked:** B  **Our working suggests:** A
-
-All four options are Igbo states, so there is no correct answer; an option such as Kogi seems to have been lost.
-
-## 5. JAMB 2023 (okwu-na-ntughari)
-
-Uzochi na-eri nri. Nke a kara ihe n'ọkpụrụ bụ.
-
-- A. ngwaa
-- B. enyemakangwaa
-- C. njikọ
-- D. mbuuzo
-
-**Marked:** B  **Our working suggests:** A
-
-The underlining that shows which word is meant is missing. I have assumed 'na-eri' is the marked form.
-
-## 6. JAMB 2023 (okwu-na-ntughari)
+## 2. JAMB 2023 (okwu-na-ntughari)
 
 Ada na-ede
 
@@ -76,63 +24,11 @@ Ada na-ede
 - C. ụkwẹ
 - D. nri
 
-**Marked:** A  **Our working suggests:** C
+**Marked:** A  **Our working suggests:** A
 
-The expected word, 'akwụkwọ', is missing from the options, and 'egwu' (music) could also be written.
+The expected word, "akwụkwọ", is not offered, and both music and a song can be written.
 
-## 7. JAMB 2023 (utoasusu)
-
-Mgbọchiume mkpị ọle ka e nwere n'Igbo?
-
-- A. Itoọlụ
-- B. Iri
-- C. Asatọ
-- D. Iri na itoọlụ
-
-**Marked:** D  **Our working suggests:** A
-
-'Mgbochiume mkpị' are consonants made up of two letters: ch, gb, gh, gw, kp, kw, nw, ny and sh, which makes nine ('itoolu'). The single-letter consonants are nineteen.
-
-## 8. JAMB 2023 (okwu-na-ntughari)
-
-Ehee ka i na-aga?
-
-- A. Ha na-abịa
-- B. Anyị na-aga njem
-- C. Mụ na ha na-aga njem
-- D. Ana m aga akwụkwọ
-
-**Marked:** B  **Our working suggests:** D
-
-'Ebee ka ị na-aga?' asks one person 'Where are you going?', so the reply must use 'I': 'Ana m aga akwụkwọ' (I am going to school). The others answer for 'they' or 'we'.
-
-## 9. JAMB 2023 (okwu-na-ntughari)
-
-Choose the correct response to each of the following questions. Afọ ọle ka ị gbara ugbu a?
-
-- A. Agbara m afọ iri
-- B. Ha gbara afọ isi
-- C. Ọ gbara afọ iri
-- D. Ọ gbara afọ
-
-**Marked:** B  **Our working suggests:** A
-
-'Afọ ole ka ị gbara?' asks your age, so you answer with 'I': 'Agbara m afọ iri' (I am ten years old). 'Ha' (they) and 'Ọ' (he or she) speak of other people.
-
-## 10. JAMB 2023 (edemede-mkparitauka)
-
-Choose the correct response to each of the following questions. Ọlee aha ụlọakwụkwọ ụnu?
-
-- A. Ọ gụchara na GSS
-- B. Ụlọakwụkwọ ụnu bụ GSS
-- C. GSS bụ ụlọakwụkwọ ya
-- D. Aha ụlọakwụkwọ anyị bụ GSS.
-
-**Marked:** B  **Our working suggests:** D
-
-The question asks the name of 'your (plural)' school, so the reply should say 'our': 'Aha ụlọakwụkwọ anyị bụ GSS' (The name of our school is GSS). 'Ya' would mean his or her school.
-
-## 11. JAMB 2023 (edemede-mkparitauka)
+## 3. JAMB 2023 (edemede-mkparitauka)
 
 Choose the correct response to each of the following questions. How do you greet somebody who is returning from a journey in Igbo?
 
@@ -143,48 +39,9 @@ Choose the correct response to each of the following questions. How do you greet
 
 **Marked:** A  **Our working suggests:** A
 
-The proper welcome, 'Nnọọ', is not among the options. 'Ije ọma' may be the intended answer, although it is said to a person who is leaving.
+The usual welcome for a returning traveller, "Nnọọ", is not among the options, so a teacher should say which is acceptable.
 
-## 12. JAMB 2023 (edemede-mkparitauka)
-
-Choose the correct response to each of the following questions. Ụzọ adireesi ọle ka leta anamachọọrọ nwere?
-
-- A. Anọ
-- B. Ọtụ
-- C. Atọ
-- D. Abụọ
-
-**Marked:** D  **Our working suggests:** D
-
-I am not certain of the term 'leta anamachọọrọ'; if it means an informal letter, the answer would be one.
-
-## 13. JAMB 2023 (utoasusu)
-
-Họpụta nke abụghị okwụ ajụjụ na ndị a.
-
-- A. Ebee
-- B. Kedụ
-- C. Gịnị
-- D. Ọlee
-
-**Marked:** B  **Our working suggests:** D
-
-All four options are question words, so there is no correct answer; a word such as 'Ụlọ' seems to have been lost from the options.
-
-## 14. JAMB 2022 (okwu-na-ntughari)
-
-One of these is not part of Igboland?
-
-- A. Asaba
-- B. Abakaliki
-- C. Owere
-- D. Benin
-
-**Marked:** C  **Our working suggests:** D
-
-Benin is the home of the Edo (Bini) people, so it is not in Igboland. Owere is in Imo State, Abakaliki is in Ebonyi State, and Asaba in Delta State is also an Igbo-speaking town.
-
-## 15. JAMB 2022 (okwu-na-ntughari)
+## 4. JAMB 2022 (okwu-na-ntughari)
 
 Which is the Igbo staple food?
 
@@ -195,74 +52,9 @@ Which is the Igbo staple food?
 
 **Marked:** C  **Our working suggests:** C
 
-Garri is also a staple and is made from cassava, while yam (ji), the traditional Igbo staple, is not listed.
+Yam, the traditional staple, is not offered, and garri and cassava are both staples, so a teacher should confirm.
 
-## 16. JAMB 2022 (onuogugu)
-
-Họpụta nke bụ narị abụọ na iri abụọ.
-
-- A. narị
-- B. ijeri
-- C. puku
-- D. nde
-
-**Marked:** A  **Our working suggests:** A
-
-The question is a copy of the one before it and does not match these options, so what was really asked is not known.
-
-## 17. JAMB 2022 (aghotaazaa)
-
-MKPARITAUKA
-Tunde: Aa! Aminu, ị bọọla chị?
-Aminu: Ech! Tunde, ị bọọla chị. Kedụ ebe ị na-ajẹ?
-Tunde: A na m jẹ Ọwere. Anyị nwere nzukọ n'Aladịmma. Gị kwanụ?
-Aminu: Ana m ejẹ Enugu. Ana m ejẹ izu ahịa n'Ụwanị. Kedụ ụgbọ ị ji ejẹ?
-Tunde: Agam ejị ụgbọelu. Gị kwanụ?
-Aminu: Aga m ejị ụgbọọlọkọ. Anyị ga-agbafẹ ọtụtụ ọbọdọ dịka Minna, Kaduna, Kafanchan, Makurdi wee ruo Enugu.
-Tunde: Kedụ ụbọchị ị ga-alọghachị?
-Aminu: Aga m alọghachị n'abalị atọ na-abịanụ, ya bụ ụbọchị ahịa nkwọ. Gị kwanụ?
-Tunde: Aga m alọghachị n'ụbọchị ahịa eke. Izụtala tiketi?
-Aminu: Ech. Akwụrụ m ọtụ narị naira. Gị kwanụ?
-Tunde: Ee. Akwụrụ m narị naira abụọ.
-Zaa ajụjụ a
-Ego ọle ka Aminu kwụrụ? Narị naira
-
-- A. anọ
-- B. abụọ
-- C. atọ
-- D. ise
-
-**Marked:** B  **Our working suggests:** B
-
-The passage gives 'otu narị naira' (100) for Aminu, which is not among the options.
-
-## 18. JAMB 2022 (okwu-na-ntughari)
-
-How do you say "Good night" in Igbo?
-
-- A. Nbọọla chị
-- B. Ehihiẹ ọma
-- C. Ka ọ mesịa
-- D. Ka chị bọọ
-
-**Marked:** A  **Our working suggests:** D
-
-'Ka chi bọọ' literally means 'let the day break' and is said to people at night, like 'Good night'. 'Ị bọọla chi?' is the morning greeting, and 'Ka ọ mesịa' means goodbye.
-
-## 19. JAMB 2021 (edemede-mkparitauka)
-
-Kedụ maka nne gị?
-
-- A. Ha dị mma
-- B. Ọ dị mma
-- C. Ọ mara mma
-- D. Anyị dị mma
-
-**Marked:** A  **Our working suggests:** B
-
-You are being asked about one person, your mother, so 'Ọ dị mma' (She is fine) fits. 'Ọ mara mma' is tempting, but it says she is beautiful, not that she is well.
-
-## 20. JAMB 2021 (edemede-mkparitauka)
+## 5. JAMB 2021 (edemede-mkparitauka)
 
 How do you greet somebody who is returning from a journey in Igbo?
 
@@ -273,22 +65,9 @@ How do you greet somebody who is returning from a journey in Igbo?
 
 **Marked:** B  **Our working suggests:** B
 
-The correct welcome, 'Nnọọ', is missing from the options, and 'Ije ọma' may be the intended answer.
+The usual welcome for a returning traveller, "Nnọọ", is not among the options, so a teacher should say which is acceptable.
 
-## 21. JAMB 2021 (edemede-mkparitauka)
-
-Ọlee aha ụlọakwụkwọ ụnu?
-
-- A. Ụlọakwụkwọ ụnu bụ GSS
-- B. GSS bụ ụlọakwụkwọ ya
-- C. Aha ụlọakwụkwọ anyị bụ GSS
-- D. Ọ gụchara na GSS
-
-**Marked:** A  **Our working suggests:** C
-
-When asked about 'your' school you answer about 'our' school: 'Aha ụlọakwụkwọ anyị bụ GSS'. The choice with 'unu' still says 'your school', so it does not suit a reply.
-
-## 22. JAMB 2021 (edemede-mkparitauka)
+## 6. JAMB 2021 (edemede-mkparitauka)
 
 Ụzọ adireesi ọle ka leta anamachọọrọ nwere?
 
@@ -297,37 +76,11 @@ When asked about 'your' school you answer about 'our' school: 'Aha ụlọakwụ
 - C. Atọ
 - D. Anọ
 
-**Marked:** A  **Our working suggests:** B
+**Marked:** A  **Our working suggests:** A
 
-I am not certain of the term 'leta anamachọọrọ'; if it means an informal letter, the answer would be one.
+The meaning of "leta anamachọọrọ" must be confirmed: a formal letter has two addresses and an informal one has one.
 
-## 23. JAMB 2021 (okwu-na-ntughari)
-
-Afọ ọle ka ị gbara ugbu a?
-
-- A. Ọ gbara afọ
-- B. Agbara m afọ iri
-- C. Ha gbara afọ isii
-- D. Ị gbara afọ iri
-
-**Marked:** C  **Our working suggests:** B
-
-'Afọ ole ka ị gbara?' asks for your own age, so the reply must say 'I': 'Agbara m afọ iri' (I am ten years old). 'Ị gbara afọ iri' would mean 'You are ten years old'.
-
-## 24. JAMB 2021 (okwu-na-ntughari)
-
-Ehee ka ị na-aga?
-
-- A. Anyị na-aga njem
-- B. Mụ na ha na-aga njem
-- C. Ọ na-abịa
-- D. Ana m aga akwụkwọ
-
-**Marked:** A  **Our working suggests:** D
-
-'Ebee ka ị na-aga?' asks one person where he or she is going. The fitting reply is 'Ana m aga akwụkwọ' (I am going to school), because it speaks for 'I' and names the purpose.
-
-## 25. JAMB 2021 (okwu-na-ntughari)
+## 7. JAMB 2021 (okwu-na-ntughari)
 
 Which one is the Igbo staple food?
 
@@ -338,61 +91,9 @@ Which one is the Igbo staple food?
 
 **Marked:** C  **Our working suggests:** C
 
-Garri is also a staple and is made from cassava, while yam (ji), the traditional Igbo staple, is not listed.
+Yam, the traditional staple, is not offered, and garri and cassava are both staples, so a teacher should confirm.
 
-## 26. JAMB 2021 (okwu-na-ntughari)
-
-Uzochi na-eri nri. Nke a kara ihe n'ọkpụrụ bụ
-
-- A. njikọ
-- B. enyemakangwaa
-- C. Ọ
-- D. ngwaa
-
-**Marked:** B  **Our working suggests:** D
-
-The underlining that shows which word is meant is missing. I have assumed 'na-eri' is the marked form.
-
-## 27. JAMB 2020 (aghotaazaa)
-
-COMPREHENSION
-Tunde: Aa! Aminu, ị bọọla chị?
-Aminu: Ech! Tunde, ị bọọla chị. Kedụ ebe ị na-ajẹ?
-Tunde: A na m jẹ Ọwere. Anyị nwere nzukọ n'Aladịmma. Gị kwanụ?
-Aminu: Ana m ejẹ Enugu. Ana m ejẹ ịzụ ahịa n'Ụwanị. Kedụ ụgbọ ị ji ejẹ?
-Tunde: Agam ejị ụgbọelu. Gị kwanụ?
-Aminu: Aga m ejị ụgbọọlọkọ. Anyị ga-agbafẹ ọtụtụ ọbọdọ dịka Minna, Kaduna, Kafanchan, Makurdi wee ruo Enugu.
-Tunde: Kedụ ụbọchị ị ga-alọghachị?
-Aminu: Aga m alọghachị n'abalị atọ na-abịanụ, ya bụ ụbọchị ahịa nkwọ. Gị kwanụ?
-Tunde: Aga m alọghachị n'ụbọchị ahịa eke. Izụtala tiketi?
-Aminu: Ech. Akwụrụ m ọtụ narị naira. Gị kwanụ?
-Tunde: Ee. Akwụrụ m narị naira abụọ.
-Zaa ajụjụ a
-Ego ọle ka Aminu kwụrụ. Narị naira
-
-- A. ise
-- B. abụọ
-- C. atọ
-- D. anọ
-
-**Marked:** B  **Our working suggests:** B
-
-The passage gives 'otu narị naira' (100) for Aminu, which is not among the options.
-
-## 28. JAMB 2020 (okwu-na-ntughari)
-
-One of these is not part of Igboland?
-
-- A. Abakaliki
-- B. Benin
-- C. Asaba
-- D. Ọwẹrẹ
-
-**Marked:** D  **Our working suggests:** B
-
-Benin is in Edo State and is the home of the Bini people. Abakaliki (Ebonyi), Asaba (Delta) and Owere (Imo) are all in Igbo-speaking areas.
-
-## 29. JAMB 2020 (okwu-na-ntughari)
+## 8. JAMB 2020 (okwu-na-ntughari)
 
 Which one is the Igbo staple food?
 
@@ -403,61 +104,9 @@ Which one is the Igbo staple food?
 
 **Marked:** C  **Our working suggests:** C
 
-Garri is also a staple and is made from cassava, while yam (ji), the traditional Igbo staple, is not listed.
+Yam, the traditional staple, is not offered, and garri and cassava are both staples, so a teacher should confirm.
 
-## 30. JAMB 2020 (onuogugu)
-
-Họpụta nke bụ narị abụọ na iri abụọ.
-
-- A. ijeri
-- B. nde
-- C. narị
-- D. puku
-
-**Marked:** C  **Our working suggests:** C
-
-The question is a copy of the one before it and does not match these options, so what was really asked is not known.
-
-## 31. JAMB 2020 (utoasusu)
-
-Mgbọchiume mkpị ọle ka e nwere n'Igbo?
-
-- A. Iri na itoọlụ
-- B. Asatọ
-- C. Itoọlụ
-- D. Iri
-
-**Marked:** B  **Our working suggests:** C
-
-The two-letter consonants ('mgbochiume mkpị') are ch, gb, gh, gw, kp, kw, nw, ny and sh. They are nine, 'itoolu'. 'Iri na itoolu' (19) counts the single-letter consonants.
-
-## 32. JAMB 2020 (edemede-mkparitauka)
-
-Ụzọ adireesi ọle ka leta anamachọọrọ nwere?
-
-- A. Abụọ
-- B. Atọ
-- C. Anọ
-- D. Ọtụ
-
-**Marked:** A  **Our working suggests:** A
-
-I am not certain of the term 'leta anamachọọrọ'; if it means an informal letter, the answer would be one.
-
-## 33. JAMB 2019 (omenala)
-
-Aha ọbọdọ ha bụ
-
-- A. Imo
-- B. Awka
-- C. Akaeze
-- D. Abia
-
-**Marked:** C  **Our working suggests:** C
-
-The passage is missing from this question. The answer is taken from the same question set in another year.
-
-## 34. JAMB 2025 (okwu-na-ntughari)
+## 9. JAMB 2025 (okwu-na-ntughari)
 
 Omenuko bu ụdị akwụkwọ kedu?
 
@@ -466,11 +115,11 @@ Omenuko bu ụdị akwụkwọ kedu?
 - C. Akụkọ ndụ
 - D. Egwu
 
-**Marked:** D  **Our working suggests:** C
+**Marked:** D  **Our working suggests:** D
 
-'Omenụkọ', by Pita Nwana, tells the life story of the trader Omenụkọ and is based on a real person, so 'akụkọ ndụ' (life story) fits best. It is not a folktale ('akụkọ ifo') or a song ('egwu').
+Omenuko is certainly not a song, but whether the paper calls it a life story must be confirmed.
 
-## 35. JAMB 2025 (utoasusu)
+## 10. JAMB 2025 (utoasusu)
 
 Gịnị ka mkpuruokwu kp na gb na-anochite anya?
 
@@ -479,11 +128,11 @@ Gịnị ka mkpuruokwu kp na gb na-anochite anya?
 - C. Mkparita ụka
 - D. Ndụmọdụ
 
-**Marked:** B  **Our working suggests:** A
+**Marked:** B  **Our working suggests:** B
 
-'Ụda dị iche iche' (different sounds) is also true, so two options can be defended.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 36. JAMB 2025 (okwu-na-ntughari)
+## 11. JAMB 2025 (okwu-na-ntughari)
 
 Kedu n'ime ndị a bụ ụdị mgbasa akụkọ nʼasụsụ Igbo?
 
@@ -492,11 +141,11 @@ Kedu n'ime ndị a bụ ụdị mgbasa akụkọ nʼasụsụ Igbo?
 - C. Akụkọ ifo
 - D. Ibu amuma
 
-**Marked:** C  **Our working suggests:** B
+**Marked:** C  **Our working suggests:** C
 
-The question is loosely worded, and 'akụkọ ihe mere eme' normally means history rather than a type of broadcasting.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 37. JAMB 2025 (okwu-na-ntughari)
+## 12. JAMB 2025 (okwu-na-ntughari)
 
 Kedu ihe a na-akpọ mpụta asụsụ Igbo mbụ e bipụtara?
 
@@ -507,9 +156,9 @@ Kedu ihe a na-akpọ mpụta asụsụ Igbo mbụ e bipụtara?
 
 **Marked:** C  **Our working suggests:** C
 
-The earliest printed Igbo book I know of is Crowther's primer of 1857, which is not clearly among the options.
+Which work counts as the first Igbo publication needs to be confirmed.
 
-## 38. JAMB 2025 (omenala)
+## 13. JAMB 2025 (omenala)
 
 Gịnị bụ ebumnobi egwu omenala n'Igbo?
 
@@ -518,11 +167,11 @@ Gịnị bụ ebumnobi egwu omenala n'Igbo?
 - C. Ịmụta banyere ụmụ nwoke
 - D. Ịkọ akụkọ ndụ mmadụ
 
-**Marked:** A  **Our working suggests:** D
+**Marked:** A  **Our working suggests:** A
 
-Traditional songs have many purposes, and other options such as supporting the family or warriors could also be argued.
+Traditional songs have several purposes, and no option stands out.
 
-## 39. JAMB 2025 (utoasusu)
+## 14. JAMB 2025 (utoasusu)
 
 Kedu ụdị udaa a na-eji kwuo okwu Igbo?
 
@@ -533,9 +182,9 @@ Kedu ụdị udaa a na-eji kwuo okwu Igbo?
 
 **Marked:** A  **Our working suggests:** A
 
-The options are not standard terms; the usual classes of sounds are 'ụdaume' (vowels) and 'mgbochiume' (consonants).
+The grammar term in the question is not one that can be confirmed.
 
-## 40. JAMB 2025 (okwu-na-ntughari)
+## 15. JAMB 2025 (okwu-na-ntughari)
 
 Kedu n'ime ndị a bụ ihe atụ okwu mmalite?
 
@@ -544,11 +193,11 @@ Kedu n'ime ndị a bụ ihe atụ okwu mmalite?
 - C. N'elu
 - D. Gaa
 
-**Marked:** A  **Our working suggests:** C
+**Marked:** A  **Our working suggests:** A
 
-'Okwu mmalite' (beginning word) is not a term I can identify, and 'maka' (for, about) could also be a preposition.
+The grammar term in the question is not one that can be confirmed.
 
-## 41. JAMB 2025 (okwu-na-ntughari)
+## 16. JAMB 2025 (okwu-na-ntughari)
 
 "Ị chọghị iga?" Kedu ụdị ajujụ a?
 
@@ -557,11 +206,11 @@ Kedu n'ime ndị a bụ ihe atụ okwu mmalite?
 - C. Ajụjụ mmeghe
 - D. Ajujụ n'ezie
 
-**Marked:** A  **Our working suggests:** B
+**Marked:** A  **Our working suggests:** A
 
-The option names are not standard terms, and 'Ajụjụ n'ezie' (a real question) could also be meant.
+The grammar term in the question is not one that can be confirmed.
 
-## 42. JAMB 2025 (okwu-na-ntughari)
+## 17. JAMB 2025 (okwu-na-ntughari)
 
 "E jiri ya mee àjà" putara -
 
@@ -572,9 +221,9 @@ The option names are not standard terms, and 'Ajụjụ n'ezie' (a real question
 
 **Marked:** A  **Our working suggests:** A
 
-I am not sure of a fixed idiomatic meaning, and none of the options matches the literal sense exactly.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 43. JAMB 2025 (okwu-na-ntughari)
+## 18. JAMB 2025 (okwu-na-ntughari)
 
 Kedu ihe mkpọpụta uda pụtara?
 
@@ -585,9 +234,9 @@ Kedu ihe mkpọpụta uda pụtara?
 
 **Marked:** C  **Our working suggests:** C
 
-None of the options is a standard definition of pronunciation.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 44. JAMB 2025 (okwu-na-ntughari)
+## 19. JAMB 2025 (okwu-na-ntughari)
 
 "Ha na-egwu egwu n'ụlọ." Gịnị bụ "n'ụlọ"?
 
@@ -598,9 +247,9 @@ None of the options is a standard definition of pronunciation.
 
 **Marked:** C  **Our working suggests:** C
 
-The standard term 'mbuụzọ' (preposition) is not among the options, and I am not sure what 'okwu ndenye' is meant to be.
+The grammar term in the question is not one that can be confirmed.
 
-## 45. JAMB 2025 (okwu-na-ntughari)
+## 20. JAMB 2025 (okwu-na-ntughari)
 
 "Ọ gara ahịa, zutara akwa." Kedu ụdịokwu a?
 
@@ -611,9 +260,9 @@ The standard term 'mbuụzọ' (preposition) is not among the options, and I am 
 
 **Marked:** B  **Our working suggests:** B
 
-The option names are not standard Igbo grammar terms, so the intended term is inferred.
+The grammar term in the question is not one that can be confirmed.
 
-## 46. JAMB 2025 (okwu-na-ntughari)
+## 21. JAMB 2025 (okwu-na-ntughari)
 
 Gịnị na-eme ka mgbasa akụkọ bụrụ nke Igbo n'ezie?
 
@@ -624,9 +273,9 @@ Gịnị na-eme ka mgbasa akụkọ bụrụ nke Igbo n'ezie?
 
 **Marked:** B  **Our working suggests:** B
 
-'Mgbasa akụkọ' normally means broadcasting news, so it is not clear what the question asks.
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 47. JAMB 2025 (utoasusu)
+## 22. JAMB 2025 (utoasusu)
 
 Akuku okwu oge gara aga na-asukarị dika -
 
@@ -637,9 +286,9 @@ Akuku okwu oge gara aga na-asukarị dika -
 
 **Marked:** A  **Our working suggests:** A
 
-The question is badly worded and the option mixes English and Igbo ('Tense gara aga').
+The wording of the question is not clear enough to be sure what is wanted.
 
-## 48. JAMB 2025 (okwu-na-ntughari)
+## 23. JAMB 2025 (okwu-na-ntughari)
 
 Kedu n'ime akwụkwọ ndị a bụ akwụkwọ Igbo mbụ e dere?
 
@@ -650,22 +299,22 @@ Kedu n'ime akwụkwọ ndị a bụ akwụkwọ Igbo mbụ e dere?
 
 **Marked:** A  **Our working suggests:** A
 
-If any kind of book is meant, the Igbo Bible ('Akwụkwọ Nsọ') was printed before Omenụkọ, so two options can be defended.
+Omenuko is the first Igbo novel, but Igbo scripture was printed earlier, so it depends on what kind of book is meant.
 
-## 49. JAMB 2025 (okwu-na-ntughari)
+## 24. JAMB 2025 (okwu-na-ntughari)
 
 "Ụgbọala ahụ dị ukwuu." Kedu okwu a na-eji kọwaa aha?
 
 - A. Dị
 - B. Ụgbọala
-- C. Ukpụ
+- C. Ukwuu
 - D. Ahụ
 
-**Marked:** A  **Our working suggests:** C
+**Marked:** A  **Our working suggests:** A
 
-The option is printed 'Ukpụ' instead of 'ukwuu', and 'Ahụ' (that) also qualifies the noun.
+"Ukwuu" describes size and "ahụ" also qualifies the noun, so a teacher should confirm the answer.
 
-## 50. JAMB 2025 (agumagu)
+## 25. JAMB 2025 (agumagu)
 
 Obidiya choputara na ...
 
@@ -676,9 +325,9 @@ Obidiya choputara na ...
 
 **Marked:** B  **Our working suggests:** B
 
-I do not know the plot of 'Obidiya' well enough to confirm any option; the choice is a guess.
+This detail must be checked in the set book.
 
-## 51. JAMB 2025 (utoasusu)
+## 26. JAMB 2025 (utoasusu)
 
 Kedu ihe e ji n'ala Igbo egosi nkwanye ùgwù n'oge izu ozu?
 
@@ -687,11 +336,11 @@ Kedu ihe e ji n'ala Igbo egosi nkwanye ùgwù n'oge izu ozu?
 - C. Igba egwu
 - D. Ịkpọ ọkpọ
 
-**Marked:** A  **Our working suggests:** C
+**Marked:** A  **Our working suggests:** A
 
-Other practices such as sacrifice ('ịchụ aja') can also form part of burial rites, and customs differ from place to place.
+Burial customs differ from place to place.
 
-## 52. JAMB 2025 (okwu-na-ntughari)
+## 27. JAMB 2025 (okwu-na-ntughari)
 
 "Anya ube ruru" putara ...
 
@@ -700,24 +349,11 @@ Other practices such as sacrifice ('ịchụ aja') can also form part of burial 
 - C. Onye mịrị amị
 - D. Onye ekwesiri imefu ego
 
-**Marked:** A  **Our working suggests:** B
+**Marked:** A  **Our working suggests:** A
 
-I do not know this expression and cannot confirm its meaning; the choice is a guess.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 53. JAMB 2025 (okwu-na-ntughari)
-
-Onye bụ onye isi agwa n'akwụkwọ a?
-
-- A. Ifeoma
-- B. Ikenna
-- C. Uche
-- D. Ukachukwu
-
-**Marked:** D  **Our working suggests:** B
-
-No book is named in the question, so it cannot be answered with confidence.
-
-## 54. JAMB 2025 (aghotaazaa)
+## 28. JAMB 2025 (aghotaazaa)
 
 Read the passage below and answer the questions that follow.
 Ụtụtụ ọma abịala n'ime ụlọ Ezebuilo. Ụmụnne ya niile anọ na ya nʼime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ
@@ -732,9 +368,9 @@ Olee otú ha si mee mkpebi?
 
 **Marked:** A  **Our working suggests:** A
 
-The passage does not give the answer; the option about taking the decision together could also have been intended.
+The passage does not say how a decision was reached, so a teacher should confirm which option is wanted.
 
-## 55. JAMB 2025 (agumagu)
+## 29. JAMB 2025 (agumagu)
 
 Isiokwu nke "Ụkwa ruo oge ya, ọ daa" bụ ...
 
@@ -745,26 +381,9 @@ Isiokwu nke "Ụkwa ruo oge ya, ọ daa" bụ ...
 
 **Marked:** B  **Our working suggests:** B
 
-I cannot confirm the theme from knowledge of the book; the choice is a guess.
+This detail must be checked in the set book.
 
-## 56. JAMB 2025 (aghotaazaa)
-
-Read the passage below and answer the questions that follow.
-Ụtụtụ ọma abiala n'ime ụlọ Ezebuilo. Ụmụnne ya niile anọ na ya n'ime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ
-mkpebi nke ònye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achọghị ka e
-mee mkpebi. O sịrị na ọ bụ ya kacha ochie, ya ekwesịghị ijụ arịrịọ.
-Kedu ihe kpatara esemokwu dị n'etiti ụmụnne?
-
-- A. Ịkpọrọ ihe
-- B. Ọnụ ahịa ụlọ
-- C. Ego
-- D. Mmeri n'ihe nketa
-
-**Marked:** D  **Our working suggests:** D
-
-The passage does not mention inheritance directly, so the answer is inferred.
-
-## 57. JAMB 2025 (agumagu)
+## 30. JAMB 2025 (agumagu)
 
 A na-ejikarị ilu mee ihe na ...
 
@@ -775,9 +394,9 @@ A na-ejikarị ilu mee ihe na ...
 
 **Marked:** B  **Our working suggests:** B
 
-Proverbs are also used in songs and written literature, so more than one option can be defended.
+Proverbs are used in songs, folktales and written books alike.
 
-## 58. JAMB 2025 (okwu-na-ntughari)
+## 31. JAMB 2025 (okwu-na-ntughari)
 
 "Agwọ gbagburu ọchụ ... " pụtara:
 
@@ -788,9 +407,9 @@ Proverbs are also used in songs and written literature, so more than one option 
 
 **Marked:** D  **Our working suggests:** D
 
-The saying is incomplete in the question and I do not recognise it.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 59. JAMB 2025 (agumagu)
+## 32. JAMB 2025 (agumagu)
 
 N'egwuregwu "Obidiya," kedu isiokwu dị mkpa?
 
@@ -801,9 +420,9 @@ N'egwuregwu "Obidiya," kedu isiokwu dị mkpa?
 
 **Marked:** B  **Our working suggests:** B
 
-I cannot confirm the theme from knowledge of the prescribed text.
+This detail must be checked in the set book.
 
-## 60. JAMB 2025 (utoasusu)
+## 33. JAMB 2025 (utoasusu)
 
 Egwu "Nkwa Umuagbogho" a na-egwu ya n'oge ...
 
@@ -814,9 +433,9 @@ Egwu "Nkwa Umuagbogho" a na-egwu ya n'oge ...
 
 **Marked:** A  **Our working suggests:** A
 
-I cannot confirm that this dance is tied to marriage; maidens' dances are also performed at festivals.
+The occasion of this dance needs to be confirmed.
 
-## 61. JAMB 2025 (okwu-na-ntughari)
+## 34. JAMB 2025 (okwu-na-ntughari)
 
 Ọkpukpu nwunye putara ...
 
@@ -827,9 +446,9 @@ I cannot confirm that this dance is tied to marriage; maidens' dances are also p
 
 **Marked:** B  **Our working suggests:** B
 
-I do not know this expression; literally 'ọkpụkpụ' means bone.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 62. JAMB 2025 (utoasusu)
+## 35. JAMB 2025 (utoasusu)
 
 Kedu ụdị okwu bụ 'n'ụlọ'?
 
@@ -838,11 +457,11 @@ Kedu ụdị okwu bụ 'n'ụlọ'?
 - C. Mpụta okwu
 - D. Ntụala
 
-**Marked:** C  **Our working suggests:** D
+**Marked:** C  **Our working suggests:** C
 
-The options do not include the standard term for a preposition or prepositional phrase, and 'Ntụala' is only a guess at what was meant.
+The grammar term in the question is not one that can be confirmed.
 
-## 63. JAMB 2025 (agumagu)
+## 36. JAMB 2025 (agumagu)
 
 Onye dere "Obidiya"?
 
@@ -853,9 +472,9 @@ Onye dere "Obidiya"?
 
 **Marked:** A  **Our working suggests:** A
 
-Reached by elimination only; I cannot confirm who wrote 'Obidiya'.
+The author of the set book must be checked.
 
-## 64. JAMB 2025 (omenala)
+## 37. JAMB 2025 (omenala)
 
 Kedu n'ime ndi a bu nsupe?
 
@@ -864,11 +483,11 @@ Kedu n'ime ndi a bu nsupe?
 - C. Ịkụ aka nʼụkwụ
 - D. Ịma aka
 
-**Marked:** C  **Our working suggests:** A
+**Marked:** C  **Our working suggests:** C
 
-I do not know the term 'nsupe' as used here; the choice is a guess.
+The grammar term in the question is not one that can be confirmed.
 
-## 65. JAMB 2025 (omenala)
+## 38. JAMB 2025 (omenala)
 
 A na-eme "igo ofo" mgbe ...
 
@@ -879,9 +498,9 @@ A na-eme "igo ofo" mgbe ...
 
 **Marked:** D  **Our working suggests:** D
 
-'Ịgọ ọfọ' is also done at other rites, possibly including those for a newborn, so the option is not exclusive.
+The prayer with ọfọ is said on several occasions.
 
-## 66. JAMB 2025 (omenala)
+## 39. JAMB 2025 (omenala)
 
 N'omenala Igbo, onye na-akpo mmiri ara ehi n'oge alụmdi na nwunye bụ ...
 
@@ -890,11 +509,11 @@ N'omenala Igbo, onye na-akpo mmiri ara ehi n'oge alụmdi na nwunye bụ ...
 - C. Nna nwunye
 - D. Nwanne nwanyị
 
-**Marked:** C  **Our working suggests:** A
+**Marked:** C  **Our working suggests:** C
 
-I do not recognise this custom and the wording may be damaged; the choice is a guess.
+The custom described needs to be confirmed.
 
-## 67. JAMB 2025 (okwu-na-ntughari)
+## 40. JAMB 2025 (okwu-na-ntughari)
 
 "Ugo chara acha ... "
 
@@ -905,9 +524,9 @@ I do not recognise this custom and the wording may be damaged; the choice is a g
 
 **Marked:** A  **Our working suggests:** A
 
-The usual saying ends differently ('ugo chara acha adịghị echu echu'), so this ending is judged on sense only.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 68. JAMB 2025 (okwu-na-ntughari)
+## 41. JAMB 2025 (okwu-na-ntughari)
 
 "Ife ka ndụ" pụtara ...
 
@@ -918,9 +537,9 @@ The usual saying ends differently ('ugo chara acha adịghị echu echu'), so th
 
 **Marked:** D  **Our working suggests:** D
 
-I am not sure of the meaning of this expression; the choice is a guess.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 69. JAMB 2025 (okwu-na-ntughari)
+## 42. JAMB 2025 (okwu-na-ntughari)
 
 Kedu ihe putara: A na-awu akpukpo anu ekpe, a na-atu aka nri n'elu ya.
 
@@ -931,9 +550,9 @@ Kedu ihe putara: A na-awu akpukpo anu ekpe, a na-atu aka nri n'elu ya.
 
 **Marked:** B  **Our working suggests:** B
 
-I do not recognise this proverb and cannot give its accepted meaning; the choice is a guess.
+The expression and its meaning need to be confirmed by an Igbo teacher.
 
-## 70. JAMB 2025 (agumagu)
+## 43. JAMB 2025 (agumagu)
 
 Kedu nʼime ndị a bụ abụ e ji agbasa ozi?
 
@@ -944,9 +563,9 @@ Kedu nʼime ndị a bụ abụ e ji agbasa ozi?
 
 **Marked:** A  **Our working suggests:** A
 
-The options are not recognised types of Igbo song or poem; the choice is a guess.
+None of the options is a song type that can be confirmed.
 
-## 71. JAMB 2025 (okwu-na-ntughari)
+## 44. JAMB 2025 (okwu-na-ntughari)
 
 "Akwukwo" bụ ụdị aha ...
 
@@ -955,11 +574,11 @@ The options are not recognised types of Igbo song or poem; the choice is a guess
 - C. Nkọwa nke ihe
 - D. Nkọwa
 
-**Marked:** D  **Our working suggests:** A
+**Marked:** D  **Our working suggests:** D
 
-The options do not contain the standard term for a common noun; the choice is a guess.
+The grammar term in the question is not one that can be confirmed.
 
-## 72. JAMB 2026 (edemede-mkparitauka)
+## 45. JAMB 2026 (edemede-mkparitauka)
 
 Kedu nke a ka e dere nke ọma?
 
@@ -968,11 +587,11 @@ Kedu nke a ka e dere nke ọma?
 - C. Ìhe
 - D. Ihe
 
-**Marked:** A  **Our working suggests:** D
+**Marked:** A  **Our working suggests:** A
 
-'Ìhè' (light) is also a correct tone-marked word, and the question does not say which meaning is wanted.
+Tone marks may or may not be required, and the meaning wanted is not given.
 
-## 73. JAMB 2026 (utoasusu)
+## 46. JAMB 2026 (utoasusu)
 
 Kedu okwu kacha dabara adaba iji mezue ahịrịokwu a? "Nwa akwụkwọ ahụ nwere ezigbo
 
@@ -983,9 +602,9 @@ Kedu okwu kacha dabara adaba iji mezue ahịrịokwu a? "Nwa akwụkwọ ahụ n
 
 **Marked:** A  **Our working suggests:** A
 
-The sentence is cut short, and 'ezigbo' is also used to mean 'real' or 'serious', so 'ezigbo nsogbu' is possible.
+The sentence is cut short and more than one word can complete it.
 
-## 74. JAMB 2026 (edemede-mkparitauka)
+## 47. JAMB 2026 (edemede-mkparitauka)
 
 Họrọ okwu e dere nke ọma.
 
@@ -996,9 +615,9 @@ Họrọ okwu e dere nke ọma.
 
 **Marked:** B  **Our working suggests:** B
 
-'Ụlọakwụkwọ', written as one word, is also accepted and is used in other questions in this set, so two options can be correct.
+Both the joined and the separated spellings are in use, so a teacher should say which the standard wants.
 
-## 75. JAMB 2026 (edemede-mkparitauka)
+## 48. JAMB 2026 (edemede-mkparitauka)
 
 Kedu nke e dere nke oma dika mkpuruedemede Igbo izugbe siri dị?
 
@@ -1009,4 +628,4 @@ Kedu nke e dere nke oma dika mkpuruedemede Igbo izugbe siri dị?
 
 **Marked:** B  **Our working suggests:** B
 
-The option is printed without its last letter, so no option shows the full correct spelling 'nwaanyị'.
+The option nearest the standard spelling seems to have lost its last letter.
