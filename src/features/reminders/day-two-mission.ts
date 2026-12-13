@@ -1,12 +1,10 @@
 import { AccountStatus, QuizAttemptStatus, Role } from '@prisma/client';
 import { env } from '../../config/env';
-import { sendEmail } from '../../lib/email';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
-import { createNotification } from '../notifications/notification.service';
+import { emailsAllowed, isQuietHour, sendNudge } from '../nudges/nudges';
 import { lagosDay } from '../quiz/quiz.service';
 import { unsubscribeLink } from './reminders.service';
-import { messageSent } from '../metrics/events';
 
 /*
  * The day after sign-up, at 6 pm Nigerian time, a new learner gets one message:
@@ -16,10 +14,6 @@ import { messageSent } from '../metrics/events';
  *     (REMINDER_EMAILS_ENABLED) and the learner has not turned reminders off.
  *   - Every send is written to the activity log.
  */
-const SWEEP_EVERY_MS = 30 * 60 * 1000;
-const SEND_HOUR = 18;
-// A server that was asleep at 6 pm still sends when it wakes, until 9 pm.
-const LAST_SEND_HOUR = 20;
 const MISSION_QUESTIONS = 5;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -100,6 +94,7 @@ export function buildMissionEmail(user: { id: string; email: string; name: strin
  * only returns who would get one: nothing is sent or recorded.
  */
 export async function sendDayTwoMissions({ now = new Date(), dryRun = false } = {}) {
+  if (isQuietHour(now)) return { considered: 0, sent: 0, planned: [] };
   const today = lagosDay(now);
   const startOfToday = new Date(`${today}T00:00:00+01:00`);
   const startOfYesterday = new Date(startOfToday.getTime() - DAY_MS);
@@ -124,40 +119,23 @@ export async function sendDayTwoMissions({ now = new Date(), dryRun = false } = 
   for (const learner of learners) {
     const mission = await chooseMission(learner.id);
     const title = missionTitle(mission);
-    const byEmail = env.REMINDER_EMAILS_ENABLED && !learner.emailRemindersOff;
+    const byEmail = emailsAllowed(learner);
     planned.push({ email: learner.email, title, byEmail });
     if (dryRun) continue;
 
-    // Claim first: a restart or a second server can then never send it twice.
-    const claimed = await prisma.user.updateMany({
-      where: { id: learner.id, lastReminderAt: null },
-      data: { lastReminderAt: now },
-    });
-    if (claimed.count === 0) continue;
-
-    await createNotification(
+    const { sent: went, emailed } = await sendNudge(
+      learner,
       {
-        userId: learner.id,
-        role: learner.role,
+        kind: 'day_two_mission',
         title,
         body: 'About five minutes. Tap to start.',
-        link: mission.path,
+        cta: 'Go',
+        path: mission.path,
+        email: buildMissionEmail(learner, mission),
       },
-      prisma,
-      { email: false },
+      now,
     );
-
-    let emailed = false;
-    if (byEmail) {
-      try {
-        await sendEmail(buildMissionEmail(learner, mission));
-        emailed = true;
-      } catch (error) {
-        console.error('Mission email failed:', (error as Error).message);
-      }
-    }
-
-    messageSent({ user: learner, kind: 'day_two_mission', title, channels: emailed ? ['in_app', 'email'] : ['in_app'], link: mission.path });
+    if (!went) continue;
     recordActivity({
       actor: null,
       action: 'MISSION_MESSAGE_SENT',
@@ -171,22 +149,4 @@ export async function sendDayTwoMissions({ now = new Date(), dryRun = false } = 
   }
 
   return { considered: learners.length, sent, planned };
-}
-
-/** Checks every half hour; missions only go out from 6 pm Nigerian time. */
-export function startDayTwoMissions() {
-  const run = () => {
-    const hour = new Date(Date.now() + 60 * 60 * 1000).getUTCHours();
-    if (hour < SEND_HOUR || hour > LAST_SEND_HOUR) return;
-    sendDayTwoMissions()
-      .then(({ sent }) => {
-        if (sent > 0) console.info(`Sent ${sent} day-2 mission message(s).`);
-      })
-      .catch((error) => console.error('Day-2 missions failed:', (error as Error).message));
-  };
-
-  run();
-  const timer = setInterval(run, SWEEP_EVERY_MS);
-  timer.unref();
-  return timer;
 }

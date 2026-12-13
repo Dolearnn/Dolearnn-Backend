@@ -1,12 +1,11 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import { AccountStatus, QuizAttemptStatus, Role } from '@prisma/client';
 import { env } from '../../config/env';
-import { sendEmail } from '../../lib/email';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { STREAK_MAX_GAP_DAYS, streaksFor } from '../quiz/quiz-rewards.service';
 import { collectMistakes, lagosDay } from '../quiz/quiz.service';
-import { messageSent } from '../metrics/events';
+import { isQuietHour, sendNudge } from '../nudges/nudges';
 
 /*
  * Reminder emails bring learners back only when there is a real reason:
@@ -15,12 +14,9 @@ import { messageSent } from '../metrics/events';
  *   - At most one a day, never to someone who already practised today.
  *   - Quieter over time, and none after two weeks of inactivity.
  */
-const SWEEP_EVERY_MS = 60 * 60 * 1000;
-// Sent in the evening, Nigerian time, once school is over.
-const FIRST_SEND_HOUR = 17;
-const LAST_SEND_HOUR = 20;
-// Keeps a day's total well inside Gmail's sending limit: 4 hourly runs x 80.
-const MAX_PER_RUN = 80;
+// Sent in the evening, after school, by nudges/student-flow.ts.
+// Keeps one run well inside the email provider's sending limit.
+const MAX_PER_RUN = 25;
 const STOP_AFTER_INACTIVE_DAYS = 14;
 const QUIET_AFTER_INACTIVE_DAYS = 7;
 const DAYS_BETWEEN_REMINDERS = 2;
@@ -187,6 +183,7 @@ export function buildReminderEmail(user: { id: string; email: string; name: stri
  * only returns who would be emailed: nothing is sent or recorded.
  */
 export async function sendDueReminders({ now = new Date(), dryRun = false } = {}) {
+  if (!dryRun && (!env.REMINDER_EMAILS_ENABLED || isQuietHour(now))) return { considered: 0, sent: 0, planned: [] };
   const today = lagosDay(now);
   const startOfToday = new Date(`${today}T00:00:00+01:00`);
   const recent = new Date(now.getTime() - (STOP_AFTER_INACTIVE_DAYS + 1) * DAY_MS);
@@ -199,9 +196,10 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
       // The day after sign-up belongs to the day-2 mission (day-two-mission.ts).
       createdAt: { lt: new Date(startOfToday.getTime() - DAY_MS) },
       OR: [{ lastReminderAt: null }, { lastReminderAt: { lt: startOfToday } }],
+      nudges: { none: { day: today } },
       quizAttempts: { some: { status: QuizAttemptStatus.SUBMITTED, submittedAt: { gte: recent } } },
     },
-    select: { id: true, email: true, name: true, role: true, lastReminderAt: true },
+    select: { id: true, email: true, name: true, role: true, emailRemindersOff: true, lastReminderAt: true },
   });
   if (learners.length === 0) return { considered: 0, sent: 0, planned: [] };
 
@@ -243,48 +241,22 @@ export async function sendDueReminders({ now = new Date(), dryRun = false } = {}
     planned.push({ email: learner.email, kind: reminder.kind, subject: email.subject });
     if (dryRun) continue;
 
-    // Record first: a restart or second server can then never send it twice.
-    const claimed = await prisma.user.updateMany({
-      where: {
-        id: learner.id,
-        OR: [{ lastReminderAt: null }, { lastReminderAt: { lt: startOfToday } }],
+    const { sent: went } = await sendNudge(
+      learner,
+      {
+        kind: `study_reminder_${reminder.kind}`,
+        title: email.subject,
+        body: '',
+        cta: '',
+        path: '/student',
+        email,
+        // "Ends tonight" would be wrong by the time it is read in the app.
+        inApp: false,
       },
-      data: { lastReminderAt: now },
-    });
-    if (claimed.count === 0) continue;
-
-    try {
-      await sendEmail(email);
-      sent += 1;
-      messageSent({ user: learner, kind: `study_reminder_${reminder.kind.toLowerCase()}`, title: email.subject, channels: ['email'] });
-    } catch (error) {
-      console.error('Reminder email failed:', (error as Error).message);
-    }
+      now,
+    );
+    if (went) sent += 1;
   }
 
   return { considered: learners.length, sent, planned };
-}
-
-/** Hourly check; emails only go out during the evening window. */
-export function startReminderEmails() {
-  if (!env.REMINDER_EMAILS_ENABLED) {
-    console.log('Reminder emails: off (set REMINDER_EMAILS_ENABLED=true to turn on)');
-    return null;
-  }
-  console.log('Reminder emails: on');
-
-  const run = () => {
-    const hour = new Date(Date.now() + 60 * 60 * 1000).getUTCHours();
-    if (hour < FIRST_SEND_HOUR || hour > LAST_SEND_HOUR) return;
-    sendDueReminders()
-      .then(({ sent }) => {
-        if (sent > 0) console.info(`Sent ${sent} reminder email(s).`);
-      })
-      .catch((error) => console.error('Reminder emails failed:', (error as Error).message));
-  };
-
-  run();
-  const timer = setInterval(run, SWEEP_EVERY_MS);
-  timer.unref();
-  return timer;
 }

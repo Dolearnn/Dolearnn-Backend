@@ -1,7 +1,7 @@
 import { CancellationStatus, Role, SessionStatus } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { AuditAction, AuditEntityType, createAuditLog } from '../audit/audit.service';
-import { createAdminNotifications, createNotification } from '../notifications/notification.service';
+import { createNotification } from '../notifications/notification.service';
 
 /*
  * A lesson counts once both the tutor and the learner confirm it. Learners
@@ -75,16 +75,6 @@ export async function autoConfirmOverdueAttendance(now = new Date()) {
           studentId: session.studentId,
           teacherId: session.teacher.id,
           metadata: { sessionId: session.id, automatic: true },
-        },
-        tx,
-      );
-
-      await createAdminNotifications(
-        {
-          title: 'Class confirmed automatically',
-          body: `${session.subject} with ${session.student.fullName} was confirmed by the tutor; the learner did not respond within ${AUTO_CONFIRM_AFTER_HOURS} hours, so it now counts as attended.`,
-          studentId: session.studentId,
-          teacherId: session.teacher.id,
         },
         tx,
       );

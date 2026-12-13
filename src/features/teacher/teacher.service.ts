@@ -1,3 +1,4 @@
+import { raiseAdminAlert } from '../alerts/alerts.service';
 import {
   AccountStatus,
   CancellationRequester,
@@ -16,7 +17,6 @@ import {
 import { AuditAction, AuditEntityType, createAuditLog, type AuditActor } from '../audit/audit.service';
 import { learningSummaries } from './teacher-insights';
 import {
-  createAdminNotifications,
   createNotification,
 } from '../notifications/notification.service';
 import type {
@@ -377,18 +377,6 @@ export async function confirmTeacherAttendance(
       }
     }
 
-    if (shouldComplete) {
-      await createAdminNotifications(
-        {
-          title: 'Class attendance verified',
-          body: `${session.subject} with ${session.student.fullName} was confirmed by both learner and teacher.`,
-          studentId: session.studentId,
-          teacherId: teacher.id,
-        },
-        tx,
-      );
-    }
-
     await createAuditLog(
       {
         actor,
@@ -427,13 +415,14 @@ export async function submitSessionNote(
 
   const flaggedFields = noteFieldsWithPhoneNumber(input);
   if (flaggedFields.length > 0) {
-    await createAdminNotifications({
-      title: 'Teacher attempted off-platform contact',
+    await raiseAdminAlert({
+      kind: 'OFF_PLATFORM',
+      key: `contact:${session.id}`,
+      title: `${teacher.user.name} tried to share a phone number`,
       body: `${teacher.user.name} tried to submit a phone number in feedback for ${session.student.fullName}'s ${session.subject} class. ${flaggedFields
         .map((item) => `${item.field}: "${item.value}"`)
         .join('; ')}.`,
-      studentId: session.studentId,
-      teacherId: teacher.id,
+      link: '/admin/teachers',
     });
     throw new AppError(400, phoneNumberMessage);
   }
@@ -486,11 +475,12 @@ export async function reportTeacherContactAttempt(
   assertTeacher(role);
   const { teacher, session } = await getOwnedSession(userId, sessionId);
 
-  await createAdminNotifications({
-    title: 'Teacher attempted off-platform contact',
+  await raiseAdminAlert({
+    kind: 'OFF_PLATFORM',
+    key: `contact:${session.id}`,
+    title: `${teacher.user.name} tried to share a phone number`,
     body: `${teacher.user.name} typed a phone number in feedback for ${session.student.fullName}'s ${session.subject} class. Field: ${NOTE_FIELD_LABELS[input.field]}. Value: "${input.value?.trim() || 'not captured'}". The teacher was told this has been reported to admin.`,
-    studentId: session.studentId,
-    teacherId: teacher.id,
+    link: '/admin/teachers',
   });
 
   return { reported: true };
@@ -525,16 +515,6 @@ export async function requestTeacherSessionCancellation(
         reason: input.reason.trim(),
       },
     });
-
-    await createAdminNotifications(
-      {
-        title: 'Teacher requested reschedule',
-        body: `${teacher.user.name} needs admin help with ${session.subject} for ${session.student.fullName}. Reason: ${input.reason.trim()}`,
-        studentId: session.studentId,
-        teacherId: teacher.id,
-      },
-      tx,
-    );
 
     return request;
   });

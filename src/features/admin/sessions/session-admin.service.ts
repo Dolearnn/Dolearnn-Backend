@@ -16,7 +16,6 @@ import {
 import { zonedLocalDateTimeToUtc } from '../../../lib/timezones';
 import { AuditAction, AuditEntityType, createAuditLog, type AuditActor } from '../../audit/audit.service';
 import {
-  createAdminNotifications,
   createNotifications,
 } from '../../notifications/notification.service';
 import type {
@@ -483,18 +482,6 @@ export async function createAdminSession(input: CreateAdminSessionInput) {
       tx,
     );
 
-    if (!session.meetLink) {
-      await createAdminNotifications(
-        {
-          title: 'Meeting link needed',
-          body: `The ${subject} session for ${assignment.student.fullName} needs a meeting link.`,
-          studentId: assignment.studentId,
-          teacherId: assignment.teacherId,
-        },
-        tx,
-      );
-    }
-
     return { session };
   }, {
     isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
@@ -684,16 +671,6 @@ export async function approveCancellationRequest(
       tx,
     );
 
-    await createAdminNotifications(
-      {
-        title: 'Session request approved',
-        body: `Admin approved a ${request.requestedBy === CancellationRequester.FAMILY ? 'learner cancellation' : 'teacher reschedule'} request for ${request.session.subject} with ${request.session.student.fullName}.`,
-        studentId: request.session.studentId,
-        teacherId: request.session.teacherId,
-      },
-      tx,
-    );
-
     await createAuditLog(
       {
         actor,
@@ -773,16 +750,6 @@ export async function rejectCancellationRequest(
             ]
           : []),
       ],
-      tx,
-    );
-
-    await createAdminNotifications(
-      {
-        title: 'Session request rejected',
-        body: `Admin rejected a ${request.requestedBy === CancellationRequester.FAMILY ? 'learner cancellation' : 'teacher reschedule'} request for ${request.session.subject} with ${request.session.student.fullName}.`,
-        studentId: request.session.studentId,
-        teacherId: request.session.teacherId,
-      },
       tx,
     );
 

@@ -19,7 +19,8 @@ import {
   verifyTransaction,
   type PaystackTransaction,
 } from '../billing/paystack';
-import { createAdminNotifications, createNotification } from '../notifications/notification.service';
+import { raiseAdminAlert } from '../alerts/alerts.service';
+import { createNotification } from '../notifications/notification.service';
 import { requireConsultant } from './access';
 import { getSettings, splitPrice } from './settings';
 import { admissionsUrl, httpsUrl, lagosDateTime, optionalText, optionalUrl, paginate, toNumber } from './shared';
@@ -264,8 +265,10 @@ export async function applyAsConsultant(user: Actor, input: z.infer<typeof consu
   });
   if (!existing || existing.status === AdmConsultantStatus.REJECTED) {
     notifyQuietly(
-      createAdminNotifications({
-        title: 'New consultant application',
+      raiseAdminAlert({
+        kind: 'CONSULTANT_APPLIED',
+        key: `consultant:${consultant.id}:${Date.now()}`,
+        title: input.displayName,
         body: `${input.displayName} applied to give admission consultations (${input.price ? naira(input.price) : 'free'} per ${input.sessionMinutes}-minute session). Review it in Admissions → Consultants.`,
         link: '/admissions/manage/consultants',
       }),
@@ -619,8 +622,10 @@ export async function applyConsultationTransaction(transaction: PaystackTransact
   if (transaction.currency !== 'NGN' || transaction.amount < payment.amount * 100) {
     console.error('Paystack amount mismatch (admissions)', transaction.reference, transaction.amount, transaction.currency);
     notifyQuietly(
-      createAdminNotifications({
-        title: 'Consultation payment needs checking',
+      raiseAdminAlert({
+        kind: 'PAYMENT_CHECK',
+        key: `check:${transaction.reference}`,
+        title: 'A consultation payment needs checking',
         body: `Paystack reference ${transaction.reference} reported ${transaction.currency} ${transaction.amount / 100}, but the consultation costs ${naira(payment.amount)}. The booking was not confirmed.`,
         link: '/admissions/manage/bookings',
       }),
@@ -822,8 +827,10 @@ async function cancel(booking: LoadedBooking, by: CancelBy, reason: string | nul
         (error) => {
           console.error('[admissions] refund after cancellation failed', error);
           notifyQuietly(
-            createAdminNotifications({
-              title: 'Consultation refund failed',
+            raiseAdminAlert({
+              kind: 'REFUND_FAILED',
+              key: `refund:${booking.reference}`,
+              title: 'A consultation refund failed',
               body: `Booking ${booking.reference} was cancelled but the refund could not be started. Please refund it from Admissions → Bookings.`,
               link: '/admissions/manage/bookings',
             }),

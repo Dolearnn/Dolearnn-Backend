@@ -3,7 +3,8 @@ import { sendEmail } from '../../lib/email';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { classFit } from './classes.rules';
-import { classEmail, listProLearners, placementsFor } from './classes.service';
+import { classEmail, listProLearners, placementsFor, tellWhoMissedLater } from './classes.service';
+import { isQuietHour } from '../nudges/nudges';
 import { messageSent } from '../metrics/events';
 
 /*
@@ -19,6 +20,8 @@ function clock(date: Date) {
 }
 
 export async function sendClassReminders(now = new Date()) {
+  // Nothing between 9 pm and 7 am: a class before 8 am is announced at 7.
+  if (isQuietHour(now)) return { classes: 0, sent: 0 };
   const due = await prisma.liveClass.findMany({
     where: { published: true, cancelledAt: null, reminderSentAt: null, startsAt: { gt: now, lte: new Date(now.getTime() + LEAD_MS) } },
   });
@@ -73,6 +76,7 @@ export function startClassReminders() {
       .then(({ sent }) => {
         if (sent > 0) console.info(`Sent ${sent} class reminder(s).`);
       })
+      .then(() => tellWhoMissedLater())
       .catch((error) => console.error('Class reminders failed:', (error as Error).message))
       .finally(() => {
         running = false;

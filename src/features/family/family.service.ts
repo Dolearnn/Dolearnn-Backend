@@ -1,3 +1,4 @@
+import { raiseAdminAlert } from '../alerts/alerts.service';
 import {
   AccountStatus,
   BookingRequestStatus,
@@ -20,7 +21,6 @@ import {
 } from '../../lib/session-conflicts';
 import { AuditAction, AuditEntityType, createAuditLog, type AuditActor } from '../audit/audit.service';
 import {
-  createAdminNotifications,
   createNotification,
 } from '../notifications/notification.service';
 import type {
@@ -373,8 +373,7 @@ export async function saveStudentIntake(
   input: SaveIntakeInput,
 ) {
   assertParent(role);
-  const student = await getOwnedStudent(userId, studentId);
-  const isUpdate = Boolean(student.intake);
+  await getOwnedStudent(userId, studentId);
 
   const intake = await prisma.intake.upsert({
     where: { studentId },
@@ -419,59 +418,8 @@ export async function saveStudentIntake(
     },
   });
 
-  // Tell the admin team (in-app and by email) so they can match a tutor.
-  // A failed alert must never fail the learner's request.
-  await notifyAdminsOfTutorRequest(userId, student.fullName, intake, isUpdate).catch((error) => {
-    console.error('Could not send the tutor request alert:', (error as Error).message);
-  });
-
+  // The admin bell reads new requests from the data (alerts/alerts.service.ts).
   return intake;
-}
-
-const readable = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase().replace(/_/g, ' ');
-
-async function notifyAdminsOfTutorRequest(
-  userId: string,
-  learnerName: string,
-  intake: Prisma.IntakeGetPayload<{ include: { schedule: true } }>,
-  isUpdate: boolean,
-) {
-  const account = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { email: true, parentProfile: { select: { whatsapp: true } } },
-  });
-  const subjects = [
-    ...intake.subjects.filter((subject) => subject !== 'Other'),
-    ...(intake.subjectOther ? [intake.subjectOther] : []),
-  ];
-  const availability = intake.schedule.length
-    ? intake.schedule.map((slot) => `${readable(slot.day)} ${readable(slot.time).toLowerCase()}`).join(', ')
-    : 'not given';
-
-  const body = [
-    `${learnerName} ${isUpdate ? 'updated their' : 'sent a new'} tutor request.`,
-    '',
-    `Email: ${account?.email ?? 'unknown'}`,
-    `WhatsApp: ${account?.parentProfile?.whatsapp ?? 'not provided'}`,
-    `Subjects: ${subjects.join(', ') || intake.subject}`,
-    `Topics to work on: ${intake.specificTopics ?? 'not given'}`,
-    `Current level: ${readable(intake.currentLevel)}`,
-    `Goal: ${readable(intake.learningGoal)}`,
-    `Availability: ${availability} (${intake.timezone})`,
-    `Sessions per week: ${intake.sessionsPerWeek}`,
-    `Budget per session: ${intake.budget}`,
-    `Tutor gender preference: ${readable(intake.teacherGenderPref)}`,
-    ...(intake.specialNotes ? [`Notes: ${intake.specialNotes}`] : []),
-    '',
-    'Match a tutor on the admin Intakes page.',
-  ].join('\n');
-
-  await createAdminNotifications({
-    title: isUpdate ? `Tutor request updated: ${learnerName}` : `New tutor request: ${learnerName}`,
-    body,
-    studentId: intake.studentId,
-  });
 }
 
 export async function saveStudentGoal(
@@ -531,12 +479,13 @@ export async function deactivateStudent(
       include: studentInclude,
     });
 
-    await createAdminNotifications(
+    await raiseAdminAlert(
       {
-        title: 'Student paused',
-        body: `${student.fullName}'s lessons were paused by the learner. Reason: ${input.reason.trim()}`,
-        studentId: student.id,
-        teacherId: student.assignedTeacherId,
+        kind: 'LESSONS_PAUSED',
+        key: `paused:${student.id}:${Date.now()}`,
+        title: student.fullName,
+        body: `Reason: ${input.reason.trim()}`,
+        link: '/admin/sessions',
       },
       tx,
     );
@@ -578,12 +527,13 @@ export async function reactivateStudent(
       include: studentInclude,
     });
 
-    await createAdminNotifications(
+    await raiseAdminAlert(
       {
-        title: 'Student reactivated',
-        body: `${student.fullName} reactivated lessons.`,
-        studentId: student.id,
-        teacherId: student.assignedTeacherId,
+        kind: 'LESSONS_RESUMED',
+        key: `resumed:${student.id}:${Date.now()}`,
+        title: student.fullName,
+        body: 'Their lessons are back on.',
+        link: '/admin/sessions',
       },
       tx,
     );
@@ -713,15 +663,6 @@ export async function createBookingRequest(
       },
     });
 
-    await createAdminNotifications(
-      {
-        title: 'Calendar sessions requested',
-        body: `${student.fullName} requested ${input.sessionsRequested} weekly ${input.subject.trim()} session(s).`,
-        studentId: student.id,
-      },
-      tx,
-    );
-
     return request;
   }, {
     isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
@@ -843,16 +784,6 @@ export async function requestFamilySessionCancellation(
         reason: input.reason.trim(),
       },
     });
-
-    await createAdminNotifications(
-      {
-        title: 'Cancellation requested',
-        body: `${session.student.fullName} requested to cancel ${session.subject}. Reason: ${input.reason.trim()}`,
-        studentId: session.studentId,
-        teacherId: session.teacherId,
-      },
-      tx,
-    );
 
     await createNotification(
       {

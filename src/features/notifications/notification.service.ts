@@ -158,44 +158,6 @@ export async function createNotifications(
   return result;
 }
 
-export async function createAdminNotifications(
-  input: Omit<CreateNotificationInput, 'userId' | 'role'>,
-  client: NotificationClient = prisma,
-) {
-  const admins = await client.user.findMany({
-    where: { role: Role.ADMIN, status: 'ACTIVE' },
-    select: { id: true, role: true, email: true, name: true },
-  });
-
-  const result = await createNotifications(
-    admins.map((admin) => ({
-      userId: admin.id,
-      role: admin.role,
-      title: input.title,
-      body: input.body,
-      studentId: input.studentId,
-      teacherId: input.teacherId,
-      link: input.link,
-    })),
-    client,
-    { email: false },
-  );
-
-  void sendBulkEmail(
-    admins.map((admin) => ({
-      to: admin.email,
-      subject: `DoLearnn admin alert: ${input.title}`,
-      text: `Hello ${admin.name},\n\n${input.body}\n\nSign in to the admin dashboard for more details.`,
-      // Keep the body's line breaks so multi-line details stay readable.
-      html: `<p>Hello ${escapeHtml(admin.name)},</p><p>${escapeHtml(input.body).replace(/\n/g, '<br>')}</p><p>Sign in to the admin dashboard for more details.</p>`,
-    })),
-  ).catch((error) => {
-    console.error('Could not send admin email notifications', error);
-  });
-
-  return result;
-}
-
 export function listNotifications(userId: string) {
   return prisma.notification.findMany({
     where: { userId },

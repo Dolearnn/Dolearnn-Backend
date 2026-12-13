@@ -250,6 +250,8 @@ model User {
   handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
   weeklyGoal          WeeklyGoal?
   selfChecks          SelfCheck[]
+  nudges              Nudge[]
+  handledAlerts       AdminAlert[]
 
   // DoLearnn Admissions
   admProfile           AdmProfile?
@@ -830,6 +832,47 @@ model WatchSettings {
   proEndingDays   Int      @default(5)
   freeLimitDays   Int      @default(3)
   updatedAt       DateTime @default(now()) @updatedAt
+}
+
+// One row per reminder sent to a learner. The unique index is the rule "at most
+// one a day" (day is YYYY-MM-DD, Lagos). Class messages and receipts are not here.
+model Nudge {
+  id             String   @id @default(cuid())
+  userId         String
+  day            String
+  kind           String
+  title          String
+  link           String?
+  notificationId String?
+  emailed        Boolean  @default(false)
+  sentAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day])
+  @@index([kind, sentAt])
+}
+
+// The admin bell, one list for every admin. level is ACT_NOW, TODAY or FYI.
+// An index the schema cannot show (prisma/phase2-notifications.sql) allows one
+// row per key while resolvedAt is empty.
+model AdminAlert {
+  id          String    @id @default(cuid())
+  key         String
+  kind        String
+  level       String
+  title       String
+  body        String
+  link        String?
+  createdAt   DateTime  @default(now())
+  handledAt   DateTime?
+  handledById String?
+  // When its reason went away (an event: when it was handled).
+  resolvedAt  DateTime?
+
+  handledBy User? @relation(fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([level, createdAt])
 }
 
 // My Week: the learner's weekly targets, kept until they change them.

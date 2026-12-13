@@ -1,7 +1,6 @@
 import { LeadSource } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { createTtlCache } from '../../lib/ttl-cache';
-import { createAdminNotifications } from '../notifications/notification.service';
 import type {
   CreateNewsletterLeadInput,
   CreateWaitlistEntryInput,
@@ -48,11 +47,11 @@ async function upsertLead(params: {
         },
       });
 
-  return { lead, isRepeat: !!existing };
+  return { lead };
 }
 
 export async function createWaitlistEntry(input: CreateWaitlistEntryInput) {
-  const { lead, isRepeat } = await upsertLead({
+  const { lead } = await upsertLead({
     source: LeadSource.WAITLIST,
     fullName: input.fullName,
     email: input.email,
@@ -60,23 +59,13 @@ export async function createWaitlistEntry(input: CreateWaitlistEntryInput) {
     userType: input.userType,
   });
 
-  await createAdminNotifications({
-    title: isRepeat ? 'Waitlist entry updated' : 'New waitlist entry',
-    body: `${lead.fullName?.trim() || 'A lead'} ${isRepeat ? 'updated their waitlist details' : 'joined the waitlist'}. User type: ${lead.userType || 'not provided'}. Email: ${lead.email}. WhatsApp: ${lead.phone || 'not provided'}. Total submissions: ${lead.submissionCount}.`,
-  });
-
   return { ok: true, leadId: lead.id };
 }
 
 export async function createNewsletterLead(input: CreateNewsletterLeadInput) {
-  const { lead, isRepeat } = await upsertLead({
+  const { lead } = await upsertLead({
     source: LeadSource.NEWSLETTER,
     email: input.email,
-  });
-
-  await createAdminNotifications({
-    title: isRepeat ? 'Newsletter subscription refreshed' : 'New newsletter subscriber',
-    body: `${lead.email} ${isRepeat ? 'submitted the newsletter form again' : 'subscribed from the landing page updates form'}. Total submissions: ${lead.submissionCount}.`,
   });
 
   return { ok: true, leadId: lead.id };

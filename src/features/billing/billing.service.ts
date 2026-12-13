@@ -12,7 +12,8 @@ import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { naira } from '../../lib/pricing';
 import { applyConsultationTransaction, isAdmissionsReference } from '../admissions/consult.service';
-import { createAdminNotifications, createNotification } from '../notifications/notification.service';
+import { raiseAdminAlert } from '../alerts/alerts.service';
+import { createNotification } from '../notifications/notification.service';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { ProductEvent, eventAction, trackEvent } from '../metrics/events';
 import { assertDetailsComplete } from './checkout-details';
@@ -373,10 +374,6 @@ async function announce(purchaseId: string) {
     body: `Thank you! Your ${name} (${naira(purchase.amount)}) is active until ${lagosDate(purchase.endsAt)}. Unlimited quizzes, full UTME papers and live classes are now open. Tap to see your class times.`,
     link: '/student/classes',
   }).catch((error) => console.error('Could not send the payment notification', error));
-  await createAdminNotifications({
-    title: 'New plan payment',
-    body: `${purchase.user.name} (${purchase.user.email}) paid ${naira(purchase.amount)} for ${name} via ${purchase.gateway === PaymentGateway.PAYSTACK ? `Paystack${purchase.channel ? ` (${purchase.channel})` : ''}` : 'an offline payment'}. Reference ${purchase.reference}.`,
-  }).catch((error) => console.error('Could not send the admin payment alert', error));
 }
 
 /** Applies what Paystack says about a payment. Returns the purchase, if ours. */
@@ -398,9 +395,12 @@ async function applyTransaction(transaction: PaystackTransaction) {
   // Never trust a payment for less than the price we asked for.
   if (transaction.currency !== 'NGN' || transaction.amount < purchase.amount * 100) {
     console.error('Paystack amount mismatch', transaction.reference, transaction.amount, transaction.currency);
-    await createAdminNotifications({
-      title: 'Payment needs checking',
+    await raiseAdminAlert({
+      kind: 'PAYMENT_CHECK',
+      key: `check:${transaction.reference}`,
+      title: 'A payment needs checking',
       body: `Paystack reference ${transaction.reference} reported ${transaction.currency} ${transaction.amount / 100}, but the plan costs ${naira(purchase.amount)}. Pro was not switched on.`,
+      link: '/admin/payments',
     }).catch(() => undefined);
     return purchase;
   }

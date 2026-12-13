@@ -12,7 +12,8 @@ import {
 import { z } from 'zod';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
-import { createAdminNotifications, createNotification } from '../notifications/notification.service';
+import { raiseAdminAlert } from '../alerts/alerts.service';
+import { createNotification } from '../notifications/notification.service';
 import { AuditCategory } from '../audit/audit.service';
 import { refreshRating } from './consult.service';
 import { currentSession, optionalText, paginate, toNumber } from './shared';
@@ -444,9 +445,11 @@ export async function createTicket(userId: string, input: z.infer<typeof ticketS
   const ticket = await prisma.admTicket.create({
     data: { userId, kind: input.kind, subject: input.subject, body: input.body, entityType: input.entityType ?? (input.kind === 'BOOKING_DISPUTE' ? 'BOOKING' : null), entityId: input.entityId ?? null },
   });
-  await createAdminNotifications({
-    title: input.kind === 'DATA_ISSUE' ? 'Admissions data reported' : input.kind === 'BOOKING_DISPUTE' ? 'Consultation dispute' : 'Admissions support request',
-    body: `${input.subject}\n\n${input.body.slice(0, 500)}`,
+  await raiseAdminAlert({
+    kind: input.kind === 'BOOKING_DISPUTE' ? 'DISPUTE' : 'ADMISSIONS_REQUEST',
+    key: `ticket:${ticket.id}`,
+    title: input.kind === 'BOOKING_DISPUTE' ? `Consultation dispute: ${input.subject}` : input.subject,
+    body: input.body.slice(0, 300),
     link: '/admissions/manage/tickets',
   }).catch(() => undefined);
   return ticket;

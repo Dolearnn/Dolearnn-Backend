@@ -1,13 +1,12 @@
 import { AccountStatus, PlanProduct, PlanPurchaseStatus, Role } from '@prisma/client';
 import { env } from '../../config/env';
-import { sendEmail } from '../../lib/email';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { lagosDay } from '../quiz/quiz.service';
 import { unsubscribeLink } from '../reminders/reminders.service';
 import { subscriptionOf } from './billing.service';
 import { getRules } from './plans';
-import { messageSent } from '../metrics/events';
+import { emailsAllowed, isQuietHour, sendNudge } from '../nudges/nudges';
 
 /*
  * Pro never renews by itself. Before it runs out the learner hears from us
@@ -19,9 +18,6 @@ import { messageSent } from '../metrics/events';
  *   - The notification is the record of what was sent, so each message goes
  *     once per ending, even across restarts.
  */
-const SWEEP_EVERY_MS = 60 * 60 * 1000;
-const FIRST_SEND_HOUR = 9;
-const LAST_SEND_HOUR = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Plans ending further out than this get nothing yet.
 const LOOK_AHEAD_DAYS = 6;
@@ -134,6 +130,7 @@ export function buildRenewalEmail(
  * who would get one: nothing is sent or recorded.
  */
 export async function sendRenewalReminders({ now = new Date(), dryRun = false } = {}) {
+  if (isQuietHour(now)) return { considered: 0, sent: 0, planned: [] };
   const rules = await getRules();
   const from = new Date(now.getTime() - (rules.graceDays + ENDED_NOTE_WITHIN_DAYS + 1) * DAY_MS);
   const to = new Date(now.getTime() + LOOK_AHEAD_DAYS * DAY_MS);
@@ -207,32 +204,23 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
       graceDays: rules.graceDays,
       daysLeft: daysBetween(lagosDay(now), lagosDay(proUntil)),
     });
-    const byEmail = env.REMINDER_EMAILS_ENABLED && !user.emailRemindersOff;
+    const byEmail = emailsAllowed(user);
     planned.push({ email: user.email, stage, byEmail });
     if (dryRun) continue;
 
-    // Stamped with `now` so the "already sent" check above holds for any clock.
-    await prisma.notification.create({
-      data: { userId: user.id, role: user.role, title: message.title, body: message.body, link: path, createdAt: now },
-    });
-
-    let emailed = false;
-    if (byEmail) {
-      try {
-        await sendEmail(buildRenewalEmail(user, message, `${frontend}${path}`));
-        emailed = true;
-      } catch (error) {
-        console.error('Renewal email failed:', (error as Error).message);
-      }
-    }
-
-    messageSent({
+    // Its notification is stamped with `now`, so the "already sent" check above holds for any clock.
+    const { sent: went, emailed } = await sendNudge(
       user,
-      kind: `renewal_${stage.toLowerCase()}`,
-      title: message.title,
-      channels: emailed ? ['in_app', 'email'] : ['in_app'],
-      link: path,
-    });
+      {
+        kind: `renewal_${stage.toLowerCase()}`,
+        ...message,
+        path,
+        email: buildRenewalEmail(user, message, `${frontend}${path}`),
+        spacing: false,
+      },
+      now,
+    );
+    if (!went) continue;
     recordActivity({
       actor: null,
       action: 'PLAN_RENEWAL_REMINDER_SENT',
@@ -246,27 +234,4 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
   }
 
   return { considered: users.length, sent, planned };
-}
-
-/** Hourly check; messages go out between 9 am and 9 pm Nigerian time. */
-export function startRenewalReminders() {
-  let running = false;
-  const run = () => {
-    const hour = new Date(Date.now() + 60 * 60 * 1000).getUTCHours();
-    if (running || hour < FIRST_SEND_HOUR || hour > LAST_SEND_HOUR) return;
-    running = true;
-    sendRenewalReminders()
-      .then(({ sent }) => {
-        if (sent > 0) console.info(`Sent ${sent} renewal reminder(s).`);
-      })
-      .catch((error) => console.error('Renewal reminders failed:', (error as Error).message))
-      .finally(() => {
-        running = false;
-      });
-  };
-
-  run();
-  const timer = setInterval(run, SWEEP_EVERY_MS);
-  timer.unref();
-  return timer;
 }

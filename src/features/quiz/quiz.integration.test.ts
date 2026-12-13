@@ -10,6 +10,7 @@ import {
   getAttempt,
   getProgress,
   isIncomplete,
+  lagosDay,
   sameTopics,
   saveAnswers,
   startAttempt,
@@ -317,7 +318,7 @@ describe('quiz integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABASE_U
   });
 
   test('the day-2 mission goes once, to yesterday\'s sign-ups who have not practised today', async () => {
-    const now = new Date();
+    const now = new Date(`${lagosDay(new Date())}T18:10:00+01:00`);
     const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const idle = await makeUser('STUDENT');
     const busy = await makeUser('STUDENT');

@@ -153,6 +153,12 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   // Plans and payments. Checkout and class joins write their own product event
   // (src/features/metrics/events.ts); only failures come from here.
   r('PUT', '/admin/metrics/test-accounts', 'TEST_ACCOUNT_CHANGED', C.ADMIN, 'USER', 'Changed a test account', 'change a test account', { explicit: true }),
+  r('POST', '/admin/alerts/:id/handle', 'ADMIN_ALERT_HANDLED', C.ADMIN, 'ADMIN_ALERT', 'Handled an Act-now item', 'handle an Act-now item', {
+    detail: ({ response }) => str(response?.alert?.title),
+  }),
+  r('POST', '/admin/alerts/:id/reopen', 'ADMIN_ALERT_REOPENED', C.ADMIN, 'ADMIN_ALERT', 'Put an Act-now item back', 'put an Act-now item back', {
+    detail: ({ response }) => str(response?.alert?.title),
+  }),
   r('POST', '/admin/watch/flags/:id/handle', 'WATCH_FLAG_HANDLED', C.ADMIN, 'WATCH_FLAG', 'Handled a student to watch', 'handle a student to watch', {
     detail: ({ response }) => join(str(response?.flag?.user?.name), words(response?.flag?.type)),
   }),

@@ -7,6 +7,7 @@ import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { getPlan, subscriptionOf } from '../billing/billing.service';
 import { getRules, invalidatePlans } from '../billing/plans';
 import { lagosDay } from '../quiz/quiz.service';
+import { isQuietHour } from '../nudges/nudges';
 import { unsubscribeLink } from '../reminders/reminders.service';
 import {
   CLASS_DEPARTMENTS,
@@ -360,6 +361,7 @@ export async function addRecording(
   actor: Actor,
   id: string,
   input: { recordingUrl?: string | null; notesUrl?: string | null; notes?: string | null },
+  now = new Date(),
 ) {
   const current = await prisma.liveClass.findUnique({ where: { id } });
   if (!current) throw new AppError(404, 'Class not found.');
@@ -372,14 +374,25 @@ export async function addRecording(
       recordingUrl: input.recordingUrl ?? null,
       notesUrl: input.notesUrl ?? null,
       notes: input.notes ?? null,
-      recordingAddedAt: hasSomething ? current.recordingAddedAt ?? new Date() : null,
+      recordingAddedAt: hasSomething ? current.recordingAddedAt ?? now : null,
     },
     include: classInclude,
   });
   recordActivity({ actor, action: 'CLASS_RECORDING_ADDED', entityType: 'LIVE_CLASS', entityId: id, category: AuditCategory.TUTORING, summary: `Added the recording and notes for ${row.subjectName} on ${lagosDay(row.startsAt)}` });
 
-  if (hasSomething && row.published && !row.cancelledAt) await tellWhoMissed(row);
+  // Added late in the evening: learners hear about it in the morning.
+  if (hasSomething && row.published && !row.cancelledAt && !isQuietHour(now)) await tellWhoMissed(row);
   return adminView(row);
+}
+
+/** Morning catch-up for recordings added between 9 pm and 7 am. */
+export async function tellWhoMissedLater(now = new Date()) {
+  if (isQuietHour(now)) return;
+  const rows = await prisma.liveClass.findMany({
+    where: { published: true, cancelledAt: null, missedSentAt: null, recordingAddedAt: { gte: new Date(now.getTime() - DAY_MS) } },
+    include: classInclude,
+  });
+  for (const row of rows) await tellWhoMissed(row);
 }
 
 async function tellWhoMissed(row: ClassRow) {

@@ -2,10 +2,9 @@ import { createApp } from './app';
 import { startAdmissionsSweeper } from './features/admissions/sweeper';
 import { env } from './config/env';
 import { startAttendanceAutoConfirm } from './features/sessions/attendance-auto-confirm';
-import { startReminderEmails } from './features/reminders/reminders.service';
 import { startLessonReminders } from './features/reminders/lesson-reminders';
-import { startDayTwoMissions } from './features/reminders/day-two-mission';
-import { startRenewalReminders } from './features/billing/renewal-reminders';
+import { startStudentMessages } from './features/nudges/student-flow';
+import { startAdminAlerts } from './features/alerts/alerts.service';
 import { startClassReminders } from './features/classes/class-reminders';
 import { startWatchFlags } from './features/watch/watch.service';
 import { describeEmailConfig } from './lib/email';
@@ -25,13 +24,13 @@ const server = app.listen(env.PORT, () => {
   console.log(`DoLearnn API listening on http://localhost:${env.PORT}`);
   console.log(describeEmailConfig());
   startAttendanceAutoConfirm();
-  startReminderEmails();
+  console.log(`Reminder emails: ${env.REMINDER_EMAILS_ENABLED ? 'on' : 'off (set REMINDER_EMAILS_ENABLED=true to turn on)'}`);
+  startStudentMessages();
   startLessonReminders();
-  startDayTwoMissions();
-  startRenewalReminders();
   startClassReminders();
   startAdmissionsSweeper();
   startWatchFlags();
+  startAdminAlerts();
 });
 
 server.on('error', (error: NodeJS.ErrnoException) => {

@@ -6,7 +6,8 @@ import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { sendEmail } from '../../lib/email';
-import { createAdminNotifications } from '../notifications/notification.service';
+import { refreshAlertsSoon } from '../alerts/alerts.service';
+import { sendWelcome } from '../nudges/nudges';
 import { signupFields } from '../metrics/signup-source';
 import type {
   ChangePasswordInput,
@@ -24,9 +25,11 @@ const googleClient = new OAuth2Client();
 const BCRYPT_ROUNDS = 10;
 // Wrong passwords in a row before the admins are told a learner is stuck.
 export const LOCKOUT_ALERT_AFTER = 3;
-// Where an admin's "locked out" notification points; the dashboard turns it
-// into a "Send reset link" button.
-export const unlockLink = (userId: string) => `/admin/unlock/${userId}`;
+
+/** Sign-up must never fail or wait because a message could not be sent. */
+function welcome(user: User) {
+  void sendWelcome(user).catch((error) => console.error('Could not send the welcome:', (error as Error).message));
+}
 
 function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
@@ -189,17 +192,10 @@ export async function registerAccount(input: RegisterInput) {
         throw error;
       });
 
-    await createAdminNotifications(
-      {
-        title: 'New learner registered',
-        body: `${name} just created an account. Email: ${email}. WhatsApp: ${whatsapp ?? 'not provided'}.`,
-      },
-      tx,
-    );
-
     return created;
   });
 
+  welcome(user);
   return authResponse(user);
 }
 
@@ -232,13 +228,7 @@ async function recordFailedSignIn(user: Pick<User, 'id' | 'name' | 'email'>) {
   // Told once per run of failures, on the third, not on every one after it.
   if (rows[0]?.failedSignIns !== LOCKOUT_ALERT_AFTER) return;
 
-  await createAdminNotifications({
-    title: 'Learner locked out',
-    body: `${user.name} has entered the wrong password ${LOCKOUT_ALERT_AFTER} times in a row. Send them a reset link so they can get back in.`,
-    link: unlockLink(user.id),
-  }).catch((error) => {
-    console.error('Could not raise the lockout alert:', (error as Error).message);
-  });
+  refreshAlertsSoon();
 }
 
 async function clearFailedSignIns(userId: string) {
@@ -305,16 +295,9 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
         },
       });
 
-      await createAdminNotifications(
-        {
-          title: 'New learner registered',
-          body: `${googleUser.name} just signed up with Google. Email: ${googleUser.email}.`,
-        },
-        tx,
-      );
-
       return created;
     });
+    welcome(user);
     return authResponse(user);
   }
 
