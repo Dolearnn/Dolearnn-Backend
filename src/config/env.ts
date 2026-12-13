@@ -39,6 +39,9 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .optional()
     .transform((value) => value === 'true'),
+  // Admins who may see emails and IP addresses in the Activity log, separated
+  // by commas. Empty: nobody sees them.
+  SUPER_ADMIN_EMAILS: optionalNonEmptyString,
   GOOGLE_CLIENT_ID: optionalNonEmptyString,
   EMAIL_PROVIDER: z.enum(['resend', 'sendgrid', 'smtp']).optional(),
   EMAIL_FROM_EMAIL: senderEmail,

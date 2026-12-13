@@ -103,7 +103,7 @@ let refreshedAt = 0;
 let refreshing: Promise<unknown> | null = null;
 
 /** Refreshes when the last look is over 5 minutes old; requests at the same time share one. */
-async function refreshIfStale() {
+export async function refreshIfStale() {
   if (Date.now() - refreshedAt < REFRESH_EVERY_MS) return;
   refreshing ??= refreshWatchFlags()
     .then(() => {

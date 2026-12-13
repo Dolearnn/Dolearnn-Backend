@@ -154,7 +154,7 @@ export const PERIOD_KINDS = ['week', 'last_week', 'month'] as const;
 export type PeriodKind = (typeof PERIOD_KINDS)[number];
 
 /** Midnight at the start of `date`'s Lagos day, as a UTC instant. */
-function lagosMidnight(date: Date) {
+export function lagosMidnight(date: Date) {
   const lagos = new Date(date.getTime() + LAGOS_OFFSET_MS);
   return new Date(Date.UTC(lagos.getUTCFullYear(), lagos.getUTCMonth(), lagos.getUTCDate()) - LAGOS_OFFSET_MS);
 }
