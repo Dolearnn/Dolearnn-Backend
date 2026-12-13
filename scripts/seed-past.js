@@ -1,7 +1,7 @@
 /*
  * Seeds real past questions from scripts/data/past/<exam>-<subject>.json
  * (built by convert-past-questions.js).
- * jamb-<subject>-pictures.json holds picture questions the source packs left out,
+ * jamb-<subject>-pictures.json holds questions the source packs left out (most need a picture),
  * written by hand with our own drawings, so a converter re-run never loses them.
  *
  * Unlike the original bank (seed-bank.js), a past question keeps its year, its
