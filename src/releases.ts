@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-14', what: 'Invite friends: a friend who signs up with a learner\'s link gets 7 free days of Pro, and the learner gets 7 days when that friend first pays' },
   { day: '2026-12-13', what: '815 new JAMB practice questions in IRS, French, Arabic, Yoruba, Igbo and Hausa' },
   { day: '2026-12-13', what: 'Improvement card: students share a 10+ point retake gain, with their own sign-up link' },
   { day: '2026-12-13', what: 'Simpler admin menu: 9 items instead of 13' },

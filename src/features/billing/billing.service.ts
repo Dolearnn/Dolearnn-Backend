@@ -17,6 +17,7 @@ import { createNotification } from '../notifications/notification.service';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { ProductEvent, eventAction, trackEvent } from '../metrics/events';
 import { assertDetailsComplete } from './checkout-details';
+import { bringBonusesForward, currentEnds, lockPlan, rewardInviter, takeBackReward } from './pro-bonus';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
@@ -62,6 +63,9 @@ type PaidPurchase = {
   refundedAt: Date | null;
 };
 
+/** Free days from an invite. */
+type FreeDays = { startsAt: Date; endsAt: Date; cancelledAt: Date | null };
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -71,45 +75,53 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  *   EXPIRED    it ran out longer ago: back on the free plan
  *   CANCELLED  the latest payment was refunded
  *   NONE       never paid
+ * Free days from an invite are Pro too (ACTIVE, with `free` true while they
+ * are running), but they have no grace days and leave no "expired" plan.
  * Nothing is deleted when a plan ends: scores and history stay as they are.
  */
-export function subscriptionOf(purchases: PaidPurchase[], graceDays: number, now = new Date()) {
+export function subscriptionOf(purchases: PaidPurchase[], graceDays: number, now = new Date(), freeDays: FreeDays[] = []) {
   const live = purchases.filter(
     (purchase): purchase is PaidPurchase & { startsAt: Date; endsAt: Date } =>
       !purchase.refundedAt && purchase.startsAt !== null && purchase.endsAt !== null,
   );
-  const lastEnd = (rows: typeof live) =>
+  const free = freeDays.filter((bonus) => !bonus.cancelledAt);
+  const lastEnd = (rows: Array<{ endsAt: Date }>) =>
     rows.reduce<Date | null>((latest, row) => (!latest || row.endsAt > latest ? row.endsAt : latest), null);
 
-  const active = live.find((purchase) => purchase.startsAt <= now && purchase.endsAt > now);
-  if (active) {
+  const covers = (row: { startsAt: Date; endsAt: Date }) => row.startsAt <= now && row.endsAt > now;
+  const active = live.find(covers);
+  if (active || free.some(covers)) {
     return {
       plan: 'PRO' as const,
       status: 'ACTIVE' as SubscriptionStatus,
-      product: active.product,
-      // The end of everything paid for, including a plan queued after this one.
-      proUntil: lastEnd(live.filter((purchase) => purchase.endsAt > now)),
+      product: active?.product ?? null,
+      // The end of all of it, including a plan or free days queued after this one.
+      proUntil: lastEnd([...live, ...free].filter((row) => row.endsAt > now)),
       graceUntil: null as Date | null,
+      free: !active,
     };
   }
 
   const ended = live.filter((purchase) => purchase.endsAt <= now);
   const endedAt = lastEnd(ended);
-  const graceUntil = endedAt ? new Date(endedAt.getTime() + graceDays * DAY_MS) : null;
+  // Free days that followed the paid time already gave longer than grace would.
+  const followedByFree = Boolean(endedAt && free.some((bonus) => bonus.endsAt <= now && bonus.endsAt > endedAt));
+  const graceUntil = endedAt && !followedByFree ? new Date(endedAt.getTime() + graceDays * DAY_MS) : null;
   if (endedAt && graceUntil && now < graceUntil) {
     const last = ended.find((purchase) => purchase.endsAt.getTime() === endedAt.getTime())!;
-    return { plan: 'PRO' as const, status: 'GRACE' as SubscriptionStatus, product: last.product, proUntil: endedAt, graceUntil };
+    return { plan: 'PRO' as const, status: 'GRACE' as SubscriptionStatus, product: last.product, proUntil: endedAt, graceUntil, free: false };
   }
 
   const latest = [...purchases].sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0))[0];
   const status: SubscriptionStatus = !latest ? 'NONE' : latest.refundedAt ? 'CANCELLED' : endedAt ? 'EXPIRED' : 'NONE';
-  return { plan: 'FREE' as const, status, product: null, proUntil: null as Date | null, graceUntil: null as Date | null };
+  return { plan: 'FREE' as const, status, product: null, proUntil: null as Date | null, graceUntil: null as Date | null, free: false };
 }
 
 /** The learner's plan right now. Pro includes the grace days after a plan ends. */
 export async function getPlan(userId: string, now = new Date()) {
-  const [rules, purchases] = await Promise.all([
+  const [rules, freeDays, purchases] = await Promise.all([
     getRules(),
+    prisma.proBonus.findMany({ where: { userId, cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } }),
     prisma.planPurchase.findMany({
       where: { userId, status: PlanPurchaseStatus.PAID },
       orderBy: { paidAt: 'desc' },
@@ -117,7 +129,7 @@ export async function getPlan(userId: string, now = new Date()) {
       select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
     }),
   ]);
-  return subscriptionOf(purchases, rules.graceDays, now);
+  return subscriptionOf(purchases, rules.graceDays, now, freeDays);
 }
 
 // Only learner accounts have limits; teachers and admins try quizzes freely.
@@ -298,27 +310,25 @@ async function activatePurchase(
     const purchase = await db.planPurchase.findUnique({ where: { id: purchaseId } });
     if (!purchase) return null;
     // One activation at a time per learner, so two passes never overlap.
-    await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${purchase.userId}))`;
+    await lockPlan(db, purchase.userId);
 
     const fresh = await db.planPurchase.findUnique({ where: { id: purchaseId } });
     if (!fresh || fresh.status === PlanPurchaseStatus.PAID) return { purchase: fresh, activated: false };
 
     const now = new Date();
     const [current, plan, rules] = await Promise.all([
-      db.planPurchase.aggregate({
-        where: { userId: fresh.userId, status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: now } },
-        _max: { endsAt: true },
-      }),
+      currentEnds(db, fresh.userId, now),
       getPlanRow(fresh.product),
       getRules(),
     ]);
     const days = fresh.days ?? plan.days;
-    // A renewal (monthly to 3-month, say) starts when the current period ends.
-    const startsAt = current._max.endsAt ?? now;
+    // A renewal (monthly to 3-month, say) starts when the current period ends,
+    // free days included.
+    const startsAt = current.last ?? now;
     // Paid before the first class cycle: Pro is on at once, and the days are
     // counted from the cycle start.
     const countFrom =
-      !current._max.endsAt && rules.cycleStartsAt && rules.cycleStartsAt > now ? rules.cycleStartsAt : startsAt;
+      !current.paid && rules.cycleStartsAt && rules.cycleStartsAt > startsAt ? rules.cycleStartsAt : startsAt;
     const endsAt = addDays(countFrom, days);
 
     const updated = await db.planPurchase.update({
@@ -409,7 +419,10 @@ async function applyTransaction(transaction: PaystackTransaction) {
     channel: transaction.channel ?? null,
     paidAt: transaction.paid_at ? new Date(transaction.paid_at) : undefined,
   });
-  if (result?.activated) void announce(purchase.id);
+  if (result?.activated) {
+    void announce(purchase.id);
+    await rewardInviter(purchase.userId);
+  }
   return result?.purchase ?? purchase;
 }
 
@@ -506,7 +519,10 @@ export async function recordOfflinePurchase(
       throw error;
     });
   const result = await activatePurchase(purchase.id, {});
-  if (result?.activated) void announce(purchase.id);
+  if (result?.activated) {
+    void announce(purchase.id);
+    await rewardInviter(learner.id);
+  }
 
   recordActivity({
     actor: { id: admin.id, role: admin.role, email: admin.email },
@@ -536,7 +552,7 @@ export async function refundPurchase(admin: BillingUser, purchaseId: string, inp
     if (!purchase || purchase.status !== PlanPurchaseStatus.PAID) {
       throw new AppError(404, 'Payment not found');
     }
-    await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${purchase.userId}))`;
+    await lockPlan(db, purchase.userId);
     const fresh = await db.planPurchase.findUnique({ where: { id: purchaseId } });
     if (fresh?.refundedAt) throw new AppError(409, 'This payment has already been refunded.');
 
@@ -556,8 +572,12 @@ export async function refundPurchase(admin: BillingUser, purchaseId: string, inp
         paidAt: now,
       },
     });
+    await bringBonusesForward(db, purchase.userId, now);
     return { purchase, reversal };
   });
+  await takeBackReward(result.purchase.userId).catch((error) =>
+    console.error('Could not take back the invite reward:', (error as Error).message),
+  );
 
   recordActivity({
     actor: { id: admin.id, role: admin.role, email: admin.email },
@@ -713,12 +733,13 @@ async function listSubscriptions(
         where: { status: PlanPurchaseStatus.PAID },
         select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
       },
+      proBonuses: { where: { cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } },
     },
   });
 
   return users
     .map((user) => {
-      const sub = subscriptionOf(user.planPurchases, graceDays, now);
+      const sub = subscriptionOf(user.planPurchases, graceDays, now, user.proBonuses);
       const paid = user.planPurchases.filter((purchase) => !purchase.refundedAt && purchase.endsAt);
       const last = paid.sort((a, b) => b.endsAt!.getTime() - a.endsAt!.getTime())[0];
       return {

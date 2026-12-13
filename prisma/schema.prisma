@@ -251,6 +251,7 @@ model User {
   arenaChallenges     ArenaChallenge[]
   arenaEntries        ArenaEntry[]
   planPurchases       PlanPurchase[]
+  proBonuses          ProBonus[]
   liveClassAttendance LiveClassAttendance[]
   watchFlags          WatchFlag[]
   handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
@@ -747,6 +748,26 @@ model PlanPurchase {
 
   @@index([userId, status, endsAt])
   @@index([status, paidAt])
+}
+
+// Free days of Pro from an invite (see src/features/billing/pro-bonus.ts).
+// Not payments: never counted as money, payers or renewals.
+model ProBonus {
+  id          String    @id @default(cuid())
+  userId      String
+  // The invited friend whose payment earned the days. Unique: one reward per
+  // friend, ever. Null for the days a friend gets on signing up.
+  friendId    String?   @unique
+  days        Int
+  startsAt    DateTime
+  endsAt      DateTime
+  // Taken back because the friend's payment was refunded.
+  cancelledAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, endsAt])
 }
 
 // What can be bought. `product` is a PlanProduct value, kept as text so a new

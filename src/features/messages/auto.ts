@@ -251,6 +251,20 @@ export const AUTO_MESSAGES: AutoDefinition[] = [
     },
     sample: plan,
   },
+  {
+    kind: 'free_days_ending',
+    name: 'Free days of Pro end tomorrow',
+    when: 'The day before the 7 free days from an invite end, if they have never paid',
+    channels: BOTH,
+    goal: 'PAY',
+    acted: 'Paid for Pro',
+    template: {
+      title: 'Your free days of Pro end tomorrow',
+      body: 'Keep unlimited practice and live classes with {plan} for {price}. If you do nothing you move to Free, and your scores stay.',
+      cta: 'Keep Pro',
+    },
+    sample: plan,
+  },
 ];
 
 const definitionOf = (kind: string) => AUTO_MESSAGES.find((message) => message.kind === kind);

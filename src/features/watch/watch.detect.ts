@@ -188,14 +188,25 @@ async function stuckTopics(limits: WatchThresholds, now: Date): Promise<Found[]>
   }));
 }
 
-/** When each learner's paid time runs out, queued renewals included. */
+/** When each payer's time runs out, queued renewals and free days from invites included. */
 export async function paidUntil() {
   const rows = await prisma.planPurchase.groupBy({
     by: ['userId'],
     where: { status: PlanPurchaseStatus.PAID, refundedAt: null, user: { ...learnerWhere, status: 'ACTIVE' } },
     _max: { endsAt: true },
   });
-  return new Map(rows.flatMap((row) => (row._max.endsAt ? [[row.userId, row._max.endsAt] as const] : [])));
+  const free = await prisma.proBonus.groupBy({
+    by: ['userId'],
+    where: { cancelledAt: null, userId: { in: rows.map((row) => row.userId) } },
+    _max: { endsAt: true },
+  });
+  const freeUntil = new Map(free.map((row) => [row.userId, row._max.endsAt]));
+  return new Map(
+    rows.flatMap((row) => {
+      const ends = [row._max.endsAt, freeUntil.get(row.userId)].flatMap((end) => (end ? [end.getTime()] : []));
+      return row._max.endsAt ? [[row.userId, new Date(Math.max(...ends))] as const] : [];
+    }),
+  );
 }
 
 function proEnding(limits: WatchThresholds, now: Date, paid: Map<string, Date>): Found[] {

@@ -8,6 +8,7 @@ import { prisma } from '../../lib/prisma';
 import { sendEmail } from '../../lib/email';
 import { refreshAlertsSoon } from '../alerts/alerts.service';
 import { sendWelcome } from '../nudges/nudges';
+import { announceWelcomeDays, welcomeDays } from '../billing/pro-bonus';
 import { inviterId } from '../invites/invites.service';
 import { signupFields } from '../metrics/signup-source';
 import type {
@@ -29,6 +30,7 @@ export const LOCKOUT_ALERT_AFTER = 3;
 
 /** Sign-up must never fail or wait because a message could not be sent. */
 function welcome(user: User) {
+  if (user.referredById) void announceWelcomeDays(user);
   void sendWelcome(user).catch((error) => console.error('Could not send the welcome:', (error as Error).message));
 }
 
@@ -182,6 +184,7 @@ export async function registerAccount(input: RegisterInput) {
           role: Role.STUDENT,
           ...signupFields(email, input.source),
           referredById,
+          ...(referredById ? { proBonuses: welcomeDays() } : {}),
           learnerProfile: { create: {} },
           parentProfile: { create: { whatsapp } },
         },
@@ -295,6 +298,7 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
           role: Role.STUDENT,
           ...signupFields(googleUser.email, input.source),
           referredById,
+          ...(referredById ? { proBonuses: welcomeDays() } : {}),
           learnerProfile: { create: {} },
           parentProfile: { create: {} },
         },

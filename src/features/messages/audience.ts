@@ -78,7 +78,10 @@ function loadLearners(where: Prisma.Sql, subjectId: string | null = null) {
            u."emailRemindersOff" AS "emailOff", u."failedSignIns",
            COALESCE(lp."whatsapp", pp."whatsapp") AS "whatsapp", lp."stage",
            act."days" AS "activeDays", act."last" AS "lastActiveAt",
-           (SELECT MAX(p."endsAt") FROM "PlanPurchase" p WHERE p."userId" = u."id" AND p."status" = 'PAID' AND p."refundedAt" IS NULL) AS "proUntil",
+           -- Free days from an invite push a payer's end date back. Alone they are not a plan to renew.
+           (SELECT GREATEST(MAX(p."endsAt"), (SELECT MAX(b."endsAt") FROM "ProBonus" b WHERE b."userId" = u."id" AND b."cancelledAt" IS NULL))
+              FROM "PlanPurchase" p WHERE p."userId" = u."id" AND p."status" = 'PAID' AND p."refundedAt" IS NULL
+              HAVING COUNT(*) > 0) AS "proUntil",
            (SELECT a."scorePercent" FROM "QuizAttempt" a
               WHERE a."userId" = u."id" AND a."status" = 'SUBMITTED' AND NOT a."isReview"
               ORDER BY a."submittedAt" DESC LIMIT 1) AS "score",

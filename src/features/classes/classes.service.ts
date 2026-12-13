@@ -65,16 +65,21 @@ function adminView(row: ClassRow) {
 // Who is on Pro, and where each learner is placed
 // ---------------------------------------------------------------------------
 
-/** Learners whose Pro (including grace days) is on now. */
+/** Learners whose Pro (grace days and free days from an invite included) is on now. */
 export async function listProLearners(now = new Date()) {
   const { graceDays } = await getRules();
   const users = await prisma.user.findMany({
     where: {
       role: { in: [Role.STUDENT, Role.PARENT] },
       status: 'ACTIVE',
-      planPurchases: {
-        some: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: new Date(now.getTime() - graceDays * DAY_MS) } },
-      },
+      OR: [
+        {
+          planPurchases: {
+            some: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: { gt: new Date(now.getTime() - graceDays * DAY_MS) } },
+          },
+        },
+        { proBonuses: { some: { cancelledAt: null, endsAt: { gt: now } } } },
+      ],
     },
     select: {
       id: true,
@@ -87,9 +92,10 @@ export async function listProLearners(now = new Date()) {
         where: { status: PlanPurchaseStatus.PAID },
         select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
       },
+      proBonuses: { where: { cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } },
     },
   });
-  return users.filter((user) => subscriptionOf(user.planPurchases, graceDays, now).plan === 'PRO');
+  return users.filter((user) => subscriptionOf(user.planPurchases, graceDays, now, user.proBonuses).plan === 'PRO');
 }
 
 /** Each learner's placement: department from their details, core class from their results. */

@@ -46,7 +46,7 @@ export function selfCheckWeek(now: Date) {
  * on Pro, or joined.
  */
 async function classesOfWeek(userId: string, start: Date) {
-  const [classes, purchases, profile] = await Promise.all([
+  const [classes, purchases, freeDays, profile] = await Promise.all([
     prisma.liveClass.findMany({
       where: { published: true, cancelledAt: null, startsAt: { gte: start, lt: new Date(start.getTime() + WEEK_MS) } },
       orderBy: { startsAt: 'asc' },
@@ -62,6 +62,7 @@ async function classesOfWeek(userId: string, start: Date) {
       where: { userId, status: 'PAID', refundedAt: null },
       select: { startsAt: true, endsAt: true },
     }),
+    prisma.proBonus.findMany({ where: { userId, cancelledAt: null }, select: { startsAt: true, endsAt: true } }),
     prisma.learnerProfile.findUnique({ where: { userId }, select: { department: true } }),
   ]);
   if (classes.length === 0) return [];
@@ -69,7 +70,7 @@ async function classesOfWeek(userId: string, start: Date) {
   return classes
     .map((row) => ({ startsAt: row.startsAt, teacherId: row.teacherId, joined: row.attendance.length > 0, row }))
     .filter(({ row, joined }) => {
-      const onPro = purchases.some((paid) => paid.startsAt && paid.endsAt && paid.startsAt <= row.startsAt && paid.endsAt > row.startsAt);
+      const onPro = [...purchases, ...freeDays].some((pro) => pro.startsAt && pro.endsAt && pro.startsAt <= row.startsAt && pro.endsAt > row.startsAt);
       return joined || (onPro && classFit(row, placement) === 'PLACED');
     })
     .map(({ row: _row, ...own }) => own);

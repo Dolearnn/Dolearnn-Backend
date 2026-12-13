@@ -13,6 +13,8 @@ import { emailsAllowed, isQuietHour, sendNudge } from '../nudges/nudges';
  * three times (5 days before, the day before, on the day), each with a link
  * that opens the Plan page on the plan they had. When the grace days are over
  * they get one last note saying they are on Free now.
+ * A learner who only ever had free days from an invite gets one message, the
+ * day before they end.
  *   - In-app always; email too when reminder emails are on and the learner
  *     has not turned them off.
  *   - The notification is the record of what was sent, so each message goes
@@ -33,6 +35,10 @@ const TITLES: Record<RenewalStage, string> = {
   TODAY: 'Your Pro plan ends today',
   ENDED: 'You are on the Free plan now',
 };
+
+// The message for learners who only had free days from an invite.
+const FREE_DAYS_KIND = 'free_days_ending';
+const FREE_DAYS_TITLE = 'Your free days of Pro end tomorrow';
 
 const PLAN_CODES: Record<string, string> = {
   PRO_MONTH: 'pro_monthly',
@@ -84,10 +90,20 @@ export function renewalMessage(
     stage === 'ENDED'
       ? `Your Pro time is over and nothing was charged. Renew ${input.productName}${price} whenever you are ready to get unlimited practice back.`
       : `Pro does not renew by itself. Renew ${input.productName}${price} to keep unlimited practice.${
-          stage === 'TODAY' ? ` You keep Pro for ${input.graceDays} more days after today, then move to Free.` : ''
+          stage === 'TODAY' && input.graceDays > 0 ? ` You keep Pro for ${input.graceDays} more days after today, then move to Free.` : ''
         }`;
   const title = stage === 'FIVE_DAYS' ? `${TITLES.FIVE_DAYS}${input.daysLeft ?? 5} days` : TITLES[stage];
   return { title, body, cta: stage === 'ENDED' ? 'Get Pro again' : 'Renew Pro' };
+}
+
+/** For someone who has never paid: what they keep, and what it costs to carry on. */
+function freeDaysMessage(input: { productName: string; price: number | null }) {
+  const price = input.price ? ` for ₦${input.price.toLocaleString('en-NG')}` : '';
+  return {
+    title: FREE_DAYS_TITLE,
+    body: `Keep unlimited practice and live classes with ${input.productName}${price}. If you do nothing you move to Free, and your scores stay.`,
+    cta: 'Keep Pro',
+  };
 }
 
 function escapeHtml(value: string) {
@@ -135,20 +151,16 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
   const from = new Date(now.getTime() - (rules.graceDays + ENDED_NOTE_WITHIN_DAYS + 1) * DAY_MS);
   const to = new Date(now.getTime() + LOOK_AHEAD_DAYS * DAY_MS);
 
-  const endingSoon = await prisma.planPurchase.findMany({
-    where: {
-      status: PlanPurchaseStatus.PAID,
-      refundedAt: null,
-      endsAt: { gte: from, lte: to },
-      user: { status: AccountStatus.ACTIVE, role: { in: [Role.STUDENT, Role.PARENT] } },
-    },
-    select: { userId: true },
-    distinct: ['userId'],
-  });
-  if (endingSoon.length === 0) return { considered: 0, sent: 0, planned: [] };
-
+  const ending = { gte: from, lte: to };
   const users = await prisma.user.findMany({
-    where: { id: { in: endingSoon.map((row) => row.userId) } },
+    where: {
+      status: AccountStatus.ACTIVE,
+      role: { in: [Role.STUDENT, Role.PARENT] },
+      OR: [
+        { planPurchases: { some: { status: PlanPurchaseStatus.PAID, refundedAt: null, endsAt: ending } } },
+        { proBonuses: { some: { cancelledAt: null, endsAt: ending } } },
+      ],
+    },
     select: {
       id: true,
       role: true,
@@ -159,33 +171,41 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
         where: { status: PlanPurchaseStatus.PAID },
         select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
       },
+      proBonuses: { where: { cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } },
     },
   });
+  if (users.length === 0) return { considered: 0, sent: 0, planned: [] };
   const plans = await prisma.plan.findMany({ select: { product: true, name: true, price: true, active: true } });
   const frontend = env.FRONTEND_URL.replace(/\/$/, '');
 
-  const planned: Array<{ email: string; stage: RenewalStage; byEmail: boolean }> = [];
+  const planned: Array<{ email: string; stage: RenewalStage | 'FREE_DAYS'; byEmail: boolean }> = [];
   let sent = 0;
 
   for (const user of users) {
     const purchases = user.planPurchases;
-    const sub = subscriptionOf(purchases, rules.graceDays, now);
-    // An expired plan has no proUntil; use the end of the last paid time.
-    const lastEnd = purchases
-      .filter((purchase) => !purchase.refundedAt && purchase.endsAt)
-      .reduce<Date | null>((latest, purchase) => (!latest || purchase.endsAt! > latest ? purchase.endsAt! : latest), null);
-    const proUntil = sub.proUntil ?? lastEnd;
+    const sub = subscriptionOf(purchases, rules.graceDays, now, user.proBonuses);
+    const latestEnd = (rows: Array<{ endsAt: Date | null }>) =>
+      rows.reduce<Date | null>((latest, { endsAt }) => (endsAt && (!latest || endsAt > latest) ? endsAt : latest), null);
+    const paidEnd = latestEnd(purchases.filter((purchase) => !purchase.refundedAt));
+    const freeEnd = latestEnd(user.proBonuses);
+    // An expired plan has no proUntil; use the end of the last time they had.
+    const proUntil = sub.proUntil ?? latestEnd([{ endsAt: paidEnd }, { endsAt: freeEnd }]);
     if (!proUntil) continue;
-    const graceUntil = sub.graceUntil ?? new Date(proUntil.getTime() + rules.graceDays * DAY_MS);
+    // Pro that ends with free days stops there: grace is only for paid time.
+    const graceDays = freeEnd && freeEnd >= proUntil ? 0 : rules.graceDays;
+    const graceUntil = sub.graceUntil ?? new Date(proUntil.getTime() + graceDays * DAY_MS);
 
     const stage = renewalStage({ now, proUntil, graceUntil, status: sub.status });
     if (!stage) continue;
+    const neverPaid = !paidEnd;
+    if (neverPaid && stage !== 'ONE_DAY') continue;
+    const stages = STAGE_ORDER.slice(STAGE_ORDER.indexOf(stage));
 
     // Skip if this message, or a later one, already went out for this ending.
     const already = await prisma.notification.count({
       where: {
         userId: user.id,
-        OR: STAGE_ORDER.slice(STAGE_ORDER.indexOf(stage)).map((later) => ({ title: titleFilter(later) })),
+        OR: neverPaid ? [{ title: FREE_DAYS_TITLE }] : stages.map((later) => ({ title: titleFilter(later) })),
         createdAt: { gte: cycleStart(stage, proUntil) },
       },
     });
@@ -193,7 +213,7 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
     const alreadyByKind = await prisma.nudge.count({
       where: {
         userId: user.id,
-        kind: { in: STAGE_ORDER.slice(STAGE_ORDER.indexOf(stage)).map((later) => `renewal_${later.toLowerCase()}`) },
+        kind: { in: neverPaid ? [FREE_DAYS_KIND] : stages.map((later) => `renewal_${later.toLowerCase()}`) },
         sentAt: { gte: cycleStart(stage, proUntil) },
       },
     });
@@ -201,22 +221,23 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
 
     const lastProduct =
       sub.product ??
-      purchases.find((purchase) => purchase.endsAt?.getTime() === proUntil.getTime())?.product ??
+      purchases.find((purchase) => purchase.endsAt && purchase.endsAt.getTime() === paidEnd?.getTime())?.product ??
       PlanProduct.PRO_MONTH;
     const plan = plans.find((row) => row.product === lastProduct && row.active) ?? plans.find((row) => row.product === PlanProduct.PRO_MONTH);
     const code = PLAN_CODES[plan?.product ?? PlanProduct.PRO_MONTH] ?? 'pro_monthly';
     const path = `/student/plan?plan=${code}`;
     const daysLeft = daysBetween(lagosDay(now), lagosDay(proUntil));
-    const message = renewalMessage(stage, { productName: plan?.name ?? 'Pro', price: plan?.price ?? null, graceDays: rules.graceDays, daysLeft });
+    const offer = { productName: plan?.name ?? 'Pro', price: plan?.price ?? null };
+    const message = neverPaid ? freeDaysMessage(offer) : renewalMessage(stage, { ...offer, graceDays, daysLeft });
     const byEmail = emailsAllowed(user);
-    planned.push({ email: user.email, stage, byEmail });
+    planned.push({ email: user.email, stage: neverPaid ? 'FREE_DAYS' : stage, byEmail });
     if (dryRun) continue;
 
     // Its notification is stamped with `now`, so the "already sent" check above holds for any clock.
     const { sent: went, emailed } = await sendNudge(
       user,
       {
-        kind: `renewal_${stage.toLowerCase()}`,
+        kind: neverPaid ? FREE_DAYS_KIND : `renewal_${stage.toLowerCase()}`,
         ...message,
         path,
         email: buildRenewalEmail(user, message, `${frontend}${path}`),
@@ -237,7 +258,7 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
       entityId: user.id,
       category: AuditCategory.PAYMENTS,
       summary: `${message.title}: told ${user.name} (${emailed ? 'in-app and email' : 'in-app only'})`,
-      metadata: { stage, proUntil: proUntil.toISOString(), emailed },
+      metadata: { stage: neverPaid ? 'FREE_DAYS' : stage, proUntil: proUntil.toISOString(), emailed },
     });
     sent += 1;
   }

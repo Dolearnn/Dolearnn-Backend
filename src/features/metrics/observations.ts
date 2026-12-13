@@ -136,6 +136,15 @@ async function scoreRows({ from, to }: Period) {
 }
 
 /**
+ * When the time from payment `p` really ran out: free days from an invite that
+ * were waiting behind it come first, so the learner has no reason to renew yet.
+ */
+export const paidEndSql = Prisma.sql`COALESCE(
+  (SELECT MAX(b."endsAt") FROM "ProBonus" b
+   WHERE b."userId" = p."userId" AND b."cancelledAt" IS NULL AND b."startsAt" >= p."endsAt" AND b."createdAt" < p."endsAt"),
+  p."endsAt")`;
+
+/**
  * Pro payments whose 7 days to renew ran out in the period (their time ended
  * up to a week before). Counting an ending only once its 7 days are over means
  * every payment in the rate has had the same chance to renew.
@@ -147,17 +156,17 @@ async function renewalRows({ from, to }: Period) {
              SELECT 1 FROM "PlanPurchase" nx
              WHERE nx."userId" = p."userId" AND nx."id" <> p."id"
                AND nx."status" = 'PAID' AND nx."refundedAt" IS NULL
-               AND nx."paidAt" > p."paidAt" AND nx."paidAt" <= p."endsAt" + INTERVAL '7 days'
+               AND nx."paidAt" > p."paidAt" AND nx."paidAt" <= ${paidEndSql} + INTERVAL '7 days'
            ) AS renewed
     FROM "PlanPurchase" p
     JOIN "User" u ON u."id" = p."userId"
     WHERE ${learnerSql} AND p."status" = 'PAID' AND p."refundedAt" IS NULL
-      AND p."endsAt" + INTERVAL '7 days' >= ${from} AND p."endsAt" + INTERVAL '7 days' < ${to}
+      AND ${paidEndSql} + INTERVAL '7 days' >= ${from} AND ${paidEndSql} + INTERVAL '7 days' < ${to}
   `);
 }
 
 /**
- * One row per seat: a Pro learner (Pro when the class started) placed in a
+ * One row per seat: a paying learner (Pro when the class started; not free days from an invite) placed in a
  * published class that was not cancelled. Placement uses today's practice
  * results, as the class pages do.
  */

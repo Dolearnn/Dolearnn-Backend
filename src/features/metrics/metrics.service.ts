@@ -23,6 +23,7 @@ import {
   type Dimension,
   type Observations,
   type Period,
+  paidEndSql,
 } from './observations';
 
 export { cohortFigures, learnerSql, learnerWhere };
@@ -250,7 +251,7 @@ async function renewalsWaiting({ to }: Period) {
     FROM "PlanPurchase" p
     JOIN "User" u ON u."id" = p."userId"
     WHERE ${learnerSql} AND p."status" = 'PAID' AND p."refundedAt" IS NULL
-      AND p."endsAt" < ${to} AND p."endsAt" + INTERVAL '7 days' >= ${to}
+      AND ${paidEndSql} < ${to} AND ${paidEndSql} + INTERVAL '7 days' >= ${to}
       AND NOT EXISTS (
         SELECT 1 FROM "PlanPurchase" nx
         WHERE nx."userId" = p."userId" AND nx."id" <> p."id" AND nx."status" = 'PAID'

@@ -36,7 +36,21 @@ describe('subscription status', () => {
   });
 
   test('no payments: free, with no history', () => {
-    assert.deepEqual(subscriptionOf([], 3, now), { plan: 'FREE', status: 'NONE', product: null, proUntil: null, graceUntil: null });
+    assert.deepEqual(subscriptionOf([], 3, now), { plan: 'FREE', status: 'NONE', product: null, proUntil: null, graceUntil: null, free: false });
+  });
+
+  test('free days from an invite: Pro with no grace after, and no expired plan', () => {
+    const free = (start: number, end: number, cancelledAt: Date | null = null) => ({ startsAt: at(start, now), endsAt: at(end, now), cancelledAt });
+    const running = subscriptionOf([], 3, now, [free(-2, 5)]);
+    assert.deepEqual([running.plan, running.status, running.free, running.product], ['PRO', 'ACTIVE', true, null]);
+    assert.equal(running.proUntil?.getTime(), at(5, now).getTime());
+    assert.deepEqual([subscriptionOf([], 3, now, [free(-8, -1)])].map((sub) => [sub.plan, sub.status]), [['FREE', 'NONE']]);
+    assert.equal(subscriptionOf([], 3, now, [free(-2, 5, now)]).plan, 'FREE', 'taken back');
+    // Behind paid time they push the end back, and replace its grace days.
+    const queued = subscriptionOf([paid(-10, 20)], 3, now, [free(20, 27)]);
+    assert.deepEqual([queued.free, queued.proUntil?.getTime()], [false, at(27, now).getTime()]);
+    const after = subscriptionOf([paid(-38, -8)], 3, now, [free(-8, -1)]);
+    assert.deepEqual([after.plan, after.status], ['FREE', 'EXPIRED']);
   });
 
   test('active, and a plan queued after it extends the end date', () => {

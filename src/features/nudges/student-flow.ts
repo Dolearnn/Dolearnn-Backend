@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
+import { giveMissedRewards } from '../billing/pro-bonus';
 import { sendRenewalReminders } from '../billing/renewal-reminders';
 import { lagosWeekStartOf } from '../metrics/metrics.service';
 import { WEAK_TOPIC_BELOW_PERCENT } from '../quiz/quiz-diagnosis';
@@ -228,6 +229,7 @@ export async function runStudentMessages(now = new Date()) {
       console.error(`Student messages (${name}) failed:`, (error as Error).message);
     }
   };
+  await step('invite reward', () => giveMissedRewards(now));
   if (hour >= RENEWAL_HOUR) await step('renewal', () => sendRenewalReminders({ now }));
   if (hour >= MISSION_HOUR) await step('day-2 mission', () => sendDayTwoMissions({ now }));
   await step('student flow', () => sendFlowNudges({ now }));

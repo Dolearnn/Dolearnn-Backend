@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { turnOffRemindersWithLink } from '../reminders/reminders.service';
 import { Router } from 'express';
+import { INVITE_DAYS } from '../billing/pro-bonus';
+import { inviterId } from '../invites/invites.service';
 import { markClicked } from '../messages/results';
 import { getPublicReport, setReportsFromLink } from '../week/parent-report';
 import { AppError, asyncHandler } from '../../lib/http';
@@ -28,6 +30,21 @@ publicRoutes.get(
   asyncHandler(async (_req, res) => {
     res.set('Cache-Control', 'public, max-age=600');
     res.json(await getPublicStats());
+  }),
+);
+
+// Whether an invite link still works, for the note on the sign-up page. Says nothing about whose it is.
+publicRoutes.get(
+  '/invites/:code',
+  rateLimit({
+    keyPrefix: 'public-invite',
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    message: 'Too many requests. Please try again later.',
+  }),
+  asyncHandler(async (req, res) => {
+    const code = String(req.params.code).trim().toUpperCase();
+    res.json({ valid: (await inviterId(code)) !== null, days: INVITE_DAYS });
   }),
 );
 
