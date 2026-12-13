@@ -296,6 +296,8 @@ model LearnerProfile {
   under18             Boolean?
   guardianName        String?
   guardianConsentAt   DateTime?
+  // Set when the parent or the learner stopped the Sunday report.
+  parentReportsOffAt  DateTime?
   // When the details were last saved, and the plan the learner was about to buy.
   checkoutDetailsAt   DateTime?
   checkoutPlan        String?

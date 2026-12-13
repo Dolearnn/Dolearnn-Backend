@@ -17,6 +17,8 @@ const PAYMENT_FRESH_MS = 3 * DAY_MS;
 const PAYMENT_LOOKBACK_MS = 60 * DAY_MS;
 const CLASS_LINK_MS = HOUR_MS;
 const LESSON_LINK_MS = DAY_MS;
+// A report about last week is old news by Wednesday.
+const PARENT_REPORT_MS = 3 * DAY_MS;
 
 export type FoundAlert = { key: string; kind: string; title: string; body: string; link: string; fresh: boolean };
 
@@ -193,6 +195,29 @@ async function pendingRequests(): Promise<FoundAlert[]> {
   ];
 }
 
+async function parentReportsToSend(now: Date): Promise<FoundAlert[]> {
+  const waiting = await prisma.messageSend.findMany({
+    where: {
+      kind: 'parent_report',
+      whatsappAt: null,
+      sentAt: { gt: new Date(now.getTime() - PARENT_REPORT_MS) },
+      user: { ...learnerWhere, learnerProfile: { parentWhatsapp: { not: null }, parentReportsOffAt: null } },
+    },
+    select: { day: true },
+  });
+  if (waiting.length === 0) return [];
+  return [
+    {
+      key: `parent-reports:${waiting[0].day}`,
+      kind: 'PARENT_REPORTS',
+      title: waiting.length === 1 ? '1 parent report to send' : `${waiting.length} parent reports to send`,
+      body: 'They are written and ready. Open each one in WhatsApp and press send.',
+      link: '/admin/messages?tab=parents',
+      fresh: true,
+    },
+  ];
+}
+
 export async function findAdminAlerts(now: Date) {
   return (
     await Promise.all([
@@ -202,6 +227,7 @@ export async function findAdminAlerts(now: Date) {
       waitingTutorRequests(now),
       pendingRequests(),
       reportedQuestions(),
+      parentReportsToSend(now),
     ])
   ).flat();
 }

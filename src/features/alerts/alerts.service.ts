@@ -36,7 +36,7 @@ const EVENTS = {
 export type AlertEvent = keyof typeof EVENTS;
 
 /** Kinds that only go away when the work is done, so they have no "Mark handled". */
-const DO_IT_KINDS = new Set(['QUESTION_REPORTED', 'CLASS_NO_LINK', 'LESSON_REQUEST']);
+const DO_IT_KINDS = new Set(['QUESTION_REPORTED', 'CLASS_NO_LINK', 'LESSON_REQUEST', 'PARENT_REPORTS']);
 
 // ---------------------------------------------------------------------------
 // Keeping the list

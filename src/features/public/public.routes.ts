@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { turnOffRemindersWithLink } from '../reminders/reminders.service';
 import { Router } from 'express';
 import { markClicked } from '../messages/results';
-import { asyncHandler } from '../../lib/http';
+import { getPublicReport, setReportsFromLink } from '../week/parent-report';
+import { AppError, asyncHandler } from '../../lib/http';
 import { rateLimit } from '../../middleware/rate-limit';
 import {
   createNewsletterLeadSchema,
@@ -68,6 +69,33 @@ publicRoutes.post(
   asyncHandler(async (req, res) => {
     await markClicked({ id: z.string().uuid().parse(req.params.id) });
     res.status(204).send();
+  }),
+);
+
+// The weekly report a parent opens from WhatsApp. The random id in the link is
+// what lets them in.
+const reportLimit = rateLimit({ keyPrefix: 'public-parent-report', windowMs: 60 * 1000, max: 30, message: 'Too many requests. Please try again in a minute.' });
+const reportId = (value: unknown) => {
+  const id = z.string().uuid().safeParse(value);
+  if (!id.success) throw new AppError(404, 'This report is no longer available.');
+  return id.data;
+};
+
+publicRoutes.get(
+  '/parent-report/:id',
+  reportLimit,
+  asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ report: await getPublicReport(reportId(req.params.id)) });
+  }),
+);
+
+publicRoutes.post(
+  '/parent-report/:id/sunday',
+  reportLimit,
+  asyncHandler(async (req, res) => {
+    const { on } = z.object({ on: z.boolean() }).parse(req.body);
+    res.json(await setReportsFromLink(reportId(req.params.id), on));
   }),
 );
 

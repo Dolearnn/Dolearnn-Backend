@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { AppError, asyncHandler } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { searchStudents } from './audience';
+import { listParentReports, markParentReportSent } from '../week/parent-report';
 import { listAutoMessages, saveAutoMessage, testAutoMessage } from './auto';
 import {
   cancelBroadcast,
@@ -65,6 +66,20 @@ messageAdminRoutes.post(
   '/auto/:kind/test',
   asyncHandler(async (req, res) => {
     res.json(await testAutoMessage(await adminOf(req.user!.id), String(req.params.kind), wordingSchema.parse(req.body)));
+  }),
+);
+
+messageAdminRoutes.get(
+  '/parents',
+  asyncHandler(async (_req, res) => {
+    res.json(await listParentReports());
+  }),
+);
+
+messageAdminRoutes.post(
+  '/parents/:id/whatsapp',
+  asyncHandler(async (req, res) => {
+    res.json({ person: await markParentReportSent(String(req.params.id)) });
   }),
 );
 

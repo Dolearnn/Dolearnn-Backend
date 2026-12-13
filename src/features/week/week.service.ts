@@ -76,7 +76,7 @@ async function classesOfWeek(userId: string, start: Date) {
 }
 
 /** The days of the week with a finished quiz, Daily or Arena game, as [Mon..Sun]. */
-async function practisedDays(userId: string, start: Date) {
+export async function practisedDays(userId: string, start: Date) {
   const range = { gte: start, lt: new Date(start.getTime() + WEEK_MS) };
   const [quizzes, dailies] = await Promise.all([
     prisma.quizAttempt.findMany({ where: { userId, status: 'SUBMITTED', submittedAt: range }, select: { submittedAt: true } }),

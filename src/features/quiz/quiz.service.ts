@@ -1271,8 +1271,9 @@ type TopicChange = 'improved' | 'declined' | 'steady';
 
 // Compares how a learner did the first time against the latest time, per
 // subject and per topic, using the per-attempt breakdown already stored on each
-// submitted attempt (no extra writes and no schema change).
-export async function getProgress(user: QuizUser, query: ProgressQuery) {
+// submitted attempt (no extra writes and no schema change). `until` gives the
+// comparison as it stood at that moment.
+export async function getProgress(user: QuizUser, query: ProgressQuery, until?: Date) {
   const studentId = query.studentId
     ? await assertOwnsStudent(user, query.studentId)
     : null;
@@ -1284,6 +1285,7 @@ export async function getProgress(user: QuizUser, query: ProgressQuery) {
       status: QuizAttemptStatus.SUBMITTED,
       scorePercent: { not: null },
       isReview: false,
+      ...(until ? { submittedAt: { lt: until } } : {}),
     },
     orderBy: { startedAt: 'desc' },
     take: PROGRESS_ATTEMPT_LIMIT,

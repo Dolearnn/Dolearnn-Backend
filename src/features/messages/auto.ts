@@ -18,7 +18,7 @@ type AutoDefinition = {
   kind: string;
   name: string;
   when: string;
-  channels: Array<'in_app' | 'email'>;
+  channels: Array<'in_app' | 'email' | 'whatsapp'>;
   goal: Goal;
   /** What acting on it means, for the results. */
   acted: string;
@@ -26,6 +26,8 @@ type AutoDefinition = {
   template: { title: string; body: string; cta: string };
   /** A made-up learner, for the preview and the test send. */
   sample: Vars;
+  /** Built from the learner's week, so its words cannot be edited. */
+  fixed?: boolean;
 };
 
 const BOTH: AutoDefinition['channels'] = ['in_app', 'email'];
@@ -119,6 +121,17 @@ export const AUTO_MESSAGES: AutoDefinition[] = [
       cta: 'Open my week',
     },
     sample: { days: '3 days' },
+  },
+  {
+    kind: 'parent_report',
+    name: 'Parent report',
+    when: 'Sunday, 6 pm, for Pro students with a parent’s number. An admin presses send',
+    channels: ['whatsapp'],
+    goal: 'OPEN',
+    acted: 'Opened the report',
+    template: { title: 'Weekly parent report', body: 'Days practised, score, most improved topic, next focus and next class.', cta: 'See progress' },
+    sample: {},
+    fixed: true,
   },
   {
     kind: 'study_reminder_streak',
@@ -317,6 +330,7 @@ export async function listAutoMessages(now = new Date()) {
       const edited = Boolean(setting?.title);
       return {
         ...message,
+        fixed: message.fixed ?? false,
         enabled: setting?.enabled ?? true,
         edited,
         wording: edited ? { title: setting!.title!, body: setting!.body!, cta: setting!.cta! } : template,
@@ -331,6 +345,7 @@ export async function listAutoMessages(now = new Date()) {
 export type Wording = { title: string; body: string; cta: string };
 
 function checkWording(definition: AutoDefinition, wording: Wording) {
+  if (definition.fixed) throw new AppError(400, 'This message is written from each student’s week, so its words cannot be changed.');
   const allowed = ['first_name', ...Object.keys(definition.sample)];
   const unknown = placeholdersIn(`${wording.title} ${wording.body} ${wording.cta}`).find((name) => !allowed.includes(name));
   if (unknown) throw new AppError(400, `{${unknown}} cannot be used in this message. You can use ${allowed.map((name) => `{${name}}`).join(', ')}.`);

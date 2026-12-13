@@ -145,6 +145,9 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
       join(`practice days ${response?.goal?.practiceDays}`, `classes ${response?.goal?.classes}`, `retakes ${response?.goal?.retakes}`),
   }),
   r('POST', '/student/week/self-check', 'SELF_CHECK_DONE', C.PRACTICE, 'USER', 'Did the Sunday self-check', 'do the Sunday self-check', { explicit: true }),
+  r('PUT', '/student/week/parent-report', 'PARENT_REPORT_CHANGED', C.PRACTICE, 'USER', 'Changed who gets their Sunday report', 'change who gets their Sunday report', {
+    detail: ({ response }) => (response?.parent?.on ? 'on' : 'off'),
+  }),
   r('PUT', '/student/guest-baseline', 'GUEST_BASELINE_SAVED', C.PRACTICE, 'USER', 'Saved the practice test they took before signing up', 'save their guest test', {
     detail: ({ body }) => (typeof body?.guestBaseline?.score === 'number' ? `scored ${body.guestBaseline.score}%` : undefined),
   }),
@@ -163,6 +166,9 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
     detail: ({ response }) => str(response?.message?.title),
   }),
   r('POST', '/admin/messages/:id/people/:sendId/whatsapp', 'MESSAGE_OPENED_IN_WHATSAPP', C.ADMIN, 'BROADCAST', 'Opened a message in WhatsApp', 'open a message in WhatsApp', {
+    detail: ({ response }) => str(response?.person?.name),
+  }),
+  r('POST', '/admin/messages/parents/:id/whatsapp', 'PARENT_REPORT_OPENED_IN_WHATSAPP', C.ADMIN, 'MESSAGE', 'Opened a parent report in WhatsApp', 'open a parent report in WhatsApp', {
     detail: ({ response }) => str(response?.person?.name),
   }),
   r('PUT', '/admin/messages/auto/:kind', 'AUTO_MESSAGE_CHANGED', C.ADMIN, 'AUTO_MESSAGE', 'Changed an automatic message', 'change an automatic message', {
@@ -284,6 +290,11 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   r('POST', '/public/reminders/off', 'REMINDER_EMAILS_TURNED_OFF', C.ACCOUNT, 'USER', 'Turned off reminder emails from an email link', 'turn off reminder emails', {
     guests: true,
     entity: () => 'unsubscribe-link',
+  }),
+  r('POST', '/public/parent-report/:id/sunday', 'PARENT_REPORT_CHANGED_BY_PARENT', C.PUBLIC, 'USER', 'Stopped or restarted the Sunday report from its link', 'change the Sunday report', {
+    guests: true,
+    entity: () => 'parent-report-link',
+    detail: ({ response }) => (response?.reportsOn ? 'started again' : 'stopped'),
   }),
 
   // ---- Admin: people ----

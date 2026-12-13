@@ -7,6 +7,7 @@ import { startStudentMessages } from './features/nudges/student-flow';
 import { startBroadcasts } from './features/messages/broadcast';
 import { startAdminAlerts } from './features/alerts/alerts.service';
 import { startClassReminders } from './features/classes/class-reminders';
+import { startParentReports } from './features/week/parent-report';
 import { startWatchFlags } from './features/watch/watch.service';
 import { describeEmailConfig } from './lib/email';
 import { prisma } from './lib/prisma';
@@ -30,6 +31,7 @@ const server = app.listen(env.PORT, () => {
   startBroadcasts();
   startLessonReminders();
   startClassReminders();
+  startParentReports();
   startAdmissionsSweeper();
   startWatchFlags();
   startAdminAlerts();
