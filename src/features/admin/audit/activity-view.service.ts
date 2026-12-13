@@ -129,7 +129,13 @@ export async function getStudentStory(userId: string, showContact: boolean, now 
   const [user, events, visits, quizzes, firstQuiz, latest, flags] = await Promise.all([
     prisma.user.findUniqueOrThrow({
       where: { id: userId },
-      select: { email: true, learnerProfile: { select: { whatsapp: true } }, parentProfile: { select: { whatsapp: true } } },
+      select: {
+        email: true,
+        signupSource: true,
+        referredBy: { select: { name: true } },
+        learnerProfile: { select: { whatsapp: true } },
+        parentProfile: { select: { whatsapp: true } },
+      },
     }),
     prisma.auditLog.findMany({
       where: { ...mine, action: { not: 'PAGE_VIEWED' } },
@@ -175,6 +181,8 @@ export async function getStudentStory(userId: string, showContact: boolean, now 
       joinedAt: student.createdAt.toISOString(),
       lastSeen: student.lastSeen.toISOString(),
       userAgent: latest?.userAgent ?? null,
+      source: user.signupSource,
+      invitedBy: user.referredBy?.name ?? null,
       whatsapp: user.learnerProfile?.whatsapp ?? user.parentProfile?.whatsapp ?? null,
       flags: flags.get(userId) ?? [],
       contact: showContact ? { email: user.email, ipAddress: latest?.ipAddress ?? null } : null,

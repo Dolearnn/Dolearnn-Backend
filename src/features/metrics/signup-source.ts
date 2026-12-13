@@ -17,6 +17,14 @@ export const signupSourceSchema = z
     utmSource: tag,
     utmMedium: tag,
     utmCampaign: tag,
+    // The code of the learner whose link was followed.
+    ref: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z0-9]{4,12}$/)
+      .optional()
+      .catch(undefined),
     // The referring site's host only, e.g. "l.facebook.com".
     referrer: z.string().trim().max(200).optional(),
     landingPath: z.string().trim().max(300).regex(/^\//).optional(),

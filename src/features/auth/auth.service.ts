@@ -8,6 +8,7 @@ import { prisma } from '../../lib/prisma';
 import { sendEmail } from '../../lib/email';
 import { refreshAlertsSoon } from '../alerts/alerts.service';
 import { sendWelcome } from '../nudges/nudges';
+import { inviterId } from '../invites/invites.service';
 import { signupFields } from '../metrics/signup-source';
 import type {
   ChangePasswordInput,
@@ -169,6 +170,7 @@ export async function registerAccount(input: RegisterInput) {
 
   // One account type: the learner. The account profile holds billing/contact
   // details; the tutoring profile is created when the learner first needs it.
+  const referredById = await inviterId(input.source?.ref);
   const user = await prisma.$transaction(async (tx) => {
     const created = await tx.user
       .create({
@@ -179,6 +181,7 @@ export async function registerAccount(input: RegisterInput) {
           authProvider: AuthProvider.EMAIL,
           role: Role.STUDENT,
           ...signupFields(email, input.source),
+          referredById,
           learnerProfile: { create: {} },
           parentProfile: { create: { whatsapp } },
         },
@@ -281,6 +284,7 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
   });
 
   if (!existingByEmail) {
+    const referredById = await inviterId(input.source?.ref);
     const user = await prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
         data: {
@@ -290,6 +294,7 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
           authProvider: AuthProvider.GOOGLE,
           role: Role.STUDENT,
           ...signupFields(googleUser.email, input.source),
+          referredById,
           learnerProfile: { create: {} },
           parentProfile: { create: {} },
         },

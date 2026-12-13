@@ -3,6 +3,7 @@ import { asyncHandler } from '../../lib/http';
 import { requireAuth } from '../../middleware/auth';
 import { guestBaselineOnlySchema, reminderSettingSchema, updateLearnerProfileSchema } from './student.schemas';
 import { getLearnerProfile, saveGuestBaseline, updateLearnerProfile } from './student.service';
+import { inviteCodeFor } from '../invites/invites.service';
 import { getReminderSetting, setReminderSetting } from '../reminders/reminders.service';
 
 export const studentRoutes = Router();
@@ -13,6 +14,13 @@ studentRoutes.get(
   '/me',
   asyncHandler(async (req, res) => {
     res.json({ profile: await getLearnerProfile(req.user!) });
+  }),
+);
+
+studentRoutes.get(
+  '/invite-code',
+  asyncHandler(async (req, res) => {
+    res.json({ code: await inviteCodeFor(req.user!.id) });
   }),
 );
 

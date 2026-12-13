@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-13', what: 'Improvement card: students share a 10+ point retake gain, with their own sign-up link' },
   { day: '2026-12-13', what: 'Simpler admin menu: 9 items instead of 13' },
   { day: '2026-12-13', what: 'Quizzes and mock papers survive a dropped network' },
   { day: '2026-12-13', what: '1,155 new JAMB Physics and Chemistry practice questions' },

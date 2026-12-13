@@ -231,6 +231,12 @@ model User {
   signupReferrer      String?
   signupLandingPath   String?
   signupDevice        String?
+  // The learner's own code, carried by links they share. Made the first time
+  // they share. referredBy is the learner whose link brought this account.
+  inviteCode          String?       @unique
+  referredById        String?
+  referredBy          User?         @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals           User[]        @relation("Referrals")
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -271,6 +277,7 @@ model User {
   admTickets           AdmTicket[]
 
   @@index([role, createdAt])
+  @@index([referredById])
 }
 
 // A self-directed learner account. This is separate from `Student`, which is
