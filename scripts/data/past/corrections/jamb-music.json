@@ -1,5 +1,12 @@
 {
 "6f6f1937543dae": {"was":"D","hide":true,"why":"The end of the question, naming the style of music, is cut off."},
 "6cc33e7be869e2": {"was":"C","answer":"A","why":"The tied value is 12 + 4 = 16 demisemiquavers, not 14."},
-"24015fabbb0fcc": {"was":"B","answer":"C","why":"The Italian word means hammered, not blasted."}
+"24015fabbb0fcc": {"was":"B","answer":"C","why":"The Italian word means hammered, not blasted."},
+"a85be4a32780ec": {"was":"C","hide":true,"why":"The period is usually dated from about 1820 to 1900, which is not offered, and none of the ranges given is a standard one."},
+"aaa6e7ac5aaae5": {"was":"D","hide":true,"why":"The singer could not be confirmed, and the named answer looks doubtful."},
+"7f667dc2a9c9c9": {"was":"D","answer":"A","why":"In oblique motion one part stays on the same note while the other moves, but here the treble also moves, against the direction of the alto."},
+"ded0cf6f1e1d25": {"was":"A","hide":true,"why":"The singer could not be confirmed, and the named answer looks doubtful."},
+"7a2460e4fcf90b": {"was":"B","answer":"D","why":"The song does not praise anyone; it is sung by school children while marching."},
+"0103a58cf2ab55": {"was":"B","hide":true,"why":"The period is usually dated from about 1820 to 1900, which is not offered, and none of the ranges given is a standard one."},
+"1ff27122633841": {"was":"A","answer":"D","why":"The dance is traced to the Epie-speaking area of Bayelsa State, not to Edo State."}
 }

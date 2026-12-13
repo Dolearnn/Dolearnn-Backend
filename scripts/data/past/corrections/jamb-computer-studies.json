@@ -7,5 +7,9 @@
 "3d3e8483dd7a6b": {"was":"D","hide":true,"why":"A title, accessibility, being modifiable and location can all describe a file, so no exception exists."},
 "1058765f7baac0": {"was":"A","answer":"D","why":"File permissions only limit entry; encryption is the means of making data unreadable to prying eyes."},
 "cbcaca8d46d769": {"was":"D","answer":"C","why":"Charts and graphs show trends; a query retrieves the data that meet set conditions."},
-"2e74603fe9b031": {"was":"C","hide":true,"why":"The mill (processor), the store (memory) and punched cards were all key features, with nothing to separate them."}
+"2e74603fe9b031": {"was":"C","hide":true,"why":"The mill (processor), the store (memory) and punched cards were all key features, with nothing to separate them."},
+"51fb69b984fabe": {"was":"D","hide":true,"why":"The question mixes destruction of files with access by fraudulent people, so two choices can be defended."},
+"6d6891014838da": {"was":"C","hide":true,"why":"Answer not proven and our working points to another choice. A campus network joins several nearby buildings and a metropolitan network covers a city, so the first fits better, but the source of the 30 square mile figure was not found and would settle it."},
+"98b8370914131c": {"was":"B","hide":true,"why":"Utilities are system software, but database management and recreation are both uses of application software, so two choices can be right."},
+"1808a323d08daf": {"was":"D","answer":"C","why":"The storage medium, such as tape or disk, is one of the usual ways of classifying files; size is not."}
 }
