@@ -15,6 +15,7 @@ import { quizRoutes } from '../features/quiz/quiz.routes';
 import { reportRoutes } from '../features/reports/reports.routes';
 import { teacherRoutes } from '../features/teacher/teacher.routes';
 import { studentRoutes } from '../features/student/student.routes';
+import { weekRoutes } from '../features/week/week.routes';
 import { healthRoutes } from './health.routes';
 
 export const routes = Router();
@@ -35,5 +36,6 @@ routes.use('/quiz', quizRoutes);
 routes.use('/question-reports', reportRoutes);
 routes.use('/teacher/classes', teacherClassRoutes);
 routes.use('/teacher', teacherRoutes);
+routes.use('/student/week', weekRoutes);
 routes.use('/student', studentRoutes);
 routes.use('/health', healthRoutes);

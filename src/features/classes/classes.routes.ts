@@ -3,6 +3,7 @@ import { Role } from '@prisma/client';
 import { z } from 'zod';
 import { asyncHandler } from '../../lib/http';
 import { requireAuth, requireRole } from '../../middleware/auth';
+import { teacherSelfChecks } from '../week/week.service';
 import { CLASS_DEPARTMENTS, CLASS_KINDS } from './classes.rules';
 import {
   addRecording,
@@ -92,6 +93,13 @@ teacherClassRoutes.get(
   '/',
   asyncHandler(async (req, res) => {
     res.json(await teacherClasses(req.user!.id));
+  }),
+);
+
+teacherClassRoutes.get(
+  '/self-checks',
+  asyncHandler(async (req, res) => {
+    res.json(await teacherSelfChecks(req.user!.id));
   }),
 );
 

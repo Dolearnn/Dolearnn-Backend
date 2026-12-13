@@ -248,6 +248,8 @@ model User {
   liveClassAttendance LiveClassAttendance[]
   watchFlags          WatchFlag[]
   handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
+  weeklyGoal          WeeklyGoal?
+  selfChecks          SelfCheck[]
 
   // DoLearnn Admissions
   admProfile           AdmProfile?
@@ -828,6 +830,38 @@ model WatchSettings {
   proEndingDays   Int      @default(5)
   freeLimitDays   Int      @default(3)
   updatedAt       DateTime @default(now()) @updatedAt
+}
+
+// My Week: the learner's weekly targets, kept until they change them.
+model WeeklyGoal {
+  userId       String   @id
+  practiceDays Int
+  classes      Int      @default(0)
+  retakes      Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// My Week: the Sunday self-check, one per learner per week. weekStart is the
+// Monday (YYYY-MM-DD, Lagos). confidence runs from 1 (not) to 4 (very).
+// attended is ALL, SOME or NONE, empty when there was no live class.
+model SelfCheck {
+  id         String   @id @default(cuid())
+  userId     String
+  weekStart  String
+  confidence Int
+  hardest    String
+  attended   String?
+  // TeacherProfile ids: who taught the learner's classes that week.
+  teacherIds String[] @default([])
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekStart])
+  @@index([weekStart])
 }
 
 model BillingSettings {

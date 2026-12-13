@@ -16,7 +16,6 @@ export const ProductEvent = {
   CHECKOUT_STARTED: 'checkout_started',
   PAYMENT_SUCCEEDED: 'payment_succeeded',
   CLASS_JOINED: 'class_joined',
-  // Sent by the Sunday self-check in My Week (P2-6), not built yet.
   SELF_CHECK_DONE: 'self_check_done',
   SHARE_SENT: 'share_sent',
   MESSAGE_SENT: 'message_sent',

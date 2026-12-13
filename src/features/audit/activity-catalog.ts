@@ -140,6 +140,11 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   r('PUT', '/student/reminders', 'REMINDERS_UPDATED', C.ACCOUNT, 'USER', 'Changed reminder settings', 'change reminder settings', {
     detail: ({ body }) => (typeof body?.enabled === 'boolean' ? (body.enabled ? 'turned on' : 'turned off') : undefined),
   }),
+  r('PUT', '/student/week/goal', 'WEEKLY_GOAL_SET', C.PRACTICE, 'USER', 'Set their weekly goal', 'set their weekly goal', {
+    detail: ({ response }) =>
+      join(`practice days ${response?.goal?.practiceDays}`, `classes ${response?.goal?.classes}`, `retakes ${response?.goal?.retakes}`),
+  }),
+  r('POST', '/student/week/self-check', 'SELF_CHECK_DONE', C.PRACTICE, 'USER', 'Did the Sunday self-check', 'do the Sunday self-check', { explicit: true }),
   r('PUT', '/student/guest-baseline', 'GUEST_BASELINE_SAVED', C.PRACTICE, 'USER', 'Saved the practice test they took before signing up', 'save their guest test', {
     detail: ({ body }) => (typeof body?.guestBaseline?.score === 'number' ? `scored ${body.guestBaseline.score}%` : undefined),
   }),
