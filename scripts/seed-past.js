@@ -49,7 +49,8 @@ function loadExplanations(file) {
 //   { "<row hash>": { "was": "B", "answer": "C", "text": "...", "options": ["..."], "dropImage": true, "hide": true, "why": "..." } }
 // "was" is the source's answer; "text" and "options" mend misprints;
 // "dropImage" takes off a picture that belongs to another question; "hide" keeps
-// a question that cannot be answered as published out of students' sight.
+// a question that cannot be answered as published out of students' sight, and
+// "hide": "always" does so even if the question was changed after it was imported.
 function loadCorrections(file) {
   const target = path.join(PAST_DIR, 'corrections', file);
   return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : {};
@@ -192,7 +193,7 @@ async function main() {
       if (mendText || mendOptions) changes.misprints += 1;
       // Never touched since it was imported; one published again in admin stays.
       const untouched = Math.abs(stored.updatedAt - stored.createdAt) < 5 * 60 * 1000;
-      if (fix.hide && stored.status === QuestionStatus.PUBLISHED && untouched) {
+      if (fix.hide && stored.status === QuestionStatus.PUBLISHED && (untouched || fix.hide === 'always')) {
         change.status = QuestionStatus.DRAFT;
         changes.hidden += 1;
       }
