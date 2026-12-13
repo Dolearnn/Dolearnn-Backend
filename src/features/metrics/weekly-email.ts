@@ -29,7 +29,7 @@ const BROADCASTS_SHOWN = 3;
 
 const number = new Intl.NumberFormat('en-NG');
 
-function valueText(unit: MetricUnit, value: number | null) {
+export function valueText(unit: MetricUnit, value: number | null) {
   if (value === null) return '–';
   if (unit === 'percent') return `${Math.round(value)}%`;
   if (unit === 'points') return `${value > 0 ? '+' : ''}${value} pts`;
@@ -37,7 +37,7 @@ function valueText(unit: MetricUnit, value: number | null) {
   return number.format(value);
 }
 
-function sizeText(change: Change) {
+export function sizeText(change: Change) {
   const size = number.format(Math.abs(change.change ?? 0));
   return change.changeUnit === 'percent' ? `${size}%` : `${size} ${size === '1' ? 'point' : 'points'}`;
 }
@@ -53,13 +53,13 @@ const unitOf = (key: ComparedKey) => METRIC_DEFINITIONS.find((item) => item.key 
 const plural = (count: number, one: string, many = `${one}s`) => `${number.format(count)} ${count === 1 ? one : many}`;
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function among(dimension: Dimension | null, group: string | null) {
+export function among(dimension: Dimension | null, group: string | null) {
   if (!dimension || !group) return '';
   const name = group.replace(/_/g, ' ');
   if (dimension === 'department') return ` among ${sentence(name.toLowerCase())} students`;
   if (dimension === 'class') return ` in ${name} classes`;
   if (dimension === 'subject') return ` in ${name}`;
-  if (dimension === 'source') return group === 'direct' ? ' among sign-ups who came directly' : ` among sign-ups from ${sentence(name)}`;
+  if (dimension === 'source') return group === 'direct' ? ' among sign-ups who came directly' : ` among sign-ups from ${group === 'whatsapp' ? 'WhatsApp' : sentence(name)}`;
   return ` among students who signed up on a ${name.toLowerCase()}`;
 }
 

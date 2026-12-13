@@ -7,6 +7,7 @@ import { startStudentMessages } from './features/nudges/student-flow';
 import { startBroadcasts } from './features/messages/broadcast';
 import { startAdminAlerts } from './features/alerts/alerts.service';
 import { startClassReminders } from './features/classes/class-reminders';
+import { startDropAlerts } from './features/metrics/drop-alert';
 import { startWeeklyEmail } from './features/metrics/weekly-email';
 import { startParentReports } from './features/week/parent-report';
 import { startWatchFlags } from './features/watch/watch.service';
@@ -37,6 +38,7 @@ const server = app.listen(env.PORT, () => {
   startWatchFlags();
   startAdminAlerts();
   startWeeklyEmail();
+  startDropAlerts();
 });
 
 server.on('error', (error: NodeJS.ErrnoException) => {

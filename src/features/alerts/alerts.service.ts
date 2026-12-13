@@ -28,6 +28,7 @@ const EVENTS = {
   REFUND_FAILED: { level: 'ACT_NOW' },
   OFF_PLATFORM: { level: 'ACT_NOW' },
   DISPUTE: { level: 'ACT_NOW' },
+  BIG_DROP: { level: 'ACT_NOW' },
   LESSONS_PAUSED: { level: 'TODAY', one: '1 student paused lessons', many: 'students paused lessons' },
   LESSONS_RESUMED: { level: 'TODAY', one: '1 student restarted lessons', many: 'students restarted lessons' },
   CONSULTANT_APPLIED: { level: 'TODAY', one: '1 consultant application', many: 'consultant applications' },

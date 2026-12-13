@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-13', what: 'Alert when a key number falls sharply' },
   { day: '2026-12-13', what: 'Monday email with last week’s numbers' },
   { day: '2026-12-13', what: 'Weekly parent report on WhatsApp' },
   { day: '2026-12-13', what: 'Activity log by student, with problems grouped' },
