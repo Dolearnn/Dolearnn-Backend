@@ -49,6 +49,8 @@ function loadExplanations(file) {
 //   { "<row hash>": { "was": "B", "answer": "C", "text": "...", "options": ["..."], "dropImage": true, "hide": true, "why": "..." } }
 // "was" is the source's answer; "text" and "options" mend misprints;
 // "before" and "beforeOptions" are what an earlier version of the correction gave;
+// "image" gives a picture the pack left out; "restore" publishes again a question an
+// earlier version of the correction hid, at the moment it is mended;
 // "dropImage" takes off a picture that belongs to another question; "hide" keeps
 // a question that cannot be answered as published out of students' sight, and
 // "hide": "always" does so even if the question was changed after it was imported.
@@ -64,6 +66,7 @@ function assertCorrections(file, pack, corrections) {
     if (!row) throw new Error(`corrections/${file}: no question ${hash}`);
     if (fix.was !== OPTION_IDS[row.answer]) throw new Error(`corrections/${file}: ${hash} is marked ${OPTION_IDS[row.answer]}, not ${fix.was}`);
     if (fix.answer && !OPTION_IDS.slice(0, row.options.length).includes(fix.answer)) throw new Error(`corrections/${file}: bad answer for ${hash}`);
+    if (fix.image && !fix.image.startsWith('/question-images/')) throw new Error(`corrections/${file}: diagram of ${hash} must be hosted by us`);
     if (fix.options && fix.options.length !== row.options.length) throw new Error(`corrections/${file}: wrong number of options for ${hash}`);
   }
 }
@@ -126,7 +129,7 @@ async function main() {
       topicId: topicIds.get(row.topic),
       year: row.year ?? null,
       text: fix.text ?? row.text,
-      imageUrl: fix.dropImage ? null : (row.image ?? null),
+      imageUrl: fix.dropImage ? null : (fix.image ?? row.image ?? null),
       options: toOptions(fix.options ?? row.options),
       correctOptionId: fix.answer ?? OPTION_IDS[row.answer],
       explanation: row.explanation ?? explanations[rowHash(row)] ?? null,
@@ -179,7 +182,7 @@ async function main() {
       where: { sourceKey: { in: [...corrected.keys()] } },
       select: { id: true, sourceKey: true, text: true, options: true, correctOptionId: true, status: true, createdAt: true, updatedAt: true },
     });
-    const changes = { answers: 0, misprints: 0, hidden: 0 };
+    const changes = { answers: 0, misprints: 0, hidden: 0, restored: 0 };
     for (const stored of uncorrected) {
       const { row, fix } = corrected.get(stored.sourceKey);
       const change = {};
@@ -193,6 +196,10 @@ async function main() {
       if (mendText) change.text = fix.text;
       if (mendOptions) change.options = toOptions(fix.options);
       if (mendText || mendOptions) changes.misprints += 1;
+      if (fix.restore && (mendText || mendOptions) && stored.status === QuestionStatus.DRAFT && status === QuestionStatus.PUBLISHED) {
+        change.status = status;
+        changes.restored += 1;
+      }
       // Never touched since it was imported; one published again in admin stays.
       const untouched = Math.abs(stored.updatedAt - stored.createdAt) < 5 * 60 * 1000;
       if (fix.hide && stored.status === QuestionStatus.PUBLISHED && (untouched || fix.hide === 'always')) {
@@ -203,6 +210,7 @@ async function main() {
     }
     if (changes.answers) console.log(`  ${pack.file}: ${changes.answers} existing questions had a wrong answer corrected`);
     if (changes.misprints) console.log(`  ${pack.file}: ${changes.misprints} existing questions had a misprint mended`);
+    if (changes.restored) console.log(`  ${pack.file}: ${changes.restored} existing questions completed and published again`);
     if (changes.hidden) console.log(`  ${pack.file}: ${changes.hidden} existing questions hidden (cannot be answered as published)`);
 
     // An explanation written since an earlier run: add it to the question
