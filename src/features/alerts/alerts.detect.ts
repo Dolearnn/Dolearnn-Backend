@@ -248,7 +248,11 @@ export async function findAdminAlerts(now: Date) {
       pendingRequests(),
       reportedQuestions(),
       parentReportsToSend(now),
-      aiSpending(now),
+      // The other alerts matter more than this one, so it cannot take them down.
+      aiSpending(now).catch((error: Error): FoundAlert[] => {
+        console.error('Could not check the AI spending:', error.message);
+        return [];
+      }),
     ])
   ).flat();
 }

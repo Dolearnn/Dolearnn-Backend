@@ -257,6 +257,21 @@ describe('the monthly AI limit', { skip: !enabled }, () => {
     for (const bad of [-1, 2.5, 10_001, '40']) assert.equal((await api('PUT', '/admin/ai-spend/limit', admin, { monthlyLimitUsd: bad })).status, 400);
   });
 
+  test('when the spending cannot be read, results and the other alerts still work and no AI is asked', async () => {
+    await prisma.$executeRawUnsafe('ALTER TABLE "AiUsageDay" RENAME TO "AiUsageDayAway"');
+    try {
+      const path = `/quiz/attempts/${(await finishedQuiz()).id}/diagnosis`;
+      const page = await api('GET', path);
+      assert.equal(page.status, 200);
+      assert.equal(page.body.canAskAi, false);
+      assert.equal((await api('POST', path)).body.source, 'RULES');
+      assert.ok(Array.isArray(await findAdminAlerts(new Date())));
+      assert.equal(aiCalls, 0);
+    } finally {
+      await prisma.$executeRawUnsafe('ALTER TABLE "AiUsageDayAway" RENAME TO "AiUsageDay"');
+    }
+  });
+
   test('admins are warned near the limit and at it, and raising it clears the warning', async () => {
     const warning = async () => (await findAdminAlerts(new Date())).find((alert) => alert.kind === 'AI_SPENDING');
     await spend(39.9 * 1e6);

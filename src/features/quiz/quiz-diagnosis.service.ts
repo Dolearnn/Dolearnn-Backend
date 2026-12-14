@@ -170,7 +170,17 @@ export async function readDiagnosis(userId: string, attemptId: string): Promise<
   // Checks ownership and that the quiz was submitted before anything else.
   const facts = await loadFacts(userId, attemptId);
   if (!aiExplanationsEnabled()) return builtIn(facts, false);
-  return (await storedDiagnosis(facts, attemptId)) ?? builtIn(facts, !(await getAiBudget()).reached);
+  const stored = await storedDiagnosis(facts, attemptId);
+  if (stored) return stored;
+  // A result page never fails because the spending could not be read: it only loses the button.
+  const canAskAi = await getAiBudget().then(
+    (budget) => !budget.reached,
+    (error: Error) => {
+      console.error('Could not read the AI spending:', error.message);
+      return false;
+    },
+  );
+  return builtIn(facts, canAskAi);
 }
 
 // Two requests for the same attempt at once share one model call.
