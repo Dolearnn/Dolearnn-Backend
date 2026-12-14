@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-14', what: '152 new JAMB Literature questions on the seven modern set poems for 2026 to 2030' },
   { day: '2026-12-14', what: 'Students page: leads, Free, Pro and Expired in one list, merging of duplicate accounts, and an email fix' },
   { day: '2026-12-14', what: '61 more JAMB past questions in Mathematics, Geography and Biology, ten with new diagrams' },
   { day: '2026-12-14', what: 'Underlined words and formulas show cleanly on every question screen' },
