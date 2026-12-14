@@ -116,7 +116,7 @@ async function reportedQuestions(): Promise<FoundAlert[]> {
       key: 'reports',
       kind: 'QUESTION_REPORTED',
       title: open.length === 1 ? '1 reported question to check' : `${open.length} reported questions to check`,
-      body: 'Students say something is wrong with them.',
+      body: 'A student or the AI tutor says something is wrong with them.',
       link: '/admin/questions',
       fresh: true,
     },

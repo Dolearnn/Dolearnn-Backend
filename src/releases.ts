@@ -5,6 +5,7 @@
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
   { day: '2026-12-14', what: '312 new JAMB Literature questions, most on the 2026-2030 set texts' },
+  { day: '2026-12-14', what: 'Explain with AI can now see the diagram' },
   { day: '2026-12-14', what: 'Invite friends: a friend who signs up with a learner\'s link gets 7 free days of Pro, and the learner gets 7 days when that friend first pays' },
   { day: '2026-12-13', what: '815 new JAMB practice questions in IRS, French, Arabic, Yoruba, Igbo and Hausa' },
   { day: '2026-12-13', what: 'Improvement card: students share a 10+ point retake gain, with their own sign-up link' },
