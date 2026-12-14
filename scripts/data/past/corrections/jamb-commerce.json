@@ -350,7 +350,7 @@
 "9b5fac8163c0b7": {"was":"B","answer":"A","why":"Cars are goods bought for personal use, while a nurse is a provider of service."},
 "edcc1e3d545382": {"was":"D","text":"A company in which another company is a member and controls the board of directors or holds more than half of its equity is termed_______","answer":"A","why":"The company described is the one being controlled, which is the subsidiary, not the parent."},
 "2268cf26c47fe4": {"was":"A","text":"The activities aimed at finding customers' needs and satisfaction can be described as","why":"Conceptual marketing is not a recognised branch of marketing; the description is that of micro-marketing.","answer":"D"},
-"81d72062b7dad1": {"was":"B","answer":"A","why":"The marked figure is share capital, which is long-term; only the current liabilities are short-term funds."},
+"81d72062b7dad1": {"was":"B","answer":"A","why":"The marked figure is share capital, which is long-term; only the current liabilities are short-term funds.","text":"Use the information below to answer this question\nA B C Balance Sheet as at 31/12/2004\n| ₦ | | ₦\nShare capital | 200,000 | Fixed assets | 180,000\nReserves | 100,000 | Investment | 100,000\nLong term liabilities | 40,000 | Current assets | 50,000\nCurrent liabilities | 30,000 | Fictitious assets | 40,000\nTotal | 370,000 | Total | 370,000\nThe total sum of financing short term projects is"},
 "9a559006c2d6c2": {"was":"B","answer":"D","why":"Buying new issues to resell quickly is the mark of a stag, not a bull."},
 "46c90a86b1a777": {"was":"C","answer":"D","why":"Residents going abroad is outbound tourism, the opposite of what is asked."},
 "cbc336d71cd801": {"was":"B","answer":"C","why":"A trade association exists to advance the trade of its members."},
@@ -442,5 +442,6 @@
 "1737bcae3d4813": {"was":"C","answer":"D","why":"Local inspectors have power only in their own area and cannot withdraw a food item from general circulation."},
 "7c2dd38d3359e3": {"was":"D","options":["regulate the movement of citizens across borders","improve tariff and quota on non-members","regulate the movement of cargo along the river","streamlining the construction of dams on the river"],"why":"Misprint in the source put right; the answer is unchanged."},
 "01a316879fe617": {"was":"C","hide":true,"why":"The description mixes ordinary mail with airmail express and does not fit any one class of letter."},
-"e26ca0e7233bb3": {"was":"B","hide":true,"why":"Merger and cartel, and consortium and amalgamation, differ in independence in the same way, so two choices are equally right."}
+"e26ca0e7233bb3": {"was":"B","hide":true,"why":"Merger and cartel, and consortium and amalgamation, differ in independence in the same way, so two choices are equally right."},
+"d2689297fd5a23": {"was":"C","text":"Use the information below to answer this question\nA B C Balance Sheet as at 31/12/2004\n| ₦ | | ₦\nShare capital | 200,000 | Fixed assets | 180,000\nReserves | 100,000 | Investment | 100,000\nLong term liabilities | 40,000 | Current assets | 50,000\nCurrent liabilities | 30,000 | Fictitious assets | 40,000\nTotal | 370,000 | Total | 370,000\nWhat is the capital employed?","why":"The table had run together on one line; its rows are put back. The answer is unchanged."}
 }
