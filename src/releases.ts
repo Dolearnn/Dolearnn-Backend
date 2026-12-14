@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-14', what: 'Tables in past questions now show as proper tables, on phones too' },
   { day: '2026-12-14', what: '312 new JAMB Literature questions, most on the 2026-2030 set texts' },
   { day: '2026-12-14', what: 'Explain with AI can now see the diagram' },
   { day: '2026-12-14', what: 'Invite friends: a friend who signs up with a learner\'s link gets 7 free days of Pro, and the learner gets 7 days when that friend first pays' },
