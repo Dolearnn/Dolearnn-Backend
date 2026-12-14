@@ -3,6 +3,7 @@ import { prisma } from '../../lib/prisma';
 import { createTtlCache } from '../../lib/ttl-cache';
 import type { DailyQuestionRow } from '../daily/daily-questions';
 import { UTME_ENGLISH_SLUG } from './quiz.schemas';
+import { LITERATURE_SLUG, literatureSource, literatureWording } from './utme-literature';
 import { englishPart, type PoolQuestion } from './utme-paper';
 
 const CATALOG_TTL_MS = 5 * 60 * 1000;
@@ -115,10 +116,10 @@ export function wordingKey(text: string) {
  * Keeps the first question for each wording. The same words about a different
  * picture ("The part labelled I is the") are a different question.
  */
-export function dropTwins<T extends { text: string; imageUrl?: string | null }>(rows: T[]) {
+export function dropTwins<T extends { text: string; imageUrl?: string | null }>(rows: T[], wording = wordingKey) {
   const seen = new Set<string>();
   return rows.filter((row) => {
-    const key = `${wordingKey(row.text)}|${row.imageUrl ?? ''}`;
+    const key = `${wording(row.text)}|${row.imageUrl ?? ''}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -148,12 +149,13 @@ export function getQuestionPool(examId: string | null, subjectId: string): Promi
       select: { id: true, topicId: true, text: true, imageUrl: true, topic: { select: { slug: true } } },
       take: MAX_POOL_SIZE,
     });
-    const isEnglish = (await getCatalogIndex()).subjectsById.get(subjectId)?.slug === UTME_ENGLISH_SLUG;
-    return dropTwins(rows).map(({ id, topicId, text, imageUrl, topic }) => ({
+    const slug = (await getCatalogIndex()).subjectsById.get(subjectId)?.slug;
+    return dropTwins(rows, slug === LITERATURE_SLUG ? literatureWording : wordingKey).map(({ id, topicId, text, imageUrl, topic }) => ({
       id,
       topicId,
       hasPicture: Boolean(imageUrl),
-      ...(isEnglish ? englishPart(topic.slug, text) : {}),
+      ...(slug === UTME_ENGLISH_SLUG ? englishPart(topic.slug, text) : {}),
+      ...(slug === LITERATURE_SLUG ? { source: literatureSource(text) } : {}),
     }));
   });
 }

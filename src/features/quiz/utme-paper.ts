@@ -5,6 +5,8 @@
  * Other subjects get a fair spread of topics and of questions with diagrams.
  */
 
+import { SET_BOOK_SHARES, type LiteratureSource } from './utme-literature';
+
 export type PoolQuestion = {
   id: string;
   topicId: string;
@@ -14,6 +16,8 @@ export type PoolQuestion = {
   passage?: string;
   // The gap a cloze question fills, so its questions stay in order.
   gap?: number;
+  // Literature in English only: the set book it is on, if any.
+  source?: LiteratureSource;
 };
 
 export type EnglishPart =
@@ -212,4 +216,45 @@ export function pickSubjectPaper(pool: PoolQuestion[], count: number, seen: Set<
     picked.push(...pickFresh(pool.filter((question) => !used.has(question.id)), count - picked.length, seen));
   }
   return shuffle(picked).map((question) => question.id);
+}
+
+/**
+ * Literature in English: drama, prose and poetry on the current set books, each
+ * book taking an equal share, then general literature and unseen extracts.
+ * When a learner has used up a book's questions, one comes back so the book is
+ * never missing, and fresh questions on the other books fill the rest.
+ * Questions on earlier set books are never used, so a bank without enough
+ * others gives a shorter section instead.
+ */
+export function pickLiteraturePaper(pool: PoolQuestion[], count: number, seen: Set<string>) {
+  const fresh = pool.filter((question) => !seen.has(question.id));
+  const onBook = (question: PoolQuestion) => (typeof question.source === 'object' ? question.source.book : null);
+  const unused = (questions: PoolQuestion[], taken: PoolQuestion[]) => {
+    const used = new Set(taken.map((question) => question.id));
+    return questions.filter((question) => !used.has(question.id));
+  };
+
+  const picked = SET_BOOK_SHARES.flatMap(({ books, count: wanted }) => {
+    const chosen = shuffle(books).flatMap((book, i) => {
+      const share = Math.floor(wanted / books.length) + (i < wanted % books.length ? 1 : 0);
+      const picks = pickFresh(fresh.filter((question) => onBook(question) === book), share, seen);
+      return picks.length > 0 ? picks : pickFresh(pool.filter((question) => onBook(question) === book), Math.min(share, 1), seen);
+    });
+    const rest = unused(fresh, chosen).filter((question) => books.includes(onBook(question) ?? ''));
+    return [...chosen, ...pickFresh(rest, wanted - chosen.length, seen)];
+  }).slice(0, count);
+
+  const general = pool.filter((question) => question.source === 'general');
+  const setBookTotal = SET_BOOK_SHARES.reduce((sum, { count: wanted }) => sum + wanted, 0);
+  if (picked.length < setBookTotal) {
+    const rest = unused(fresh, picked).filter((question) => onBook(question));
+    picked.push(...pickFresh(rest, Math.min(setBookTotal, count) - picked.length, seen));
+  }
+  const ids = picked.map((question) => question.id);
+  ids.push(...pickSubjectPaper(general, count - ids.length, seen));
+  if (ids.length < count) {
+    const rest = unused(pool, picked).filter((question) => onBook(question));
+    ids.push(...pickFresh(rest, count - ids.length, seen).map((question) => question.id));
+  }
+  return ids;
 }

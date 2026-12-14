@@ -29,7 +29,8 @@ import {
   type SubmitAttemptInput,
   type WeakTopicsQuery,
 } from './quiz.schemas';
-import { pickEnglishPaper, pickSubjectPaper, shuffle } from './utme-paper';
+import { LITERATURE_SLUG } from './utme-literature';
+import { pickEnglishPaper, pickLiteraturePaper, pickSubjectPaper, shuffle } from './utme-paper';
 
 type QuizUser = { id: string; role: Role };
 
@@ -830,8 +831,10 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
   const questions = await loadQuestionsInOrder(
     pools.flatMap((pool, i) => {
       if (!utme) return pickQuestionIds(pool, quotas[i], seen);
-      const pickPaper = subjects[i]!.slug === UTME_ENGLISH_SLUG ? pickEnglishPaper : pickSubjectPaper;
-      return pickPaper(pool, quotas[i], seen);
+      const { slug } = subjects[i]!;
+      if (slug === UTME_ENGLISH_SLUG) return pickEnglishPaper(pool, quotas[i], seen);
+      if (slug === LITERATURE_SLUG) return pickLiteraturePaper(pool, quotas[i], seen);
+      return pickSubjectPaper(pool, quotas[i], seen);
     }),
     true,
   );
