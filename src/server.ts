@@ -10,6 +10,7 @@ import { startClassReminders } from './features/classes/class-reminders';
 import { startDropAlerts } from './features/metrics/drop-alert';
 import { startWeeklyEmail } from './features/metrics/weekly-email';
 import { startParentReports } from './features/week/parent-report';
+import { startSiteWatch } from './features/uptime/uptime.service';
 import { startWatchFlags } from './features/watch/watch.service';
 import { describeEmailConfig } from './lib/email';
 import { prisma } from './lib/prisma';
@@ -39,6 +40,7 @@ const server = app.listen(env.PORT, () => {
   startAdminAlerts();
   startWeeklyEmail();
   startDropAlerts();
+  startSiteWatch();
 });
 
 server.on('error', (error: NodeJS.ErrnoException) => {

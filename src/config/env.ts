@@ -42,6 +42,12 @@ const envSchema = z.object({
   // Admins who may see emails and IP addresses in the Activity log, separated
   // by commas. Empty: nobody sees them.
   SUPER_ADMIN_EMAILS: optionalNonEmptyString,
+  // Alerts on the developer's phone (ntfy app) when the site has trouble, and the
+  // record behind the status page. Off until a topic is set. The same two values
+  // go on Vercel, which sends the alert when this server is down.
+  ALERT_NTFY_TOPIC: optionalNonEmptyString,
+  ALERT_NTFY_TOKEN: optionalNonEmptyString,
+  ALERT_NTFY_URL: z.string().url().default('https://ntfy.sh'),
   GOOGLE_CLIENT_ID: optionalNonEmptyString,
   EMAIL_PROVIDER: z.enum(['resend', 'sendgrid', 'smtp']).optional(),
   EMAIL_FROM_EMAIL: senderEmail,

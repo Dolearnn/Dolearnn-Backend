@@ -8,6 +8,7 @@ import { setupSwagger } from './docs/swagger';
 import { AppError } from './lib/http';
 import { errorHandler, notFoundHandler } from './middleware/error';
 import { busyGuard } from './middleware/busy';
+import { countTraffic } from './features/uptime/traffic';
 import { activityLog } from './middleware/activity-log';
 import { withRequestContext } from './lib/request-context';
 import { routes } from './routes';
@@ -83,7 +84,7 @@ export function createApp() {
     })
   })
   setupSwagger(app);
-  app.use('/api', busyGuard(), withRequestContext, activityLog, routes);
+  app.use('/api', countTraffic, busyGuard(), withRequestContext, activityLog, routes);
   app.use(notFoundHandler);
   app.use(errorHandler);
 

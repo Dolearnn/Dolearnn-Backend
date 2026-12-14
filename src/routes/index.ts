@@ -17,7 +17,7 @@ import { reportRoutes } from '../features/reports/reports.routes';
 import { teacherRoutes } from '../features/teacher/teacher.routes';
 import { studentRoutes } from '../features/student/student.routes';
 import { weekRoutes } from '../features/week/week.routes';
-import { healthRoutes } from './health.routes';
+import { healthRoutes } from '../features/uptime/uptime.routes';
 
 export const routes = Router();
 

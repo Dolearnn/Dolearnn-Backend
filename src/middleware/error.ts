@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
+import { noteError, noteTurnedAway } from '../features/uptime/traffic';
 import { BUSY_MESSAGE, isDatabaseBusy } from '../lib/busy';
 import { AppError } from '../lib/http';
 
@@ -14,6 +15,8 @@ export function errorResponse(error: unknown): { status: number; body: Record<st
   }
 
   if (error instanceof AppError) {
+    if (error.code === 'BUSY') noteTurnedAway();
+    else if (error.statusCode >= 500) noteError();
     return {
       status: error.statusCode,
       body: {
@@ -24,6 +27,7 @@ export function errorResponse(error: unknown): { status: number; body: Record<st
     };
   }
 
+  noteError();
   // No BUSY code: part of the work may be done, so it is not sent again by itself.
   if (isDatabaseBusy(error)) {
     console.error('[busy] database:', (error as Error).message.trim().split('\n').pop());

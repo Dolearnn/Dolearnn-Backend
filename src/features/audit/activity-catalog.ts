@@ -164,6 +164,7 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   r('PUT', '/admin/ai-spend/limit', 'AI_LIMIT_CHANGED', C.ADMIN, 'AI_SETTINGS', 'Changed the monthly AI spending limit', 'change the AI spending limit', {
     detail: ({ body }) => (typeof body?.monthlyLimitUsd === 'number' ? `to $${body.monthlyLimitUsd}` : undefined),
   }),
+  r('POST', '/admin/site-health/test-alert', 'TEST_ALERT_SENT', C.ADMIN, 'SITE', 'Sent a test alert to the phone', 'send a test alert'),
   // ---- Messages ----
   r('POST', '/admin/messages', 'MESSAGE_CREATED', C.ADMIN, 'BROADCAST', 'Sent or scheduled a message', 'send a message', {
     detail: ({ response }) =>

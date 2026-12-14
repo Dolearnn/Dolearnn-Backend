@@ -2350,3 +2350,22 @@ model AdmTicket {
   @@index([status, createdAt])
   @@index([userId, createdAt])
 }
+
+// One row, stamped every minute while the server and the database work.
+model SiteHeartbeat {
+  id    String   @id @default("default")
+  // When the site began to be watched.
+  since DateTime
+  at    DateTime
+}
+
+// An outage or a bad spell, for the status page.
+model SiteIncident {
+  id        String    @id @default(cuid())
+  // DOWN, ERRORS, SLOW or BUSY
+  kind      String
+  startedAt DateTime
+  endedAt   DateTime?
+
+  @@index([startedAt])
+}
