@@ -42,8 +42,9 @@ export async function inviteCodeFor(userId: string) {
 export async function inviterId(code: string | undefined) {
   if (!code) return null;
   const inviter = await prisma.user.findFirst({
-    where: { inviteCode: code, status: AccountStatus.ACTIVE },
-    select: { id: true },
+    // A link shared from an account that was since merged counts for the one that was kept.
+    where: { inviteCode: code, OR: [{ status: AccountStatus.ACTIVE }, { mergedInto: { status: AccountStatus.ACTIVE } }] },
+    select: { id: true, mergedIntoId: true },
   });
-  return inviter?.id ?? null;
+  return inviter ? (inviter.mergedIntoId ?? inviter.id) : null;
 }

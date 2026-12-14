@@ -45,9 +45,9 @@ async function resolveActor(
   if (byEmail && email && email.length <= 200) {
     const found = await prisma.user.findFirst({
       where: { email: { equals: email, mode: 'insensitive' } },
-      select: { id: true, role: true, email: true },
+      select: { id: true, role: true, email: true, mergedInto: { select: { id: true, role: true, email: true } } },
     });
-    if (found) return found;
+    if (found) return found.mergedInto ?? { id: found.id, role: found.role, email: found.email };
   }
 
   return null;

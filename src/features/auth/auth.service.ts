@@ -4,6 +4,7 @@ import { AccountStatus, AuthProvider, Prisma, Role, type User } from '@prisma/cl
 import { OAuth2Client } from 'google-auth-library';
 import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
+import { normalizeEmail } from '../../lib/email-address';
 import { prisma } from '../../lib/prisma';
 import { sendEmail } from '../../lib/email';
 import { refreshAlertsSoon } from '../alerts/alerts.service';
@@ -11,6 +12,7 @@ import { sendWelcome } from '../nudges/nudges';
 import { announceWelcomeDays, welcomeDays } from '../billing/pro-bonus';
 import { inviterId } from '../invites/invites.service';
 import { signupFields } from '../metrics/signup-source';
+import { findAccount } from './find-account';
 import type {
   ChangePasswordInput,
   ForgotPasswordInput,
@@ -34,9 +36,6 @@ function welcome(user: User) {
   void sendWelcome(user).catch((error) => console.error('Could not send the welcome:', (error as Error).message));
 }
 
-function normalizeEmail(email: string) {
-  return email.trim().toLowerCase();
-}
 
 function jwtSecret() {
   if (!env.JWT_SECRET) {
@@ -207,7 +206,7 @@ export async function registerAccount(input: RegisterInput) {
 
 export async function loginWithPassword(input: LoginInput) {
   const email = normalizeEmail(input.email);
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await findAccount({ email });
   if (!user || !user.passwordHash) {
     throw new AppError(401, 'Invalid email or password');
   }
@@ -269,22 +268,16 @@ function nextAuthProvider(user: Pick<User, 'passwordHash'>) {
 
 export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
   const googleUser = await verifyGoogleIdToken(input);
-  const userWithGoogleId = await prisma.user.findUnique({
-    where: { googleId: googleUser.googleId },
-  });
+  const userWithGoogleId = await findAccount({ googleId: googleUser.googleId });
 
   if (userWithGoogleId) {
     assertActive(userWithGoogleId);
     return authResponse(userWithGoogleId);
   }
 
-  const existingByEmail = await prisma.user.findUnique({
-    where: { email: googleUser.email },
-    include: {
-      teacherProfile: true,
-      parentProfile: true,
-    },
-  });
+  const account = await findAccount({ email: googleUser.email });
+  const existingByEmail =
+    account && (await prisma.user.findUnique({ where: { id: account.id }, include: { teacherProfile: true, parentProfile: true } }));
 
   if (!existingByEmail) {
     const referredById = await inviterId(input.source?.ref);
@@ -315,6 +308,9 @@ export async function loginOrRegisterWithGoogle(input: GoogleAuthInput) {
   if (existingByEmail.role === Role.TEACHER && !existingByEmail.teacherProfile) {
     throw new AppError(403, 'Teacher account must be created by admin first');
   }
+
+  // A merged account can have a Google sign-in of its own already; this address then leads to it without replacing it.
+  if (existingByEmail.googleId && existingByEmail.email !== googleUser.email) return authResponse(existingByEmail);
 
   const updated = await prisma.user.update({
     where: { id: existingByEmail.id },
@@ -379,8 +375,7 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
 }
 
 export async function forgotPassword(input: ForgotPasswordInput) {
-  const email = normalizeEmail(input.email);
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await findAccount({ email: normalizeEmail(input.email) });
 
   if (!user || user.status !== AccountStatus.ACTIVE) {
     return;

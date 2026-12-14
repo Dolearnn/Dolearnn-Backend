@@ -16,9 +16,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INACTIVE_DAYS = 5;
 const PRO_ENDING_DAYS = 7;
 // The band lines of the growth plan, and the answers a subject score needs.
-const AVERAGE_FROM = 40;
-const STRONG_FROM = 75;
-const MIN_ANSWERS = 10;
+export const AVERAGE_FROM = 40;
+export const STRONG_FROM = 75;
+export const MIN_ANSWERS = 10;
 
 export const GROUPS = ['no_quiz', 'came_once', 'inactive', 'locked_out', 'pro_ending', 'leads'] as const;
 export type Group = (typeof GROUPS)[number];

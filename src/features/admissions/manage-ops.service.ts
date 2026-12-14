@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { raiseAdminAlert } from '../alerts/alerts.service';
+import { findAccount } from '../auth/find-account';
 import { createNotification } from '../notifications/notification.service';
 import { AuditCategory } from '../audit/audit.service';
 import { refreshRating } from './consult.service';
@@ -400,7 +401,7 @@ export async function listStaff() {
 }
 
 export async function grantStaff(byUserId: string, input: z.infer<typeof staffSchema>) {
-  const user = await prisma.user.findUnique({ where: { email: input.email }, select: { id: true, role: true, name: true } });
+  const user = await findAccount({ email: input.email });
   if (!user) throw new AppError(404, 'No DoLearnn account uses that email. Ask them to sign up first.');
   if (user.role === Role.ADMIN) throw new AppError(409, 'Platform admins already have full admissions access.');
   const staff = await prisma.admStaff.upsert({

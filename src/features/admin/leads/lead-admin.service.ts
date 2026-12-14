@@ -66,8 +66,10 @@ export async function updateLeadStatus(
     throw new AppError(404, 'Lead not found');
   }
 
-  return prisma.lead.update({
-    where: { id: leadId },
+  // One person can be on the waitlist and the newsletter: the Students page shows them once.
+  await prisma.lead.updateMany({
+    where: { email: { equals: lead.email, mode: 'insensitive' } },
     data: { status: input.status },
   });
+  return { ...lead, status: input.status };
 }

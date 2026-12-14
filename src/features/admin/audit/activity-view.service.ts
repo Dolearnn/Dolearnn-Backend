@@ -24,7 +24,7 @@ const STORY_EVENTS = 5000;
 const FAILURES_READ = 5000;
 
 /** Midnight in Lagos, `days` days ago counting today as the first. */
-function windowStart(days: number, now = new Date()) {
+export function windowStart(days: number, now = new Date()) {
   return new Date(lagosMidnight(now).getTime() - (days - 1) * DAY_MS);
 }
 
@@ -105,7 +105,7 @@ async function lastActions(ids: string[]) {
 }
 
 /** Each learner's flags from Students to watch, the most urgent first. */
-async function openFlags(ids: string[]) {
+export async function openFlags(ids: string[]) {
   const flags = await prisma.watchFlag.findMany({
     where: { userId: { in: ids }, clearedAt: null, handledAt: null },
     select: { userId: true, type: true, detail: true },

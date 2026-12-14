@@ -237,6 +237,11 @@ model User {
   referredById        String?
   referredBy          User?         @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
   referrals           User[]        @relation("Referrals")
+  // Set on a duplicate that was merged: the account everything moved to. This
+  // one is switched off, but its email still signs in to the other.
+  mergedIntoId        String?
+  mergedInto          User?         @relation("MergedAccounts", fields: [mergedIntoId], references: [id], onDelete: SetNull)
+  mergedAccounts      User[]        @relation("MergedAccounts")
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -279,6 +284,7 @@ model User {
 
   @@index([role, createdAt])
   @@index([referredById])
+  @@index([mergedIntoId])
 }
 
 // A self-directed learner account. This is separate from `Student`, which is

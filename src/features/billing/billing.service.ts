@@ -18,6 +18,7 @@ import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { ProductEvent, eventAction, trackEvent } from '../metrics/events';
 import { assertDetailsComplete } from './checkout-details';
 import { bringBonusesForward, currentEnds, lockPlan, rewardInviter, takeBackReward } from './pro-bonus';
+import { findAccount } from '../auth/find-account';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
@@ -471,10 +472,7 @@ export async function recordOfflinePurchase(
   admin: BillingUser,
   input: { email: string; product: PlanProduct; bankReference: string; amount?: number; note?: string },
 ) {
-  const learner = await prisma.user.findUnique({
-    where: { email: input.email.trim().toLowerCase() },
-    select: { id: true, role: true, name: true },
-  });
+  const learner = await findAccount({ email: input.email.trim().toLowerCase() });
   if (!learner || !hasLimits(learner.role)) {
     throw new AppError(404, 'No learner account uses that email.');
   }
