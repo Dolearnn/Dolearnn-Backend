@@ -2,6 +2,8 @@ import { QuestionStatus, type DailyQuiz, type Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { createTtlCache } from '../../lib/ttl-cache';
 import type { DailyQuestionRow } from '../daily/daily-questions';
+import { UTME_ENGLISH_SLUG } from './quiz.schemas';
+import { englishPart, type PoolQuestion } from './utme-paper';
 
 const CATALOG_TTL_MS = 5 * 60 * 1000;
 const POOL_TTL_MS = 5 * 60 * 1000;
@@ -47,7 +49,7 @@ type CatalogIndex = {
   subjectIdByTopicId: Map<string, string>;
 };
 
-export type PoolQuestion = { id: string; topicId: string };
+export type { PoolQuestion };
 
 const catalogCache = createTtlCache<CatalogIndex>(CATALOG_TTL_MS, 1);
 const poolCache = createTtlCache<PoolQuestion[]>(POOL_TTL_MS, 150);
@@ -109,11 +111,14 @@ export function wordingKey(text: string) {
   return text.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
-/** Keeps the first question for each wording. */
-export function dropTwins<T extends { text: string }>(rows: T[]) {
+/**
+ * Keeps the first question for each wording. The same words about a different
+ * picture ("The part labelled I is the") are a different question.
+ */
+export function dropTwins<T extends { text: string; imageUrl?: string | null }>(rows: T[]) {
   const seen = new Set<string>();
   return rows.filter((row) => {
-    const key = wordingKey(row.text);
+    const key = `${wordingKey(row.text)}|${row.imageUrl ?? ''}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -140,10 +145,16 @@ export function getQuestionPool(examId: string | null, subjectId: string): Promi
         ...(examId ? { examId } : {}),
       },
       orderBy: { id: 'asc' },
-      select: { id: true, topicId: true, text: true },
+      select: { id: true, topicId: true, text: true, imageUrl: true, topic: { select: { slug: true } } },
       take: MAX_POOL_SIZE,
     });
-    return dropTwins(rows).map(({ id, topicId }) => ({ id, topicId }));
+    const isEnglish = (await getCatalogIndex()).subjectsById.get(subjectId)?.slug === UTME_ENGLISH_SLUG;
+    return dropTwins(rows).map(({ id, topicId, text, imageUrl, topic }) => ({
+      id,
+      topicId,
+      hasPicture: Boolean(imageUrl),
+      ...(isEnglish ? englishPart(topic.slug, text) : {}),
+    }));
   });
 }
 

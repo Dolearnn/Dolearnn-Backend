@@ -29,6 +29,7 @@ import {
   type SubmitAttemptInput,
   type WeakTopicsQuery,
 } from './quiz.schemas';
+import { pickEnglishPaper, pickSubjectPaper, shuffle } from './utme-paper';
 
 type QuizUser = { id: string; role: Role };
 
@@ -51,6 +52,8 @@ const SUBMIT_GRACE_MS = 30_000;
 const STALE_ATTEMPT_MS = 12 * 60 * 60 * 1000;
 // How many recent attempts to look at so a retake prefers unseen questions.
 const RECENT_ATTEMPTS_FOR_VARIETY = 3;
+// A full paper looks further back, so many mocks in a row still bring new questions.
+const RECENT_ATTEMPTS_FOR_UTME = 30;
 // How many recent attempts "Fix my mistakes" looks through.
 const MISTAKE_ATTEMPTS_LOOKED_AT = 30;
 // A topic needs this many answered questions before we call it weak.
@@ -79,15 +82,6 @@ const MIN_TOPIC_COMPARE_SAMPLE = 2;
 const TOPIC_CHANGE_POINTS = 10;
 // How many recent scores to return per subject for the trend line.
 const PROGRESS_TREND_POINTS = 10;
-
-function shuffle<T>(items: T[]): T[] {
-  const copy = items.slice();
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 export function pickQuestionIds(pool: PoolQuestion[], count: number, seen: Set<string>) {
   const fresh = shuffle(pool.filter((question) => !seen.has(question.id)));
@@ -813,7 +807,7 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
     prisma.quizAttempt.findMany({
       where: { userId: user.id, subjectId: { in: subjectIds }, studentId },
       orderBy: { startedAt: 'desc' },
-      take: RECENT_ATTEMPTS_FOR_VARIETY,
+      take: utme ? RECENT_ATTEMPTS_FOR_UTME : RECENT_ATTEMPTS_FOR_VARIETY,
       select: { questionIds: true },
     }),
   ]);
@@ -834,7 +828,11 @@ export async function startAttempt(user: QuizUser, requested: StartAttemptInput)
       )
     : shareQuestions(input.count, pools.map((pool) => pool.length));
   const questions = await loadQuestionsInOrder(
-    pools.flatMap((pool, i) => pickQuestionIds(pool, quotas[i], seen)),
+    pools.flatMap((pool, i) => {
+      if (!utme) return pickQuestionIds(pool, quotas[i], seen);
+      const pickPaper = subjects[i]!.slug === UTME_ENGLISH_SLUG ? pickEnglishPaper : pickSubjectPaper;
+      return pickPaper(pool, quotas[i], seen);
+    }),
     true,
   );
 

@@ -5,6 +5,8 @@
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
   { day: '2026-12-14', what: 'Phone alerts when the site is down, slow or showing errors, and a public status page' },
+  { day: '2026-12-14', what: 'Full JAMB mock follows the JAMB syllabus: one passage, one cloze and the 2027 novel in English, with a fair spread of topics and diagrams in other subjects' },
+  { day: '2026-12-14', what: 'Mock exam questions no longer run off the side of a phone screen' },
   { day: '2026-12-14', what: 'Sign-in limits now count wrong passwords only, so a class on one Wi-Fi is no longer locked out, and a friendly busy page shows in a rush' },
   { day: '2026-12-14', what: 'Our own Yoruba and IRS questions reviewed: 8 corrected and 3 repeated ones hidden' },
   { day: '2026-12-14', what: 'AI spending now has a monthly limit, shown under Insights, and the AI result summary is written only when a student asks for it' },

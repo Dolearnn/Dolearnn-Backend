@@ -35,6 +35,8 @@ describe('quiz rules that need no database', () => {
       { id: '3', text: 'Find y.' },
     ];
     assert.deepEqual(dropTwins(rows).map((row) => row.id), ['1', '3']);
+    const labelled = ['a.svg', 'b.svg', 'a.svg'].map((imageUrl, i) => ({ id: String(i), text: 'The part labelled I is the', imageUrl }));
+    assert.deepEqual(dropTwins(labelled).map((row) => row.id), ['0', '1']);
   });
 
   test('under 10% answered is incomplete; 10% or more is graded', () => {

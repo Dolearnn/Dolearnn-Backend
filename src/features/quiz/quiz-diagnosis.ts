@@ -7,6 +7,8 @@ export const WEAK_TOPIC_BELOW_PERCENT = 60;
 // A topic answered this many times overall, and still weak, has stopped being a
 // one-off bad quiz.
 export const PERSISTENT_MIN_ANSWERED = 6;
+// ...and at least this many of them before the quiz being looked at.
+const PERSISTENT_MIN_EARLIER = 3;
 
 export type DiagnosisTopic = {
   name: string;
@@ -57,6 +59,8 @@ export function platformNextStep(facts: DiagnosisFacts) {
 
   const persistent = weak.filter(
     (topic) =>
+      // One long paper is not several quizzes: some answers must be older.
+      topic.overallAttempted - topic.attempted >= PERSISTENT_MIN_EARLIER &&
       topic.overallAttempted >= PERSISTENT_MIN_ANSWERED &&
       overallPercent(topic) < WEAK_TOPIC_BELOW_PERCENT,
   );
@@ -65,7 +69,7 @@ export function platformNextStep(facts: DiagnosisFacts) {
     const shown = persistent.slice(0, 3);
     return `Book a tutor session on ${join(shown.map((topic) => topic.name))}. ${
       shown.length === 1 ? 'This topic has' : 'These topics have'
-    } stayed weak across several quizzes, so practice alone may not be enough.`;
+    } stayed weak in more than one quiz, so practice alone may not be enough.`;
   }
 
   if (weak.length > 0) {
