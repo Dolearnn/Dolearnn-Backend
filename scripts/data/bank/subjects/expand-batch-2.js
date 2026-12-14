@@ -277,12 +277,9 @@ module.exports = [
       { slug: 'islamic-history', name: 'Islamic History' },
     ],
     questions: [
-      ['quran-hadith', 'How many surahs are in the Qur\'an?', ['114', '99', '120', '30'], 0, 'The Qur\'an has 114 surahs.'],
       ['quran-hadith', 'The first surah of the Qur\'an is', ['Al-Fatihah', 'Al-Baqarah', 'An-Nas', 'Yasin'], 0, 'Al-Fatihah opens the Qur\'an.'],
       ['tawhid-fiqh', 'How many pillars of Islam are there?', ['5', '6', '4', '7'], 0, 'The five pillars include the Shahadah and Salat.'],
       ['tawhid-fiqh', 'The month of obligatory fasting is', ['Ramadan', 'Muharram', 'Rajab', 'Shawwal'], 0, 'Muslims fast during Ramadan.'],
-      ['islamic-history', 'The migration of the Prophet from Makkah to Madinah is the', ['Hijrah', 'Hajj', 'Jihad', 'Zakat'], 0, 'The Islamic calendar counts from the Hijrah.'],
-      ['islamic-history', 'The first caliph after the Prophet was', ['Abu Bakr', 'Umar', 'Uthman', 'Ali'], 0, 'Abu Bakr became the first caliph.'],
     ],
   },
   {

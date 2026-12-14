@@ -18,6 +18,9 @@
  *   node scripts/seed-bank.js            # questions go live immediately
  *   node scripts/seed-bank.js --draft    # import as DRAFT, publish after review
  *
+ * Corrections to questions imported earlier are listed in data/bank/corrections.js
+ * and applied first.
+ *
  * A subject file can also set `draft: true` (e.g. a language or religion batch
  * awaiting a subject teacher's check): its new questions always import as DRAFT
  * and are published from admin > Question bank after review.
@@ -27,6 +30,7 @@ const fs = require('fs');
 const path = require('path');
 const { QuestionStatus } = require('@prisma/client');
 const exams = require('./data/bank/exams');
+const { applyBankCorrections } = require('./lib/bank-corrections');
 const { OPTION_IDS, shuffleRow, stableKey, assertValidRows } = require('./lib/question-rows');
 const { createSeedClient } = require('./lib/seed-db');
 
@@ -64,6 +68,9 @@ async function main() {
     });
     examIds.set(exam.slug, row.id);
   }
+
+  const { corrected, hidden } = await applyBankCorrections(prisma);
+  if (corrected + hidden > 0) console.log(`Corrections to questions already here: ${corrected} corrected, ${hidden} hidden.\n`);
 
   let inserted = 0;
   // New questions from `draft: true` files, waiting for review.
