@@ -13,7 +13,7 @@ const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 7;
 const TRIES = 5;
 
-const makeCode = () => Array.from({ length: CODE_LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
+export const makeCode = (length = CODE_LENGTH) => Array.from({ length }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
 
 /** The learner's code, made the first time it is asked for. */
 export async function inviteCodeFor(userId: string) {

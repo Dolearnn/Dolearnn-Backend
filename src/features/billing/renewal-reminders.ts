@@ -36,9 +36,11 @@ const TITLES: Record<RenewalStage, string> = {
   ENDED: 'You are on the Free plan now',
 };
 
-// The message for learners who only had free days from an invite.
+// The message for learners who never paid: free days from an invite, or a school's code.
 const FREE_DAYS_KIND = 'free_days_ending';
 const FREE_DAYS_TITLE = 'Your free days of Pro end tomorrow';
+// Their school paid for a code, so to them it was not free.
+const CODE_DAYS_TITLE = 'Your Pro from your school ends tomorrow';
 
 const PLAN_CODES: Record<string, string> = {
   PRO_MONTH: 'pro_monthly',
@@ -97,10 +99,10 @@ export function renewalMessage(
 }
 
 /** For someone who has never paid: what they keep, and what it costs to carry on. */
-function freeDaysMessage(input: { productName: string; price: number | null }) {
+function freeDaysMessage(input: { productName: string; price: number | null; fromCode: boolean }) {
   const price = input.price ? ` for ₦${input.price.toLocaleString('en-NG')}` : '';
   return {
-    title: FREE_DAYS_TITLE,
+    title: input.fromCode ? CODE_DAYS_TITLE : FREE_DAYS_TITLE,
     body: `Keep unlimited practice and live classes with ${input.productName}${price}. If you do nothing you move to Free, and your scores stay.`,
     cta: 'Keep Pro',
   };
@@ -171,7 +173,7 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
         where: { status: PlanPurchaseStatus.PAID },
         select: { product: true, startsAt: true, endsAt: true, paidAt: true, refundedAt: true },
       },
-      proBonuses: { where: { cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } },
+      proBonuses: { where: { cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true, source: true } },
     },
   });
   if (users.length === 0) return { considered: 0, sent: 0, planned: [] };
@@ -205,7 +207,7 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
     const already = await prisma.notification.count({
       where: {
         userId: user.id,
-        OR: neverPaid ? [{ title: FREE_DAYS_TITLE }] : stages.map((later) => ({ title: titleFilter(later) })),
+        OR: neverPaid ? [{ title: { in: [FREE_DAYS_TITLE, CODE_DAYS_TITLE] } }] : stages.map((later) => ({ title: titleFilter(later) })),
         createdAt: { gte: cycleStart(stage, proUntil) },
       },
     });
@@ -228,7 +230,7 @@ export async function sendRenewalReminders({ now = new Date(), dryRun = false } 
     const path = `/student/plan?plan=${code}`;
     const daysLeft = daysBetween(lagosDay(now), lagosDay(proUntil));
     const offer = { productName: plan?.name ?? 'Pro', price: plan?.price ?? null };
-    const message = neverPaid ? freeDaysMessage(offer) : renewalMessage(stage, { ...offer, graceDays, daysLeft });
+    const message = neverPaid ? freeDaysMessage({ ...offer, fromCode: user.proBonuses.some((bonus) => bonus.source === 'CODE' && bonus.endsAt.getTime() === proUntil.getTime()) }) : renewalMessage(stage, { ...offer, graceDays, daysLeft });
     const byEmail = emailsAllowed(user);
     planned.push({ email: user.email, stage: neverPaid ? 'FREE_DAYS' : stage, byEmail });
     if (dryRun) continue;

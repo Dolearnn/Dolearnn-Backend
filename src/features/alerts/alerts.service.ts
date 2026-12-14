@@ -32,6 +32,7 @@ const EVENTS = {
   LESSONS_PAUSED: { level: 'TODAY', one: '1 student paused lessons', many: 'students paused lessons' },
   LESSONS_RESUMED: { level: 'TODAY', one: '1 student restarted lessons', many: 'students restarted lessons' },
   CONSULTANT_APPLIED: { level: 'TODAY', one: '1 consultant application', many: 'consultant applications' },
+  AMBASSADOR_REWARD: { level: 'TODAY', one: '1 ambassador earned airtime', many: 'ambassadors earned airtime' },
   ADMISSIONS_REQUEST: { level: 'TODAY', one: '1 admissions request', many: 'admissions requests' },
 } as const;
 export type AlertEvent = keyof typeof EVENTS;

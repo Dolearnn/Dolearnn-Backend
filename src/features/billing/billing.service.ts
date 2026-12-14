@@ -20,6 +20,7 @@ import { assertDetailsComplete } from './checkout-details';
 import { bringBonusesForward, currentEnds, lockPlan, rewardInviter, takeBackReward } from './pro-bonus';
 import { findAccount } from '../auth/find-account';
 import { whyProSeen } from './why-pro';
+import { eventOffer, withOffer } from '../mock-events/offer';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
@@ -65,8 +66,8 @@ type PaidPurchase = {
   refundedAt: Date | null;
 };
 
-/** Free days from an invite. */
-type FreeDays = { startsAt: Date; endsAt: Date; cancelledAt: Date | null };
+/** Free days from an invite, a school's code or an ambassador's Pro. */
+type FreeDays = { startsAt: Date; endsAt: Date; cancelledAt: Date | null; source?: string };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -101,6 +102,8 @@ export function subscriptionOf(purchases: PaidPurchase[], graceDays: number, now
       proUntil: lastEnd([...live, ...free].filter((row) => row.endsAt > now)),
       graceUntil: null as Date | null,
       free: !active,
+      // Where the free time running now came from.
+      freeFrom: active ? null : (free.find(covers)?.source ?? null),
     };
   }
 
@@ -111,19 +114,19 @@ export function subscriptionOf(purchases: PaidPurchase[], graceDays: number, now
   const graceUntil = endedAt && !followedByFree ? new Date(endedAt.getTime() + graceDays * DAY_MS) : null;
   if (endedAt && graceUntil && now < graceUntil) {
     const last = ended.find((purchase) => purchase.endsAt.getTime() === endedAt.getTime())!;
-    return { plan: 'PRO' as const, status: 'GRACE' as SubscriptionStatus, product: last.product, proUntil: endedAt, graceUntil, free: false };
+    return { plan: 'PRO' as const, status: 'GRACE' as SubscriptionStatus, product: last.product, proUntil: endedAt, graceUntil, free: false, freeFrom: null };
   }
 
   const latest = [...purchases].sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0))[0];
   const status: SubscriptionStatus = !latest ? 'NONE' : latest.refundedAt ? 'CANCELLED' : endedAt ? 'EXPIRED' : 'NONE';
-  return { plan: 'FREE' as const, status, product: null, proUntil: null as Date | null, graceUntil: null as Date | null, free: false };
+  return { plan: 'FREE' as const, status, product: null, proUntil: null as Date | null, graceUntil: null as Date | null, free: false, freeFrom: null };
 }
 
 /** The learner's plan right now. Pro includes the grace days after a plan ends. */
 export async function getPlan(userId: string, now = new Date()) {
   const [rules, freeDays, purchases] = await Promise.all([
     getRules(),
-    prisma.proBonus.findMany({ where: { userId, cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true } }),
+    prisma.proBonus.findMany({ where: { userId, cancelledAt: null }, select: { startsAt: true, endsAt: true, cancelledAt: true, source: true } }),
     prisma.planPurchase.findMany({
       where: { userId, status: PlanPurchaseStatus.PAID },
       orderBy: { paidAt: 'desc' },
@@ -148,6 +151,7 @@ async function getUsage(userId: string) {
         isDaily: false,
         isUtme: false,
         arenaEntry: { is: null },
+        mockEntry: { is: null },
         // A quiz uses a free one from its first answer (answers are saved as
         // they are chosen), so opening a quiz and leaving costs nothing.
         answers: { not: Prisma.DbNull },
@@ -208,12 +212,13 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
 
 /** Everything the learner's Plan page needs. */
 export async function getMyBilling(user: BillingUser) {
-  const [plan, whyPro, usage, rules, products, purchases] = await Promise.all([
+  const [plan, whyPro, usage, rules, plans, offer, purchases] = await Promise.all([
     getPlan(user.id),
     whyProSeen(user.id),
     getUsage(user.id),
     getRules(),
     listProducts(),
+    eventOffer(user.id),
     prisma.planPurchase.findMany({
       where: { userId: user.id, status: PlanPurchaseStatus.PAID },
       orderBy: { paidAt: 'desc' },
@@ -239,7 +244,8 @@ export async function getMyBilling(user: BillingUser) {
     graceDays: rules.graceDays,
     whyPro,
     usage,
-    products,
+    products: plans.map((product) => withOffer(product, offer)),
+    eventOffer: offer && { event: offer.event, endsAt: offer.endsAt },
     onlinePayment: paystackEnabled(),
     purchases,
   };
@@ -268,14 +274,17 @@ export async function startCheckout(user: BillingUser, product: PlanProduct) {
   if (!plan.active) {
     throw new AppError(400, `${plan.name} is no longer on sale. Please choose one of the current plans.`);
   }
-  // The amount always comes from the plan, never from the request.
-  const amount = priceOf(plan);
+  // The amount always comes from the plan, or a live event's offer, never from the request.
+  const offer = await eventOffer(user.id);
+  const offered = offer && offer.product === product && offer.price < priceOf(plan) ? offer : null;
+  const amount = offered?.price ?? priceOf(plan);
   const purchase = await prisma.planPurchase.create({
     data: {
       userId: user.id,
       product,
       amount,
       days: plan.days,
+      offerEventId: offered?.eventId ?? null,
       reference: newReference('DL'),
       gateway: PaymentGateway.PAYSTACK,
     },
@@ -483,6 +492,10 @@ export async function recordOfflinePurchase(
   const bankReference = normaliseBankReference(input.bankReference);
   if (bankReference.length < 4) {
     throw new AppError(400, 'Enter the bank reference for this payment (at least 4 characters).');
+  }
+  const batch = await prisma.proCodeBatch.findUnique({ where: { bankReference }, select: { buyer: true } });
+  if (batch) {
+    throw new AppError(409, `Bank reference ${bankReference} was already recorded for the Pro codes sold to ${batch.buyer}. Nothing was added.`, 'DUPLICATE_REFERENCE');
   }
   const duplicate = () =>
     prisma.planPurchase

@@ -5,6 +5,7 @@ import { asyncHandler } from '../../lib/http';
 import { requireAuth } from '../../middleware/auth';
 import { rateLimit } from '../../middleware/rate-limit';
 import { confirmCheckout, getMyBilling, handlePaystackEvent, startCheckout } from './billing.service';
+import { redeemCode } from '../codes/codes.service';
 import { checkoutDetailsSchema, getCheckoutDetails, saveCheckoutDetails } from './checkout-details';
 import { isPaystackSignature } from './paystack';
 import { listProducts } from './plans';
@@ -91,6 +92,24 @@ billingRoutes.post(
   asyncHandler(async (req, res) => {
     const { reference } = z.object({ reference: z.string().trim().min(6).max(100) }).parse(req.body);
     res.json(await confirmCheckout(req.user!, reference));
+  }),
+);
+
+// A Pro code from a school or a lesson centre. Only wrong codes count towards
+// the limit: it is there to stop guessing.
+billingRoutes.post(
+  '/redeem',
+  rateLimit({
+    keyPrefix: 'billing-redeem',
+    windowMs: 60 * 60 * 1000,
+    max: 10,
+    message: (wait) => `Too many wrong codes. Try again in ${wait}.`,
+    keyGenerator: byUser,
+    failuresOnly: true,
+  }),
+  asyncHandler(async (req, res) => {
+    const { code } = z.object({ code: z.string().trim().min(4, 'Enter your code').max(40) }).parse(req.body);
+    res.json(await redeemCode(req.user!, code));
   }),
 );
 

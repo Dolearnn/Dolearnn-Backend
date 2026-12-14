@@ -258,6 +258,10 @@ model User {
   planPurchases       PlanPurchase[]
   proBonuses          ProBonus[]
   whyProMoments       WhyProMoment[]
+  proCodes            ProCode[]
+  ambassador          Ambassador?
+  ambassadorRewards   AmbassadorReward[]
+  mockEntries         MockEntry[]
   liveClassAttendance LiveClassAttendance[]
   watchFlags          WatchFlag[]
   handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
@@ -776,6 +780,8 @@ model PlanPurchase {
   refundReason  String?
   // Set on a REVERSAL entry: the payment it cancels.
   reversalOfId  String?            @unique
+  // Paid at a live event's price (src/features/mock-events).
+  offerEventId  String?
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
 
@@ -785,7 +791,8 @@ model PlanPurchase {
   @@index([status, paidAt])
 }
 
-// Free days of Pro from an invite (see src/features/billing/pro-bonus.ts).
+// Pro time nobody paid for at the checkout: invite days, a school's code, or an
+// ambassador's free Pro (see src/features/billing/pro-bonus.ts).
 // Not payments: never counted as money, payers or renewals.
 model ProBonus {
   id          String    @id @default(cuid())
@@ -793,6 +800,8 @@ model ProBonus {
   // The invited friend whose payment earned the days. Unique: one reward per
   // friend, ever. Null for the days a friend gets on signing up.
   friendId    String?   @unique
+  // INVITE, CODE or AMBASSADOR.
+  source      String    @default("INVITE")
   days        Int
   startsAt    DateTime
   endsAt      DateTime
@@ -803,6 +812,114 @@ model ProBonus {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, endsAt])
+}
+
+// Pro codes sold together to a school or a lesson centre (src/features/codes).
+// `amount` is what the buyer paid for all of them, in naira.
+model ProCodeBatch {
+  id            String    @id @default(cuid())
+  buyer         String
+  days          Int
+  amount        Int
+  bankReference String?   @unique
+  note          String?
+  // The last moment a code can be used.
+  expiresAt     DateTime
+  createdById   String
+  createdAt     DateTime  @default(now())
+
+  codes ProCode[]
+}
+
+model ProCode {
+  id          String    @id @default(cuid())
+  batchId     String
+  code        String    @unique
+  // The learner who used it.
+  userId      String?
+  usedAt      DateTime?
+  cancelledAt DateTime?
+
+  batch ProCodeBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  user  User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // One code per learner from each batch.
+  @@unique([batchId, userId])
+  @@index([userId])
+}
+
+// A learner who speaks for DoLearnn at their school (src/features/ambassadors).
+model Ambassador {
+  userId      String    @id
+  school      String
+  createdById String
+  createdAt   DateTime  @default(now())
+  endedAt     DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Earned with every 10 paying friends: `number` 1 is the first 10.
+model AmbassadorReward {
+  userId        String
+  number        Int
+  earnedAt      DateTime  @default(now())
+  airtimeSentAt DateTime?
+  sentById      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, number])
+}
+
+// A 20-minute JAMB mini-mock for a webinar or a school visit (src/features/mock-events).
+model MockEvent {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  // { "<subject slug>": ["<questionId>", ...] }: the same questions for everyone.
+  papers      Json
+  startsAt    DateTime
+  endsAt      DateTime
+  // First month of Pro for those who finish, until offerEndsAt. Null: no offer.
+  offerPrice  Int?
+  offerEndsAt DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+
+  entries MockEntry[]
+}
+
+model MockEntry {
+  id             String    @id @default(cuid())
+  eventId        String
+  // A learner, or a visitor known by a key their browser keeps.
+  userId         String?
+  guestKey       String?
+  // When a visitor's result moved to the account they then made or opened.
+  claimedAt      DateTime?
+  // The utm_source of the link they followed.
+  source         String?
+  subjectSlugs   String[]
+  startedAt      DateTime  @default(now())
+  expiresAt      DateTime
+  submittedAt    DateTime?
+  // { "<questionId>": "<optionId>" }
+  answers        Json?
+  correctCount   Int?
+  totalQuestions Int
+  // [{ "topicId", "subjectId", "name", "attempted", "correct" }]
+  topicBreakdown Json?
+  // The same result in the learner's practice history.
+  attemptId      String?   @unique
+
+  event   MockEvent    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user    User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempt QuizAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, userId])
+  @@unique([eventId, guestKey])
+  @@index([userId])
 }
 
 // Which "Why Pro" moments a learner has been shown (src/features/billing/why-pro.ts).
@@ -1292,6 +1409,7 @@ model QuizAttempt {
   exam       Exam?             @relation(fields: [examId], references: [id], onDelete: SetNull)
   subject    Subject           @relation(fields: [subjectId], references: [id], onDelete: Restrict)
   arenaEntry ArenaEntry?
+  mockEntry  MockEntry?
   diagnosis  AttemptDiagnosis?
 
   @@index([userId, startedAt])

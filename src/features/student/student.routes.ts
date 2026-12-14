@@ -4,6 +4,7 @@ import { requireAuth } from '../../middleware/auth';
 import { guestBaselineOnlySchema, reminderSettingSchema, updateLearnerProfileSchema } from './student.schemas';
 import { getLearnerProfile, saveGuestBaseline, updateLearnerProfile } from './student.service';
 import { inviteSummary } from '../billing/pro-bonus';
+import { ambassadorView } from '../ambassadors/ambassadors.service';
 import { inviteCodeFor } from '../invites/invites.service';
 import { getReminderSetting, setReminderSetting } from '../reminders/reminders.service';
 
@@ -28,8 +29,9 @@ studentRoutes.get(
 studentRoutes.get(
   '/invites',
   asyncHandler(async (req, res) => {
-    const [code, summary] = await Promise.all([inviteCodeFor(req.user!.id), inviteSummary(req.user!.id)]);
-    res.json({ code, ...summary });
+    const { id } = req.user!;
+    const [code, summary, ambassador] = await Promise.all([inviteCodeFor(id), inviteSummary(id), ambassadorView(id)]);
+    res.json({ code, ...summary, ambassador });
   }),
 );
 

@@ -36,7 +36,7 @@ type QuizUser = { id: string; role: Role };
 
 type QuestionOption = { id: string; text: string };
 
-type TopicBreakdown = {
+export type TopicBreakdown = {
   topicId: string;
   // Stored since mixed-subject exams; older attempts are looked up in the catalog.
   subjectId?: string;
@@ -989,6 +989,26 @@ export async function getAttempt(user: QuizUser, attemptId: string) {
   };
 }
 
+/** Adds one marked paper to the learner's totals per topic, in one statement. */
+export function addTopicStats(
+  tx: Prisma.TransactionClient,
+  { learnerId, userId, breakdown }: { learnerId: string; userId: string; breakdown: TopicBreakdown[] },
+) {
+  return tx.$executeRaw(Prisma.sql`
+    INSERT INTO "UserTopicStat" ("learnerId", "topicId", "userId", "attempted", "correct", "lastAttemptAt")
+    SELECT ${learnerId}::text, t."topicId", ${userId}::text, t."attempted", t."correct", (NOW() AT TIME ZONE 'UTC')
+    FROM unnest(
+      ${breakdown.map((topic) => topic.topicId)}::text[],
+      ${breakdown.map((topic) => topic.attempted)}::int[],
+      ${breakdown.map((topic) => topic.correct)}::int[]
+    ) AS t("topicId", "attempted", "correct")
+    ON CONFLICT ("learnerId", "topicId") DO UPDATE SET
+      "attempted" = "UserTopicStat"."attempted" + EXCLUDED."attempted",
+      "correct" = "UserTopicStat"."correct" + EXCLUDED."correct",
+      "lastAttemptAt" = EXCLUDED."lastAttemptAt"
+  `);
+}
+
 export async function submitAttempt(
   user: QuizUser,
   attemptId: string,
@@ -1100,21 +1120,7 @@ export async function submitAttempt(
 
     if (update.count === 0) return false;
 
-    // One statement updates every topic touched by this attempt.
-    await tx.$executeRaw(Prisma.sql`
-      INSERT INTO "UserTopicStat" ("learnerId", "topicId", "userId", "attempted", "correct", "lastAttemptAt")
-      SELECT ${learnerId}::text, t."topicId", ${user.id}::text, t."attempted", t."correct", (NOW() AT TIME ZONE 'UTC')
-      FROM unnest(
-        ${breakdown.map((topic) => topic.topicId)}::text[],
-        ${breakdown.map((topic) => topic.attempted)}::int[],
-        ${breakdown.map((topic) => topic.correct)}::int[]
-      ) AS t("topicId", "attempted", "correct")
-      ON CONFLICT ("learnerId", "topicId") DO UPDATE SET
-        "attempted" = "UserTopicStat"."attempted" + EXCLUDED."attempted",
-        "correct" = "UserTopicStat"."correct" + EXCLUDED."correct",
-        "lastAttemptAt" = EXCLUDED."lastAttemptAt"
-    `);
-
+    await addTopicStats(tx, { learnerId, userId: user.id, breakdown });
     return true;
   });
 

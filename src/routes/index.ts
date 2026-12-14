@@ -9,6 +9,7 @@ import { classRoutes, teacherClassRoutes } from '../features/classes/classes.rou
 import { dailyAdminRoutes } from '../features/daily/daily-admin.routes';
 import { dailyRoutes } from '../features/daily/daily.routes';
 import { familyRoutes } from '../features/family/family.routes';
+import { mockEventRoutes } from '../features/mock-events/mock-events.routes';
 import { notificationRoutes } from '../features/notifications/notification.routes';
 import { pageDataRoutes } from '../features/page-data/page-data.routes';
 import { publicRoutes } from '../features/public/public.routes';
@@ -31,6 +32,7 @@ routes.use('/classes', classRoutes);
 routes.use('/daily/admin', dailyAdminRoutes);
 routes.use('/daily', dailyRoutes);
 routes.use('/family', familyRoutes);
+routes.use('/mock-events', mockEventRoutes);
 routes.use('/notifications', notificationRoutes);
 routes.use('/page-data', pageDataRoutes);
 routes.use('/public', publicRoutes);

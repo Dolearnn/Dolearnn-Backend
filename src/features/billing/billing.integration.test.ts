@@ -36,7 +36,7 @@ describe('subscription status', () => {
   });
 
   test('no payments: free, with no history', () => {
-    assert.deepEqual(subscriptionOf([], 3, now), { plan: 'FREE', status: 'NONE', product: null, proUntil: null, graceUntil: null, free: false });
+    assert.deepEqual(subscriptionOf([], 3, now), { plan: 'FREE', status: 'NONE', product: null, proUntil: null, graceUntil: null, free: false, freeFrom: null });
   });
 
   test('free days from an invite: Pro with no grace after, and no expired plan', () => {

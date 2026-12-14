@@ -203,6 +203,7 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   r('PUT', '/admin/watch/settings', 'WATCH_SETTINGS_CHANGED', C.ADMIN, 'WATCH_SETTINGS', 'Changed when students are listed to watch', 'change when students are listed to watch'),
   // Recorded by src/features/billing/why-pro.ts, once per moment.
   r('POST', '/billing/why-pro', 'UPGRADE_VIEWED', C.PAYMENTS, 'USER', 'Saw “Why Pro”', 'open “Why Pro”', { explicit: true }),
+  r('POST', '/billing/redeem', 'PRO_CODE_USED', C.PAYMENTS, 'PRO_CODE_BATCH', 'Used a Pro code', 'use a Pro code', { explicit: true }),
   r('POST', '/billing/checkout', 'CHECKOUT_STARTED', C.PAYMENTS, 'PLAN_PURCHASE', 'Started paying for Pro', 'start paying for Pro', { explicit: true }),
   r('POST', '/billing/confirm', 'PAYMENT_CHECKED', C.PAYMENTS, 'PLAN_PURCHASE', 'Came back from Paystack', 'check a payment', {
     detail: ({ response }) => str(response?.status ?? response?.purchase?.status),
@@ -252,6 +253,16 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
     entity: ({ body }) => str(body?.questionId),
   }),
   r('POST', '/daily/claim', 'DAILY_CLAIMED', C.DAILY, 'DAILY', 'Claimed a daily score played before signing in', 'claim a daily score'),
+  r('POST', '/mock-events/:code/start', 'MINI_MOCK_STARTED', C.PRACTICE, 'MOCK_EVENT', 'Started a live event mini-mock', 'start a mini-mock', {
+    guests: true,
+    detail: ({ response }) => str(response?.event?.name),
+  }),
+  r('POST', '/mock-events/:code/submit', 'MINI_MOCK_FINISHED', C.PRACTICE, 'MOCK_EVENT', 'Finished a live event mini-mock', 'hand in a mini-mock', {
+    guests: true,
+    detail: ({ response }) =>
+      join(str(response?.event?.name), response?.result ? `scored ${response.result.percent}% (${response.result.score}/${response.result.total})` : undefined),
+  }),
+  r('POST', '/mock-events/:code/claim', 'MINI_MOCK_CLAIMED', C.PRACTICE, 'MOCK_EVENT', 'Kept a mini-mock result from before signing in', 'keep a mini-mock result'),
   r('PUT', '/daily/nickname', 'DAILY_NICKNAME_SET', C.DAILY, 'USER', 'Set their daily leaderboard nickname', 'set a nickname', {
     detail: ({ body }) => str(body?.nickname, 40),
   }),
@@ -337,6 +348,13 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   r('POST', '/admin/sessions/booking-requests/:requestId/decline', 'BOOKING_REQUEST_DECLINED', C.ADMIN, 'BOOKING_REQUEST', 'Declined a booking request', 'decline a booking request'),
   r('POST', '/admin/sessions/cancellations/:requestId/approve', 'CANCELLATION_APPROVED', C.ADMIN, 'CANCELLATION', 'Approved a cancellation', 'approve a cancellation', { explicit: true }),
   r('POST', '/admin/sessions/cancellations/:requestId/reject', 'CANCELLATION_REJECTED', C.ADMIN, 'CANCELLATION', 'Rejected a cancellation', 'reject a cancellation', { explicit: true }),
+  r('POST', '/admin/codes', 'PRO_CODES_CREATED', C.PAYMENTS, 'PRO_CODE_BATCH', 'Made Pro codes', 'make Pro codes', { explicit: true }),
+  r('POST', '/admin/codes/:id/cancel-unused', 'PRO_CODES_CANCELLED', C.PAYMENTS, 'PRO_CODE_BATCH', 'Cancelled unused Pro codes', 'cancel Pro codes', { explicit: true }),
+  r('POST', '/admin/ambassadors', 'AMBASSADOR_ADDED', C.ADMIN, 'USER', 'Added an ambassador', 'add an ambassador', { explicit: true }),
+  r('POST', '/admin/ambassadors/:userId/end', 'AMBASSADOR_ENDED', C.ADMIN, 'USER', 'Ended an ambassador', 'end an ambassador', { explicit: true }),
+  r('POST', '/admin/ambassadors/:userId/rewards/:number/sent', 'AMBASSADOR_AIRTIME_SENT', C.ADMIN, 'USER', 'Marked airtime as sent', 'mark airtime as sent', { explicit: true }),
+  r('POST', '/admin/mock-events', 'MOCK_EVENT_CREATED', C.ADMIN, 'MOCK_EVENT', 'Made a live event mini-mock', 'make a mini-mock', { explicit: true }),
+  r('PATCH', '/admin/mock-events/:id', 'MOCK_EVENT_CHANGED', C.ADMIN, 'MOCK_EVENT', 'Changed a live event mini-mock', 'change a mini-mock', { explicit: true }),
   r('POST', '/admin/payments', 'PAYMENT_RECORDED', C.PAYMENTS, 'PAYMENT', 'Recorded a payment', 'record a payment', { explicit: true }),
   r('POST', '/admin/payments/payouts/mark-paid', 'PAYOUT_MARKED_PAID', C.PAYMENTS, 'PAYOUT', 'Marked a tutor payout as paid', 'mark a payout paid', { explicit: true }),
 

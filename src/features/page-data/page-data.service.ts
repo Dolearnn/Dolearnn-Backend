@@ -3,6 +3,7 @@ import { AppError } from '../../lib/http';
 import { errorResponse } from '../../middleware/error';
 import { listMyBattles } from '../arena/arena.service';
 import { getMyBilling } from '../billing/billing.service';
+import { ambassadorView } from '../ambassadors/ambassadors.service';
 import { inviteSummary } from '../billing/pro-bonus';
 import { getMyClass, myClasses } from '../classes/classes.service';
 import { getDailyLeaderboard, getDailyState, learnerIdentity, suggestDailyNickname } from '../daily/daily.service';
@@ -57,8 +58,8 @@ const PARTS: Record<string, Part> = {
   '/quiz/progress': (user) => getProgress(user, {}),
   '/quiz/rewards': (user) => getRewards(user, {}),
   '/student/invites': async (user) => {
-    const [code, summary] = await Promise.all([inviteCodeFor(user.id), inviteSummary(user.id)]);
-    return { code, ...summary };
+    const [code, summary, ambassador] = await Promise.all([inviteCodeFor(user.id), inviteSummary(user.id), ambassadorView(user.id)]);
+    return { code, ...summary, ambassador };
   },
   '/student/me': async (user) => ({ profile: await getLearnerProfile(user) }),
   '/student/reminders': (user) => getReminderSetting(user.id),

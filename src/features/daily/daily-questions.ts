@@ -63,7 +63,7 @@ export function suitsDaily({ text, options }: Pick<Candidate, 'text' | 'options'
   );
 }
 
-async function suitable(examSlug: string, subjectSlug: string): Promise<Candidate[]> {
+export async function suitableQuestions(examSlug: string, subjectSlug: string): Promise<Candidate[]> {
   const rows = await prisma.question.findMany({
     where: {
       status: QuestionStatus.PUBLISHED,
@@ -130,7 +130,7 @@ export async function pickQuestions(plan: DailyPlan) {
   const picked: string[] = [];
   const pools: Candidate[][] = [];
   for (const { slug, count } of plan.subjects) {
-    const pool = await suitable(plan.examSlug, slug);
+    const pool = await suitableQuestions(plan.examSlug, slug);
     pools.push(pool);
     picked.push(...choose(pool, count, lastUsed, taken));
   }
@@ -213,7 +213,7 @@ export async function dailyChoices() {
 /** Saves what the next quizzes are made of. Today's is already made and stays. */
 export async function saveDailyPlan(plan: DailyPlan) {
   for (const { slug, count } of plan.subjects) {
-    const ready = (await suitable(plan.examSlug, slug)).length;
+    const ready = (await suitableQuestions(plan.examSlug, slug)).length;
     if (ready < count) {
       const subject = await prisma.subject.findUnique({ where: { slug }, select: { name: true } });
       throw new AppError(400, `${subject?.name ?? 'That subject'} has only ${ready} questions that suit the Daily for this exam.`);

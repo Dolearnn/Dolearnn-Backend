@@ -1,16 +1,20 @@
-import { AccountStatus, PlanPurchaseStatus, Prisma, Role, type User } from '@prisma/client';
+import { AccountStatus, PlanPurchaseStatus, Prisma, Role, type ProBonus, type User } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { createNotification } from '../notifications/notification.service';
+import { rewardAmbassadorOf, verifiedPayment } from '../ambassadors/rewards';
 
 /*
- * Free days of Pro from invites:
+ * Pro time nobody paid for at the checkout. Most of it is free days from invites:
  *   - the friend gets them on signing up with a learner's link;
  *   - the inviter gets them when that friend's first payment is verified,
  *     once per friend, added after any Pro they already have.
- * They are not payments, so they live in their own table and never reach the
- * revenue, payer or renewal figures.
+ * A school's code and an ambassador's free Pro are kept here too, each with its
+ * own `source`. None of them are payments, so they live in their own table and
+ * never reach the revenue, payer or renewal figures.
  */
+export type BonusSource = 'INVITE' | 'CODE' | 'AMBASSADOR';
+
 export const INVITE_DAYS = 7;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -63,6 +67,8 @@ export async function announceWelcomeDays(user: Pick<User, 'id' | 'role'>) {
  * Never throws, because a payment must go through whatever happens here.
  */
 export async function rewardInviter(friendId: string) {
+  // An inviter who is an ambassador may have reached their next 10 friends.
+  void rewardAmbassadorOf(friendId);
   try {
     return await giveReward(friendId);
   } catch (error) {
@@ -70,8 +76,6 @@ export async function rewardInviter(friendId: string) {
     return null;
   }
 }
-
-const verifiedPayment = { status: PlanPurchaseStatus.PAID, refundedAt: null, amount: { gt: 0 } };
 
 async function giveReward(friendId: string) {
   const friend = await prisma.user.findUnique({
@@ -174,6 +178,34 @@ export async function bringBonusesForward(db: Db, userId: string, now: Date) {
     } else {
       from = bonus.endsAt;
     }
+  }
+}
+
+/** Adds Pro time after whatever the learner already has. Call inside a transaction, after lockPlan. */
+export async function addBonus(db: Db, input: { userId: string; days: number; source: BonusSource; countFrom?: Date | null }, now = new Date()) {
+  const current = await currentEnds(db, input.userId, now);
+  const startsAt = current.last ?? now;
+  // As with a payment made before the first class cycle: Pro is on at once, the days count from the cycle.
+  const from = !current.paid && input.countFrom && input.countFrom > startsAt ? input.countFrom : startsAt;
+  return db.proBonus.create({
+    data: { userId: input.userId, source: input.source, days: input.days, startsAt, endsAt: plusDays(from, input.days) },
+  });
+}
+
+/** Stops a bonus now. Pro time waiting behind it, paid or free, moves up so none is lost. */
+export async function endBonus(db: Db, bonus: ProBonus, now = new Date()) {
+  if (bonus.cancelledAt || bonus.endsAt <= now) return;
+  const started = bonus.startsAt <= now;
+  const left = bonus.endsAt.getTime() - (started ? now : bonus.startsAt).getTime();
+  // Days already used stay on record.
+  await db.proBonus.update({ where: { id: bonus.id }, data: started ? { endsAt: now } : { cancelledAt: now } });
+  const waiting = { userId: bonus.userId, startsAt: { gte: bonus.endsAt } };
+  const earlier = (date: Date) => new Date(date.getTime() - left);
+  for (const row of await db.planPurchase.findMany({ where: { ...waiting, status: PlanPurchaseStatus.PAID, refundedAt: null } })) {
+    await db.planPurchase.update({ where: { id: row.id }, data: { startsAt: earlier(row.startsAt!), endsAt: earlier(row.endsAt!) } });
+  }
+  for (const row of await db.proBonus.findMany({ where: { ...waiting, cancelledAt: null } })) {
+    await db.proBonus.update({ where: { id: row.id }, data: { startsAt: earlier(row.startsAt), endsAt: earlier(row.endsAt) } });
   }
 }
 

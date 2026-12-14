@@ -6,6 +6,7 @@ import { inviterId } from '../invites/invites.service';
 import { markClicked } from '../messages/results';
 import { getPublicReport, setReportsFromLink } from '../week/parent-report';
 import { AppError, asyncHandler } from '../../lib/http';
+import { prisma } from '../../lib/prisma';
 import { rateLimit } from '../../middleware/rate-limit';
 import {
   createNewsletterLeadSchema,
@@ -44,7 +45,10 @@ publicRoutes.get(
   }),
   asyncHandler(async (req, res) => {
     const code = String(req.params.code).trim().toUpperCase();
-    res.json({ valid: (await inviterId(code)) !== null, days: INVITE_DAYS });
+    const inviter = await inviterId(code);
+    // An ambassador sees their friends' first names and who paid, so the friend is told before signing up.
+    const ambassador = inviter ? (await prisma.ambassador.count({ where: { userId: inviter, endedAt: null } })) > 0 : false;
+    res.json({ valid: inviter !== null, days: INVITE_DAYS, ambassador });
   }),
 );
 
