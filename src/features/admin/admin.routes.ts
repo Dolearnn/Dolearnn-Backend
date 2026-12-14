@@ -14,6 +14,7 @@ import { sessionAdminRoutes } from './sessions/session-admin.routes';
 import { studentAdminRoutes } from './students/student-admin.routes';
 import { teacherAdminRoutes } from './teachers/teacher-admin.routes';
 import { metricsAdminRoutes } from '../metrics/metrics.routes';
+import { aiSpendAdminRoutes } from '../ai/ai-spend.routes';
 import { alertAdminRoutes } from '../alerts/alerts.routes';
 import { messageAdminRoutes } from '../messages/messages.routes';
 import { watchAdminRoutes } from '../watch/watch.routes';
@@ -22,6 +23,7 @@ export const adminRoutes = Router();
 
 adminRoutes.use(requireAuth, requireRole(Role.ADMIN));
 adminRoutes.use('/accounts', accountAdminRoutes);
+adminRoutes.use('/ai-spend', aiSpendAdminRoutes);
 adminRoutes.use('/alerts', alertAdminRoutes);
 adminRoutes.use('/audit', auditAdminRoutes);
 adminRoutes.use('/classes', classAdminRoutes);

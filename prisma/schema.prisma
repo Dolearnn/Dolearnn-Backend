@@ -565,6 +565,24 @@ model DailyQuestion {
   @@index([category, usedOn])
 }
 
+// What the AI cost, one row per Lagos day, feature and model (see src/features/ai).
+model AiUsageDay {
+  day        String
+  feature    String
+  model      String
+  calls      Int    @default(0)
+  // Millionths of a US dollar.
+  costMicros BigInt @default(0)
+
+  @@id([day, feature, model])
+}
+
+model AiSettings {
+  id              String   @id @default("default")
+  monthlyLimitUsd Int
+  updatedAt       DateTime @default(now()) @updatedAt
+}
+
 // What the Daily is made of (see src/features/daily/daily-questions.ts).
 model DailySettings {
   id        String   @id @default("default")

@@ -12,7 +12,7 @@ import {
 } from './quiz.schemas';
 import { aiExplanationsEnabled, explainQuestion } from './quiz-ai.service';
 import { getAchievements } from './quiz-achievements.service';
-import { getDiagnosis } from './quiz-diagnosis.service';
+import { getDiagnosis, readDiagnosis } from './quiz-diagnosis.service';
 import {
   getRewards,
   getWeeklyLeaderboard,
@@ -149,6 +149,15 @@ quizRoutes.post(
   }),
 );
 
+quizRoutes.get(
+  '/attempts/:attemptId/diagnosis',
+  asyncHandler(async (req, res) => {
+    const attemptId = getRouteParam(req.params.attemptId, 'attempt id');
+    res.json(await readDiagnosis(req.user!.id, attemptId));
+  }),
+);
+
+// Asks the AI, so only when the learner does.
 quizRoutes.post(
   '/attempts/:attemptId/diagnosis',
   rateLimit({

@@ -3,6 +3,7 @@ import { AdmChatRole, Prisma, Role } from '@prisma/client';
 import { z } from 'zod';
 import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
+import { aiClient, assertAiBudget, recordAiUse } from '../ai/ai-spend';
 import { prisma } from '../../lib/prisma';
 import { getPlan } from '../billing/billing.service';
 import {
@@ -47,16 +48,8 @@ How you write:
 - Lead with the direct answer, then the reasons, then what the student should do next.
 - Keep most answers under 220 words unless the student asks for detail.`;
 
-let client: Anthropic | null = null;
-
 export function analystEnabled() {
   return Boolean(env.ANTHROPIC_API_KEY);
-}
-
-function getClient() {
-  if (!env.ANTHROPIC_API_KEY) throw new AppError(503, 'The admissions analyst is not switched on yet.');
-  client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  return client;
 }
 
 function lagosDayStart() {
@@ -464,6 +457,8 @@ function friendlyApiError(error: unknown): never {
 
 export async function ask(user: { id: string; role: Role }, input: z.infer<typeof askSchema>) {
   if (!analystEnabled()) throw new AppError(503, 'The admissions analyst is not switched on yet.');
+  // Checked once: a question already being answered is allowed to finish.
+  await assertAiBudget('ANALYST');
   const usage = await analystUsage(user);
   if (usage.limit !== null && usage.used >= usage.limit) {
     throw new AppError(
@@ -507,7 +502,7 @@ export async function ask(user: { id: string; role: Role }, input: z.infer<typeo
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round += 1) {
       let response: Anthropic.Beta.BetaMessage;
       try {
-        response = await getClient()
+        response = await aiClient()
           .beta.messages.stream({
             model: env.ADMISSIONS_AI_MODEL,
             max_tokens: 16000,
@@ -524,6 +519,8 @@ export async function ask(user: { id: string; role: Role }, input: z.infer<typeo
       } catch (error) {
         friendlyApiError(error);
       }
+
+      await recordAiUse('ANALYST', response);
 
       if (response.stop_reason === 'refusal') {
         answer = "I can't help with that request. I can help you understand admission requirements, cut-off marks, your eligibility and your course options.";

@@ -1,5 +1,6 @@
 import { AccountStatus, CancellationRequester, PlanPurchaseStatus } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
+import { getAiBudget, WARN_PERCENT } from '../ai/ai-spend';
 import { getPlans } from '../billing/plans';
 import { learnerWhere } from '../metrics/learners';
 import { getWatchSettings } from '../watch/watch.service';
@@ -218,6 +219,25 @@ async function parentReportsToSend(now: Date): Promise<FoundAlert[]> {
   ];
 }
 
+/** Goes away when the limit is raised or a new month starts. */
+async function aiSpending(now: Date): Promise<FoundAlert[]> {
+  const { month, limitUsd, spentUsd, reached } = await getAiBudget(now);
+  // A limit of zero is AI switched off on purpose.
+  if (limitUsd === 0 || spentUsd * 100 < limitUsd * WARN_PERCENT) return [];
+  return [
+    {
+      key: `ai-spend:${month}:${limitUsd}:${reached ? 'reached' : 'near'}`,
+      kind: 'AI_SPENDING',
+      title: reached ? "This month's AI limit is used up" : `AI spending has passed ${WARN_PERCENT}% of this month's limit`,
+      body: reached
+        ? `The $${limitUsd} limit is spent. New AI answers are paused until next month or until you raise it. Saved ones still open.`
+        : `At $${limitUsd} this month, new AI answers pause. Saved ones still open.`,
+      link: '/admin/insights/ai',
+      fresh: true,
+    },
+  ];
+}
+
 export async function findAdminAlerts(now: Date) {
   return (
     await Promise.all([
@@ -228,6 +248,7 @@ export async function findAdminAlerts(now: Date) {
       pendingRequests(),
       reportedQuestions(),
       parentReportsToSend(now),
+      aiSpending(now),
     ])
   ).flat();
 }

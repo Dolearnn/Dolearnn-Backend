@@ -3,6 +3,7 @@ import { QuizAttemptStatus } from '@prisma/client';
 import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
+import { askAi } from '../ai/ai-spend';
 import { loadQuestionPicture, type PictureBlock } from './question-picture';
 
 type QuestionOption = { id: string; text: string };
@@ -25,18 +26,8 @@ Watch out: one or two sentences on the mistake that makes a wrong option temptin
 
 Keep the reply under 170 words. Use simple English. Do not greet the student or add closing remarks.`;
 
-let client: Anthropic | null = null;
-
 export function aiExplanationsEnabled() {
   return Boolean(env.ANTHROPIC_API_KEY);
-}
-
-function getClient() {
-  if (!env.ANTHROPIC_API_KEY) {
-    throw new AppError(503, 'AI explanations are not switched on yet.');
-  }
-  client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  return client;
 }
 
 // Two learners asking about the same new question at once share one model call.
@@ -105,7 +96,7 @@ async function generateExplanation(question: {
 
   let response: Anthropic.Beta.BetaMessage;
   try {
-    response = await getClient().beta.messages.create({
+    response = await askAi('EXPLANATION', {
       model: env.AI_MODEL,
       max_tokens: 4096,
       output_config: { effort: 'medium' },

@@ -161,6 +161,9 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
   // Plans and payments. Checkout and class joins write their own product event
   // (src/features/metrics/events.ts); only failures come from here.
   r('PUT', '/admin/metrics/test-accounts', 'TEST_ACCOUNT_CHANGED', C.ADMIN, 'USER', 'Changed a test account', 'change a test account', { explicit: true }),
+  r('PUT', '/admin/ai-spend/limit', 'AI_LIMIT_CHANGED', C.ADMIN, 'AI_SETTINGS', 'Changed the monthly AI spending limit', 'change the AI spending limit', {
+    detail: ({ body }) => (typeof body?.monthlyLimitUsd === 'number' ? `to $${body.monthlyLimitUsd}` : undefined),
+  }),
   // ---- Messages ----
   r('POST', '/admin/messages', 'MESSAGE_CREATED', C.ADMIN, 'BROADCAST', 'Sent or scheduled a message', 'send a message', {
     detail: ({ response }) =>

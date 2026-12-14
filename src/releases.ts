@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-14', what: 'AI spending now has a monthly limit, shown under Insights, and the AI result summary is written only when a student asks for it' },
   { day: '2026-12-14', what: 'Pages load faster: each one now fetches its data in a single call.' },
   { day: '2026-12-14', what: '152 new JAMB Literature questions on the seven modern set poems for 2026 to 2030' },
   { day: '2026-12-14', what: 'Open pages and the installed app reload by themselves when a different account signs in on the same device' },

@@ -1,8 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { Prisma, QuizAttemptStatus } from '@prisma/client';
+import { QuizAttemptStatus } from '@prisma/client';
 import { env } from '../../config/env';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
+import { askAi, getAiBudget } from '../ai/ai-spend';
 import { aiExplanationsEnabled } from './quiz-ai.service';
 import { attemptSubjects, sameSubjectsWhere, subjectLabel } from './quiz.service';
 import {
@@ -26,20 +27,13 @@ export type DiagnosisResult = {
   // AI when the model wrote (and passed verification); RULES for the built-in wording.
   source: 'AI' | 'RULES';
   cached: boolean;
+  // Asking for the AI's wording would write a new one.
+  canAskAi: boolean;
 };
 
-let client: Anthropic | null = null;
-
-function getClient() {
-  client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  return client;
-}
-
-// A missing table means the SQL has not been applied yet; treat it as "nothing
-// cached" instead of failing the learner's results page.
-function isMissingTable(error: unknown) {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2021';
-}
+// Stored in place of a model name when the AI's answer could not be used, so
+// opening the same result again never pays for another try.
+const BUILT_IN = 'built-in';
 
 async function loadFacts(userId: string, attemptId: string): Promise<DiagnosisFacts> {
   const attempt = await prisma.quizAttempt.findFirst({
@@ -109,12 +103,14 @@ async function loadFacts(userId: string, attemptId: string): Promise<DiagnosisFa
   };
 }
 
-// Asks the model to word the summary. Returns null (never throws) when the model
-// is unavailable or its answer fails verification, so the learner still gets the
-// rules-based summary.
-async function writeWithAi(facts: DiagnosisFacts, attemptId: string): Promise<string | null> {
+// Asks the model to word the summary. Never throws, so the learner still gets the
+// rules-based summary: null when the model could not be asked (worth another try
+// later), UNUSABLE when its answer was paid for but failed verification.
+const UNUSABLE = Symbol('unusable');
+
+async function writeWithAi(facts: DiagnosisFacts, attemptId: string): Promise<string | typeof UNUSABLE | null> {
   try {
-    const response = await getClient().beta.messages.create({
+    const response = await askAi('RESULT_SUMMARY', {
       model: env.AI_MODEL,
       max_tokens: 2048,
       // A short summary of facts we hand over: no need for deep reasoning.
@@ -128,7 +124,7 @@ async function writeWithAi(facts: DiagnosisFacts, attemptId: string): Promise<st
 
     if (response.stop_reason === 'refusal' || response.stop_reason === 'max_tokens') {
       console.error(`Diagnosis for ${attemptId} stopped: ${response.stop_reason}`);
-      return null;
+      return UNUSABLE;
     }
 
     const text = response.content
@@ -139,7 +135,7 @@ async function writeWithAi(facts: DiagnosisFacts, attemptId: string): Promise<st
     const problem = text ? verifyAiSummary(text, facts) : 'empty answer';
     if (problem) {
       console.warn(`Diagnosis for ${attemptId} rejected: ${problem}`);
-      return null;
+      return UNUSABLE;
     }
 
     return text;
@@ -148,60 +144,66 @@ async function writeWithAi(facts: DiagnosisFacts, attemptId: string): Promise<st
       console.error('Anthropic rejected the API key', error.message);
     } else if (error instanceof Anthropic.APIError) {
       console.error(`Anthropic API error ${error.status} while writing a diagnosis`, error.message);
-    } else {
+    } else if (!(error instanceof AppError)) {
       console.error('Diagnosis failed', error);
     }
     return null;
   }
 }
 
+const builtIn = (facts: DiagnosisFacts, canAskAi: boolean): DiagnosisResult => ({
+  diagnosis: formatSections(rulesSections(facts)),
+  source: 'RULES',
+  cached: false,
+  canAskAi,
+});
+
+async function storedDiagnosis(facts: DiagnosisFacts, attemptId: string): Promise<DiagnosisResult | null> {
+  const stored = await prisma.attemptDiagnosis.findUnique({ where: { attemptId }, select: { body: true, model: true } });
+  if (!stored) return null;
+  if (stored.model === BUILT_IN) return builtIn(facts, false);
+  return { diagnosis: stored.body, source: 'AI', cached: true, canAskAi: false };
+}
+
+/** For the result page: what is already there, or the built-in wording. Never calls the AI. */
+export async function readDiagnosis(userId: string, attemptId: string): Promise<DiagnosisResult> {
+  // Checks ownership and that the quiz was submitted before anything else.
+  const facts = await loadFacts(userId, attemptId);
+  if (!aiExplanationsEnabled()) return builtIn(facts, false);
+  return (await storedDiagnosis(facts, attemptId)) ?? builtIn(facts, !(await getAiBudget()).reached);
+}
+
 // Two requests for the same attempt at once share one model call.
 const inflight = new Map<string, Promise<DiagnosisResult>>();
 
+/** When the learner asks for it: the AI's wording, written once and then reused. */
 export async function getDiagnosis(userId: string, attemptId: string): Promise<DiagnosisResult> {
-  // Checks ownership and that the quiz was submitted before anything else.
   const facts = await loadFacts(userId, attemptId);
+  if (!aiExplanationsEnabled()) return builtIn(facts, false);
 
-  if (aiExplanationsEnabled()) {
-    try {
-      const stored = await prisma.attemptDiagnosis.findUnique({
-        where: { attemptId },
-        select: { body: true },
-      });
-      if (stored) return { diagnosis: stored.body, source: 'AI', cached: true };
-    } catch (error) {
-      if (!isMissingTable(error)) throw error;
-    }
+  const stored = await storedDiagnosis(facts, attemptId);
+  if (stored) return stored;
 
-    const pending = inflight.get(attemptId);
-    if (pending) return pending;
+  const pending = inflight.get(attemptId);
+  if (pending) return pending;
 
-    const generation = (async (): Promise<DiagnosisResult> => {
-      const text = await writeWithAi(facts, attemptId);
-      if (!text) {
-        return { diagnosis: formatSections(rulesSections(facts)), source: 'RULES', cached: false };
-      }
+  const generation = (async (): Promise<DiagnosisResult> => {
+    const text = await writeWithAi(facts, attemptId);
+    if (text === null) return builtIn(facts, false);
+    const result: DiagnosisResult =
+      text === UNUSABLE ? builtIn(facts, false) : { diagnosis: text, source: 'AI', cached: false, canAskAi: false };
+    // If another server instance saved one first, the stored one stays.
+    await prisma.attemptDiagnosis.createMany({
+      data: [{ attemptId, body: result.diagnosis, model: text === UNUSABLE ? BUILT_IN : env.AI_MODEL }],
+      skipDuplicates: true,
+    });
+    return result;
+  })();
 
-      try {
-        // If another server instance saved one first, the stored one stays.
-        await prisma.attemptDiagnosis.createMany({
-          data: [{ attemptId, body: text, model: env.AI_MODEL }],
-          skipDuplicates: true,
-        });
-      } catch (error) {
-        if (!isMissingTable(error)) throw error;
-      }
-
-      return { diagnosis: text, source: 'AI', cached: false };
-    })();
-
-    inflight.set(attemptId, generation);
-    try {
-      return await generation;
-    } finally {
-      inflight.delete(attemptId);
-    }
+  inflight.set(attemptId, generation);
+  try {
+    return await generation;
+  } finally {
+    inflight.delete(attemptId);
   }
-
-  return { diagnosis: formatSections(rulesSections(facts)), source: 'RULES', cached: false };
 }
