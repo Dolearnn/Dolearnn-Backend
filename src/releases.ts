@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-14', what: 'Underlined words and formulas show cleanly on every question screen' },
   { day: '2026-12-14', what: '203 new JAMB Use of English questions on Wounds to Wings, the 2027 novel' },
   { day: '2026-12-14', what: 'The Daily quiz now uses real JAMB questions from the question bank, and admins choose its exam and subjects' },
   { day: '2026-12-14', what: 'Tables in past questions now show as proper tables, on phones too' },
