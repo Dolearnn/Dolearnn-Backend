@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
+import { BUSY_MESSAGE, isDatabaseBusy } from '../lib/busy';
 import { AppError } from '../lib/http';
 
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction) {
@@ -15,8 +16,18 @@ export function errorResponse(error: unknown): { status: number; body: Record<st
   if (error instanceof AppError) {
     return {
       status: error.statusCode,
-      body: { message: error.message, ...(error.code ? { code: error.code } : {}) },
+      body: {
+        message: error.message,
+        ...(error.code ? { code: error.code } : {}),
+        ...(error.retryAfter ? { retryAfter: error.retryAfter } : {}),
+      },
     };
+  }
+
+  // No BUSY code: part of the work may be done, so it is not sent again by itself.
+  if (isDatabaseBusy(error)) {
+    console.error('[busy] database:', (error as Error).message.trim().split('\n').pop());
+    return { status: 503, body: { message: BUSY_MESSAGE, retryAfter: 5 } };
   }
 
   console.error(error);
@@ -30,5 +41,6 @@ export function errorHandler(
   _next: NextFunction,
 ) {
   const { status, body } = errorResponse(error);
+  if (body.retryAfter) res.set('Retry-After', String(body.retryAfter));
   return res.status(status).json(body);
 }

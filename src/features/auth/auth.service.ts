@@ -1,4 +1,3 @@
-import bcrypt from 'bcryptjs';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { AccountStatus, AuthProvider, Prisma, Role, type User } from '@prisma/client';
 import { OAuth2Client } from 'google-auth-library';
@@ -13,6 +12,7 @@ import { announceWelcomeDays, welcomeDays } from '../billing/pro-bonus';
 import { inviterId } from '../invites/invites.service';
 import { signupFields } from '../metrics/signup-source';
 import { findAccount } from './find-account';
+import { checkPassword, hashPassword } from './passwords';
 import type {
   ChangePasswordInput,
   ForgotPasswordInput,
@@ -24,9 +24,6 @@ import type {
 
 const googleClient = new OAuth2Client();
 
-// bcrypt work factor. 10 (~60-100ms) is the accepted baseline and keeps login /
-// registration snappy on shared-CPU hosting; 12 was ~4x slower per hash.
-const BCRYPT_ROUNDS = 10;
 // Wrong passwords in a row before the admins are told a learner is stuck.
 export const LOCKOUT_ALERT_AFTER = 3;
 
@@ -165,7 +162,7 @@ export async function registerAccount(input: RegisterInput) {
     throw emailTaken();
   }
 
-  const passwordHash = await bcrypt.hash(input.password, BCRYPT_ROUNDS);
+  const passwordHash = await hashPassword(input.password);
   const name = input.name.trim();
   const whatsapp = input.whatsapp?.trim() || null;
 
@@ -213,7 +210,7 @@ export async function loginWithPassword(input: LoginInput) {
 
   assertActive(user);
 
-  const passwordOk = await bcrypt.compare(input.password, user.passwordHash);
+  const passwordOk = await checkPassword(input.password, user.passwordHash);
   if (!passwordOk) {
     await recordFailedSignIn(user);
     throw new AppError(401, 'Invalid email or password');
@@ -353,7 +350,7 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
 
   assertActive(user);
 
-  const currentPasswordOk = await bcrypt.compare(
+  const currentPasswordOk = await checkPassword(
     input.currentPassword,
     user.passwordHash,
   );
@@ -361,7 +358,7 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
     throw new AppError(401, 'Current password is incorrect');
   }
 
-  const passwordHash = await bcrypt.hash(input.newPassword, BCRYPT_ROUNDS);
+  const passwordHash = await hashPassword(input.newPassword);
   const updated = await prisma.user.update({
     where: { id: user.id },
     data: {
@@ -454,7 +451,7 @@ export async function resetPassword(input: ResetPasswordInput) {
 
   assertActive(user);
 
-  const passwordHash = await bcrypt.hash(input.newPassword, BCRYPT_ROUNDS);
+  const passwordHash = await hashPassword(input.newPassword);
   const updated = await prisma.user.update({
     where: { id: user.id },
     data: {

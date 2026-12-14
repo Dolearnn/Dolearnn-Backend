@@ -12,13 +12,6 @@ interface AuthTokenPayload {
   tokenVersion: number;
 }
 
-function jwtSecret() {
-  if (!env.JWT_SECRET) {
-    throw new AppError(500, 'JWT_SECRET is not configured');
-  }
-  return env.JWT_SECRET;
-}
-
 export async function requireAuth(
   req: Request,
   _res: Response,
@@ -31,8 +24,15 @@ export async function requireAuth(
     return next(new AppError(401, 'Authentication required'));
   }
 
+  if (!env.JWT_SECRET) return next(new AppError(500, 'JWT_SECRET is not configured'));
+  let payload: AuthTokenPayload;
   try {
-    const payload = jwt.verify(token, jwtSecret()) as AuthTokenPayload;
+    payload = jwt.verify(token, env.JWT_SECRET) as AuthTokenPayload;
+  } catch {
+    return next(new AppError(401, 'Invalid or expired token'));
+  }
+
+  try {
     const user = await prisma.user.findUnique({
       where: { id: payload.sub },
       select: {
@@ -58,14 +58,19 @@ export async function requireAuth(
       role: user.role as never,
     };
     return next();
-  } catch {
-    return next(new AppError(401, 'Invalid or expired token'));
+  } catch (error) {
+    // The database could not answer. That says nothing about the token, and a
+    // 401 here would sign everyone out whenever the site is busy.
+    return next(error);
   }
 }
 
 /** Recognises a signed-in user if there is one; visitors carry on as guests. */
 export function optionalAuth(req: Request, res: Response, next: NextFunction) {
-  void requireAuth(req, res, () => next());
+  void requireAuth(req, res, (error?: unknown) => {
+    const guest = !error || (error instanceof AppError && error.statusCode === 401);
+    return guest ? next() : next(error);
+  });
 }
 
 export function requireRole(...roles: Role[]) {

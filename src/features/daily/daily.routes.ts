@@ -2,7 +2,7 @@ import { Router, type Request } from 'express';
 import { z } from 'zod';
 import { AppError, asyncHandler } from '../../lib/http';
 import { optionalAuth, requireAuth } from '../../middleware/auth';
-import { rateLimit } from '../../middleware/rate-limit';
+import { rateLimit, userOrClient } from '../../middleware/rate-limit';
 import {
   answerDaily,
   claimGuestEntry,
@@ -41,8 +41,8 @@ dailyRoutes.get(
 
 dailyRoutes.post(
   '/start',
-  rateLimit({ keyPrefix: 'daily-start', windowMs: 15 * 60 * 1000, max: 120, message: 'Too many requests. Please try again soon.' }),
   optionalAuth,
+  rateLimit({ keyPrefix: 'daily-start', windowMs: 15 * 60 * 1000, max: 600, message: 'Too many requests. Please try again soon.', keyGenerator: userOrClient }),
   asyncHandler(async (req, res) => {
     const guestKey = guestKeySchema.parse(req.body?.guestKey);
     res.json(await startDaily(identityOf(req, guestKey)));
@@ -51,9 +51,9 @@ dailyRoutes.post(
 
 dailyRoutes.post(
   '/answer',
-  // Generous: a whole school can share one internet connection.
-  rateLimit({ keyPrefix: 'daily-answer', windowMs: 15 * 60 * 1000, max: 2000, message: 'Too many requests. Please try again soon.' }),
   optionalAuth,
+  // Generous: a whole school can share one internet connection.
+  rateLimit({ keyPrefix: 'daily-answer', windowMs: 15 * 60 * 1000, max: 2000, message: 'Too many requests. Please try again soon.', keyGenerator: userOrClient }),
   asyncHandler(async (req, res) => {
     const { guestKey, questionId, optionId } = answerSchema.parse(req.body);
     res.json(await answerDaily(identityOf(req, guestKey), { questionId, optionId }));

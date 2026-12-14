@@ -4,11 +4,14 @@ export class AppError extends Error {
   statusCode: number;
   // A stable name the frontend can act on, e.g. "PLAN_LIMIT".
   code?: string;
+  // Seconds until it is worth trying again.
+  retryAfter?: number;
 
-  constructor(statusCode: number, message: string, code?: string) {
+  constructor(statusCode: number, message: string, code?: string, retryAfter?: number) {
     super(message);
     this.statusCode = statusCode;
     this.code = code;
+    this.retryAfter = retryAfter;
   }
 }
 

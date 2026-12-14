@@ -3,7 +3,8 @@ import { AdmConsultantStatus, AdmStaffRole, Role } from '@prisma/client';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { AuditCategory, createAuditLog } from '../audit/audit.service';
-import { clientIp, userAgent } from '../../middleware/activity-log';
+import { clientIp } from '../../lib/client-ip';
+import { userAgent } from '../../middleware/activity-log';
 
 /*
  * Who may do what in DoLearnn Admissions. Platform admins (Role.ADMIN) are

@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { Role } from '@prisma/client';
+import { clientIp } from '../lib/client-ip';
 import { prisma } from '../lib/prisma';
 import { matchActivityRoute, type ActivityContext } from '../features/audit/activity-catalog';
 import { AuditCategory, recordActivity, type AuditActor } from '../features/audit/audit.service';
@@ -16,11 +17,6 @@ import { AuditCategory, recordActivity, type AuditActor } from '../features/audi
 const LOGGED_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 // /page-data only reads: it is a POST to save the browser a trip.
 const SKIPPED_PREFIXES = ['/activity/', '/health', '/page-data'];
-
-export function clientIp(req: Request) {
-  const forwarded = req.header('x-forwarded-for')?.split(',')[0]?.trim();
-  return forwarded || req.ip || null;
-}
 
 export function userAgent(req: Request) {
   return req.header('user-agent')?.slice(0, 300) ?? null;
@@ -73,6 +69,7 @@ export function activityLog(req: Request, res: Response, next: NextFunction) {
   }) as Response['json'];
 
   res.on('finish', () => {
+    if (res.locals.skipActivityLog) return;
     void writeEntry(req, res.statusCode, path, responseBody).catch((error) => {
       console.warn('[activity] could not log', req.method, path, error instanceof Error ? error.message : error);
     });
