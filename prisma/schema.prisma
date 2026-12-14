@@ -541,7 +541,8 @@ model QuestionReport {
   @@index([kind, questionId])
 }
 
-// The Daily quiz has its own questions, so Practice cannot give the answers away.
+// The pool the Daily used before it drew from the main bank (December 2026).
+// Kept so the quizzes made from it can still be read.
 model DailyQuestion {
   id              String   @id @default(cuid())
   sourceKey       String   @unique
@@ -556,6 +557,15 @@ model DailyQuestion {
   createdAt       DateTime @default(now())
 
   @@index([category, usedOn])
+}
+
+// What the Daily is made of (see src/features/daily/daily-questions.ts).
+model DailySettings {
+  id        String   @id @default("default")
+  examSlug  String
+  // [{ "slug": "use-of-english", "count": 6 }, ...]
+  subjects  Json
+  updatedAt DateTime @default(now()) @updatedAt
 }
 
 model DailyQuiz {

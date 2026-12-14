@@ -2,17 +2,14 @@ import { randomUUID } from 'crypto';
 import { Prisma, QuizAttemptStatus, QuizMode, type DailyEntry, type DailyQuiz } from '@prisma/client';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
+import { getDailyPlan, loadDailyQuestions, pickQuestions, shuffle, type DailyQuestionRow } from './daily-questions';
 import { lagosToday, lagosWeekStart } from '../quiz/quiz-rewards.service';
 
 /*
  * The DoLearnn Daily: one short quiz, the same for everyone, new each day at
- * midnight Nigerian time. Questions are served one at a time and marked on the
- * server. It has its own question pool, so Practice cannot give the answers away.
+ * midnight Nigerian time. Questions come from the main bank (daily-questions.ts),
+ * are served one at a time and marked on the server.
  */
-type Category = 'english' | 'maths' | 'history';
-
-export const PLAN: Record<Category, number> = { english: 5, maths: 3, history: 2 };
-const SECONDS: Record<Category, number> = { english: 20, maths: 40, history: 20 };
 // Slow connections: an answer this soon after the limit still counts.
 const GRACE_MS = 3000;
 // A perfect score this fast is held back from the leaderboard for review.
@@ -21,18 +18,8 @@ const TOP = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type DailyIdentity = { userId: string | null; guestKey: string | null };
-type PoolQuestion = Awaited<ReturnType<typeof loadQuestions>>[number];
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = items.slice();
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-const limitMs = (question: PoolQuestion) => SECONDS[question.category as Category] * 1000;
+const limitMs = (question: DailyQuestionRow) => question.seconds * 1000;
 
 function shiftDay(day: string, by: number) {
   return new Date(Date.parse(`${day}T00:00:00Z`) + by * DAY_MS).toISOString().slice(0, 10);
@@ -42,43 +29,18 @@ function shiftDay(day: string, by: number) {
 // Today's quiz
 // ---------------------------------------------------------------------------
 
-async function pickQuestions(day: string) {
-  const picked: string[] = [];
-  for (const [category, count] of Object.entries(PLAN)) {
-    const unused = await prisma.dailyQuestion.findMany({
-      where: { category, usedOn: null },
-      select: { id: true },
-    });
-    const chosen = shuffle(unused).slice(0, count).map((row) => row.id);
-    // Pool used up: bring back the questions that were used longest ago.
-    if (chosen.length < count) {
-      const oldest = await prisma.dailyQuestion.findMany({
-        where: { category, usedOn: { not: null, lt: day } },
-        orderBy: { usedOn: 'asc' },
-        take: count - chosen.length,
-        select: { id: true },
-      });
-      chosen.push(...oldest.map((row) => row.id));
-    }
-    picked.push(...chosen);
-  }
-  return shuffle(picked);
-}
-
-async function todaysQuiz() {
+export async function todaysQuiz() {
   const day = lagosToday();
   const existing = await prisma.dailyQuiz.findUnique({ where: { day } });
   if (existing) return existing;
 
-  const questionIds = await pickQuestions(day);
+  const questionIds = await pickQuestions(await getDailyPlan());
   if (questionIds.length === 0) throw new AppError(503, "Today's quiz is not ready yet.");
 
   try {
-    const quiz = await prisma.dailyQuiz.create({
+    return await prisma.dailyQuiz.create({
       data: { day, number: (await prisma.dailyQuiz.count()) + 1, questionIds },
     });
-    await prisma.dailyQuestion.updateMany({ where: { id: { in: questionIds } }, data: { usedOn: day } });
-    return quiz;
   } catch (error) {
     // Two people opened the first quiz of the day at the same moment.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
@@ -86,12 +48,6 @@ async function todaysQuiz() {
     }
     throw error;
   }
-}
-
-async function loadQuestions(ids: string[]) {
-  const rows = await prisma.dailyQuestion.findMany({ where: { id: { in: ids } } });
-  const byId = new Map(rows.map((row) => [row.id, row]));
-  return ids.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []));
 }
 
 function findEntry(quizId: string, identity: DailyIdentity) {
@@ -112,17 +68,17 @@ function findEntry(quizId: string, identity: DailyIdentity) {
 // Playing
 // ---------------------------------------------------------------------------
 
-function questionView(entry: DailyEntry, questions: PoolQuestion[], now: number) {
+function questionView(entry: DailyEntry, questions: DailyQuestionRow[], now: number) {
   const question = questions[entry.questionIndex];
   const left = limitMs(question) - (now - entry.questionStartedAt.getTime());
   return {
     id: question.id,
     index: entry.questionIndex,
     total: questions.length,
-    category: question.category,
+    subject: question.subject,
     text: question.text,
     // The correct answer never leaves the server until the quiz is finished.
-    options: shuffle(question.options as Array<{ id: string; text: string }>),
+    options: shuffle(question.options),
     secondsLeft: Math.max(1, Math.ceil(left / 1000)),
   };
 }
@@ -156,7 +112,7 @@ async function recordForStreak(entry: DailyEntry, total: number, finishedAt: Dat
   });
 }
 
-async function finishIfDone(entry: DailyEntry, questions: PoolQuestion[]) {
+async function finishIfDone(entry: DailyEntry, questions: DailyQuestionRow[]) {
   if (entry.questionIndex < questions.length || entry.finishedAt) return entry;
 
   const finishedAt = new Date();
@@ -171,7 +127,7 @@ async function finishIfDone(entry: DailyEntry, questions: PoolQuestion[]) {
 }
 
 // A question whose time ran out counts as unanswered, even if the learner left.
-async function settleExpired(entry: DailyEntry, questions: PoolQuestion[], now: number) {
+async function settleExpired(entry: DailyEntry, questions: DailyQuestionRow[], now: number) {
   let index = entry.questionIndex;
   let startedAt = entry.questionStartedAt.getTime();
   let totalMs = entry.totalMs;
@@ -210,10 +166,10 @@ async function rankOf(quizId: string, entry: DailyEntry) {
   ]);
   const field = players + (entry.userId ? 0 : 1);
   const rank = ahead + 1;
-  return { rank, players: field, aheadPercent: field > 1 ? Math.round(((field - rank) / (field - 1)) * 100) : 100 };
+  return { rank, players: field };
 }
 
-async function resultView(quiz: DailyQuiz, entry: DailyEntry, questions: PoolQuestion[]) {
+async function resultView(quiz: DailyQuiz, entry: DailyEntry, questions: DailyQuestionRow[]) {
   const answers = entry.answers as Record<string, string | null>;
   return {
     score: entry.correctCount,
@@ -224,7 +180,8 @@ async function resultView(quiz: DailyQuiz, entry: DailyEntry, questions: PoolQue
     ...(await rankOf(quiz.id, entry)),
     review: questions.map((question) => ({
       id: question.id,
-      category: question.category,
+      source: question.source,
+      subject: question.subject,
       text: question.text,
       options: question.options,
       correctOptionId: question.correctOptionId,
@@ -236,9 +193,17 @@ async function resultView(quiz: DailyQuiz, entry: DailyEntry, questions: PoolQue
 
 async function stateFor(quiz: DailyQuiz, entry: DailyEntry | null, guestKey: string | null) {
   const base = { day: quiz.day, number: quiz.number, total: quiz.questionIds.length, guestKey };
-  if (!entry) return { ...base, status: 'new' as const };
+  const questions = await loadDailyQuestions(quiz.questionIds);
+  if (!entry) {
+    return {
+      ...base,
+      status: 'new' as const,
+      subjects: [...new Set(questions.map((question) => question.subject))].sort(),
+      // At most: the clock moves on as soon as an answer is tapped.
+      minutes: Math.ceil(questions.reduce((sum, question) => sum + question.seconds, 0) / 60),
+    };
+  }
 
-  const questions = await loadQuestions(quiz.questionIds);
   const now = Date.now();
   const settled = await finishIfDone(await settleExpired(entry, questions, now), questions);
   if (settled.finishedAt) {
@@ -278,7 +243,7 @@ export async function answerDaily(
   const found = await findEntry(quiz.id, identity);
   if (!found) throw new AppError(404, 'Start the quiz first.');
 
-  const questions = await loadQuestions(quiz.questionIds);
+  const questions = await loadDailyQuestions(quiz.questionIds);
   const now = Date.now();
   const entry = await settleExpired(found, questions, now);
   const current = questions[entry.questionIndex];
