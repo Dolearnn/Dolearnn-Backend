@@ -201,6 +201,8 @@ export const ACTIVITY_ROUTES: ActivityRoute[] = [
     detail: ({ response }) => join(str(response?.flag?.user?.name), words(response?.flag?.type)),
   }),
   r('PUT', '/admin/watch/settings', 'WATCH_SETTINGS_CHANGED', C.ADMIN, 'WATCH_SETTINGS', 'Changed when students are listed to watch', 'change when students are listed to watch'),
+  // Recorded by src/features/billing/why-pro.ts, once per moment.
+  r('POST', '/billing/why-pro', 'UPGRADE_VIEWED', C.PAYMENTS, 'USER', 'Saw “Why Pro”', 'open “Why Pro”', { explicit: true }),
   r('POST', '/billing/checkout', 'CHECKOUT_STARTED', C.PAYMENTS, 'PLAN_PURCHASE', 'Started paying for Pro', 'start paying for Pro', { explicit: true }),
   r('POST', '/billing/confirm', 'PAYMENT_CHECKED', C.PAYMENTS, 'PLAN_PURCHASE', 'Came back from Paystack', 'check a payment', {
     detail: ({ response }) => str(response?.status ?? response?.purchase?.status),

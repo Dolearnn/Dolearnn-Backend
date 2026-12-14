@@ -13,6 +13,7 @@ import { AuditCategory, recordActivity } from '../audit/audit.service';
 export const ProductEvent = {
   FREE_LIMIT_HIT: 'free_limit_hit',
   UPGRADE_VIEWED: 'upgrade_viewed',
+  UPGRADE_CLICKED: 'upgrade_clicked',
   CHECKOUT_STARTED: 'checkout_started',
   PAYMENT_SUCCEEDED: 'payment_succeeded',
   CLASS_JOINED: 'class_joined',
@@ -26,6 +27,7 @@ export type ProductEvent = (typeof ProductEvent)[keyof typeof ProductEvent];
 const CATEGORY: Record<ProductEvent, AuditCategory> = {
   free_limit_hit: AuditCategory.PRACTICE,
   upgrade_viewed: AuditCategory.PAYMENTS,
+  upgrade_clicked: AuditCategory.PAYMENTS,
   checkout_started: AuditCategory.PAYMENTS,
   payment_succeeded: AuditCategory.PAYMENTS,
   class_joined: AuditCategory.TUTORING,

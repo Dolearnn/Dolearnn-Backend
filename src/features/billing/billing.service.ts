@@ -19,6 +19,7 @@ import { ProductEvent, eventAction, trackEvent } from '../metrics/events';
 import { assertDetailsComplete } from './checkout-details';
 import { bringBonusesForward, currentEnds, lockPlan, rewardInviter, takeBackReward } from './pro-bonus';
 import { findAccount } from '../auth/find-account';
+import { whyProSeen } from './why-pro';
 import { addDays, getPlanRow, getRules, listProducts, priceOf } from './plans';
 import {
   initializeTransaction,
@@ -207,8 +208,9 @@ export async function assertCanStartQuiz(user: { id: string; role: Role }, optio
 
 /** Everything the learner's Plan page needs. */
 export async function getMyBilling(user: BillingUser) {
-  const [plan, usage, rules, products, purchases] = await Promise.all([
+  const [plan, whyPro, usage, rules, products, purchases] = await Promise.all([
     getPlan(user.id),
+    whyProSeen(user.id),
     getUsage(user.id),
     getRules(),
     listProducts(),
@@ -235,6 +237,7 @@ export async function getMyBilling(user: BillingUser) {
     limited: hasLimits(user.role) && plan.plan === 'FREE',
     limits: { quizzesPerDay: rules.quizzesPerDay, utmePapersPerMonth: rules.utmePapersPerMonth },
     graceDays: rules.graceDays,
+    whyPro,
     usage,
     products,
     onlinePayment: paystackEnabled(),

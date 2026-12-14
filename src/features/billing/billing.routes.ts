@@ -8,6 +8,7 @@ import { confirmCheckout, getMyBilling, handlePaystackEvent, startCheckout } fro
 import { checkoutDetailsSchema, getCheckoutDetails, saveCheckoutDetails } from './checkout-details';
 import { isPaystackSignature } from './paystack';
 import { listProducts } from './plans';
+import { markWhyProClicked, markWhyProShown, WHY_PRO_CLICKS, WHY_PRO_MOMENTS } from './why-pro';
 
 export const billingRoutes = Router();
 
@@ -42,6 +43,24 @@ billingRoutes.get(
   '/me',
   asyncHandler(async (req, res) => {
     res.json(await getMyBilling(req.user!));
+  }),
+);
+
+// The "Why Pro" screen was shown, or a button on it was pressed.
+billingRoutes.post(
+  '/why-pro',
+  rateLimit({
+    keyPrefix: 'billing-why-pro',
+    windowMs: 60 * 1000,
+    max: 20,
+    message: 'Too many requests. Please wait a minute.',
+    keyGenerator: byUser,
+  }),
+  asyncHandler(async (req, res) => {
+    const { moment, clicked } = z.object({ moment: z.enum(WHY_PRO_MOMENTS), clicked: z.enum(WHY_PRO_CLICKS).optional() }).parse(req.body);
+    if (clicked) await markWhyProClicked(req.user!, moment, clicked);
+    else await markWhyProShown(req.user!, moment);
+    res.status(204).send();
   }),
 );
 

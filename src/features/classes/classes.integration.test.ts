@@ -168,16 +168,17 @@ describe('classes integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
     assert.equal((await getMyClass(learner.id, earlierScience.id, thursday)).recordingUrl, 'https://drive.google.com/file/d/rec1');
   });
 
-  test('joining a class marks attendance; the link is only given while it is open, and only to Pro', async () => {
+  test('joining a class marks attendance; the link is only given while it is open, and without Pro only for the free class', async () => {
     const learner = await makeLearner('SCIENCE');
-    const free = await makeLearner('SCIENCE');
+    const lapsed = await makeLearner('SCIENCE');
+    await giveProFrom(lapsed, new Date('2026-06-01T00:00:00+01:00'));
     const monday = (await getTimetable(MONTH)).classes.find((row) => row.kind === 'MATHS' && row.startsAt > new Date('2027-03-14T00:00:00+01:00'))!;
     await giveProFrom(learner, new Date(monday.startsAt.getTime() - 5 * 86_400_000));
 
     const early = new Date(monday.startsAt.getTime() - 20 * 60_000);
     await assert.rejects(joinClass(learner, monday.id, early), /opens 10 minutes before/);
     const onTime = new Date(monday.startsAt.getTime() - 5 * 60_000);
-    await assert.rejects(joinClass(free, monday.id, onTime), /part of Pro/);
+    await assert.rejects(joinClass(lapsed, monday.id, onTime), /part of Pro/);
 
     const { meetLink } = await joinClass(learner, monday.id, onTime);
     assert.match(meetLink, /^https:\/\/meet\.google\.com\//);
@@ -187,6 +188,46 @@ describe('classes integration', { skip: enabled ? false : 'set QUIZ_TEST_DATABAS
 
     const otherDepartment = (await getTimetable(MONTH)).classes.find((row) => row.department === 'ARTS')!;
     await assert.rejects(joinClass(learner, otherDepartment.id, onTime), /another department/);
+  });
+
+  test('a new student joins one class free, can come back to it, and needs Pro for the next', async () => {
+    const student = await makeLearner('SCIENCE');
+    const classes = (await getTimetable(MONTH)).classes.filter((row) => row.startsAt > new Date('2027-03-07T00:00:00+01:00'));
+    const first = classes.find((row) => row.kind === 'MATHS')!;
+    const second = classes.find((row) => row.kind === 'ENGLISH')!;
+    const before = (row: { startsAt: Date }) => new Date(row.startsAt.getTime() - 5 * 60_000);
+
+    const offered = await myClasses(student.id, before(first));
+    assert.equal(offered.freeClass, true);
+    assert.ok(offered.upcoming.length > 1 && offered.upcoming.every((row) => row.freeToJoin), 'any class can be the free one');
+
+    await assert.rejects(joinClass(student, first.id, new Date(first.startsAt.getTime() - 60 * 60_000)), /opens 10 minutes before/);
+    assert.match((await joinClass(student, first.id, before(first))).meetLink, /meet\.google/);
+    assert.match((await joinClass(student, first.id, before(first))).meetLink, /meet\.google/, 'back in after dropping out of the call');
+
+    const used = await myClasses(student.id, before(first));
+    assert.equal(used.freeClass, false);
+    assert.deepEqual(used.upcoming.filter((row) => row.freeToJoin).map((row) => row.id), [first.id]);
+    await assert.rejects(joinClass(student, second.id, before(second)), /part of Pro/);
+
+    await addRecording(admin, first.id, { recordingUrl: 'https://drive.google.com/file/d/rec3' });
+    assert.equal((await getMyClass(student.id, first.id)).recordingUrl, null, 'recordings stay with Pro');
+  });
+
+  test('two classes opened at the same moment use the free class once', async () => {
+    const student = await makeLearner('SCIENCE');
+    const monday = (await getTimetable(MONTH)).classes.find((row) => row.kind === 'MATHS')!;
+    const twin = await prisma.liveClass.create({
+      data: { kind: 'ENGLISH', subjectName: 'English', startsAt: monday.startsAt, meetLink: 'https://meet.google.com/abc-defg-hij', published: true },
+    });
+    const now = new Date(monday.startsAt.getTime() + 60_000);
+    const results = await Promise.allSettled([joinClass(student, monday.id, now), joinClass(student, twin.id, now)]);
+    assert.deepEqual(results.map((result) => result.status).sort(), ['fulfilled', 'rejected']);
+  });
+
+  test('a teacher or an admin has no free class', async () => {
+    const monday = (await getTimetable(MONTH)).classes.find((row) => row.kind === 'MATHS')!;
+    await assert.rejects(joinClass(admin, monday.id, monday.startsAt), /part of Pro/);
   });
 
   test('the hour-before reminder goes once to placed learners; a missed class sends the recording', async () => {

@@ -5,6 +5,7 @@ import { prisma } from '../../lib/prisma';
 import { AuditCategory, recordActivity } from '../audit/audit.service';
 import { getPlan, subscriptionOf } from '../billing/billing.service';
 import { getRules, invalidatePlans } from '../billing/plans';
+import { lockPlan } from '../billing/pro-bonus';
 import { lagosDay } from '../quiz/quiz.service';
 import { goalOf, isAutoOn, worded } from '../messages/auto';
 import { deliver, messageEmail } from '../messages/deliver';
@@ -447,7 +448,28 @@ async function tellWhoMissed(row: ClassRow) {
 // Learners: their classes, joining, catching up
 // ---------------------------------------------------------------------------
 
-function learnerView(row: ClassRow, fit: 'PLACED' | 'OPTIONAL', now: Date, attended: boolean) {
+/**
+ * The free taster: a student who has never paid can join one live class, the
+ * first one they choose, before deciding on Pro. `classId` is the class they
+ * used it on, so they can open that one again if they drop out of the call.
+ */
+type Taster = { open: boolean; classId: string | null };
+const NO_TASTER: Taster = { open: false, classId: null };
+
+async function tasterOf(db: Prisma.TransactionClient, userId: string): Promise<Taster> {
+  const [learner, joined] = await Promise.all([
+    db.user.count({
+      where: { id: userId, role: { in: [Role.STUDENT, Role.PARENT] }, planPurchases: { none: { status: PlanPurchaseStatus.PAID } } },
+    }),
+    db.liveClassAttendance.findMany({ where: { userId }, take: 2, select: { classId: true } }),
+  ]);
+  if (learner === 0 || joined.length > 1) return NO_TASTER;
+  return joined.length === 0 ? { open: true, classId: null } : { open: false, classId: joined[0].classId };
+}
+
+const tasterCovers = (taster: Taster, classId: string) => taster.open || taster.classId === classId;
+
+function learnerView(row: ClassRow, fit: 'PLACED' | 'OPTIONAL', now: Date, attended: boolean, taster: Taster) {
   const window = joinWindow(row, now);
   return {
     id: row.id,
@@ -463,12 +485,15 @@ function learnerView(row: ClassRow, fit: 'PLACED' | 'OPTIONAL', now: Date, atten
     joinOpensAt: window.opens,
     joinState: row.cancelledAt ? ('CANCELLED' as const) : window.state,
     attended,
+    // A free learner may join this one without Pro.
+    freeToJoin: tasterCovers(taster, row.id),
     hasRecording: Boolean(row.recordingUrl || row.notesUrl || row.notes),
   };
 }
 
 export async function myClasses(userId: string, now = new Date()) {
   const [plan, placement] = await Promise.all([getPlan(userId, now), placementOf(userId)]);
+  const taster = plan.plan === 'PRO' ? NO_TASTER : await tasterOf(prisma, userId);
   const monthStart = new Date(`${lagosDay(now).slice(0, 7)}-01T00:00:00+01:00`);
   const rows = await prisma.liveClass.findMany({
     where: { published: true, startsAt: { gte: monthStart, lt: new Date(now.getTime() + UPCOMING_DAYS * DAY_MS) } },
@@ -483,13 +508,15 @@ export async function myClasses(userId: string, now = new Date()) {
 
   const mine = rows.flatMap((row) => {
     const fit = classFit(row, placement);
-    return fit ? [learnerView(row, fit, now, attended.has(row.id))] : [];
+    return fit ? [learnerView(row, fit, now, attended.has(row.id), taster)] : [];
   });
   const upcoming = mine.filter((row) => row.joinState === 'NOT_YET' || row.joinState === 'OPEN' || (row.joinState === 'CANCELLED' && row.startsAt > now));
   const earlier = mine.filter((row) => row.startsAt <= now && row.joinState === 'ENDED').reverse();
 
   return {
     isPro: plan.plan === 'PRO',
+    // The free class has not been used yet.
+    freeClass: taster.open,
     placement,
     next: upcoming.find((row) => row.placed && !row.cancelled) ?? null,
     upcoming,
@@ -511,7 +538,8 @@ export async function getMyClass(userId: string, id: string, now = new Date()) {
   const { row, fit } = await learnerClass(userId, id);
   const plan = await getPlan(userId, now);
   const attended = (await prisma.liveClassAttendance.count({ where: { classId: id, userId } })) > 0;
-  const view = learnerView(row, fit, now, attended);
+  const taster = plan.plan === 'PRO' ? NO_TASTER : await tasterOf(prisma, userId);
+  const view = learnerView(row, fit, now, attended, taster);
   return {
     ...view,
     isPro: plan.plan === 'PRO',
@@ -523,21 +551,32 @@ export async function getMyClass(userId: string, id: string, now = new Date()) {
 
 /**
  * Records attendance and hands back the Meet link. The link is only ever given
- * out here, to a Pro learner, from 10 minutes before the class until it ends.
+ * out here, from 10 minutes before the class until it ends, to a Pro learner or
+ * to a new one using their free class.
  */
 export async function joinClass(user: { id: string; role: Role }, id: string, now = new Date()) {
   const { row } = await learnerClass(user.id, id);
   if (row.cancelledAt) throw new AppError(409, 'This class was cancelled.');
-  if ((await getPlan(user.id, now)).plan !== 'PRO') throw new AppError(402, 'Live classes are part of Pro.', 'PRO_REQUIRED');
+  const isPro = (await getPlan(user.id, now)).plan === 'PRO';
+  const needsPro = () => new AppError(402, 'Live classes are part of Pro.', 'PRO_REQUIRED');
+  if (!isPro && !tasterCovers(await tasterOf(prisma, user.id), id)) throw needsPro();
   const window = joinWindow(row, now);
   if (window.state === 'NOT_YET') throw new AppError(409, 'Join opens 10 minutes before the class starts.', 'NOT_OPEN_YET');
   if (window.state === 'ENDED') throw new AppError(409, 'This class has ended. The recording will be up the same evening.', 'CLASS_ENDED');
   if (!row.meetLink) throw new AppError(409, 'The link for this class is not ready yet. Please tell us on WhatsApp.');
 
   // The first join is the attendance; opening the link again later is not a new one.
-  const { count } = await prisma.liveClassAttendance.createMany({
-    data: [{ classId: id, userId: user.id, joinedAt: now }],
-    skipDuplicates: true,
+  const count = await prisma.$transaction(async (db) => {
+    if (!isPro) {
+      // Checked again under a lock, so two classes at once do not both count as the free one.
+      await lockPlan(db, user.id);
+      if (!tasterCovers(await tasterOf(db, user.id), id)) throw needsPro();
+    }
+    const added = await db.liveClassAttendance.createMany({
+      data: [{ classId: id, userId: user.id, joinedAt: now }],
+      skipDuplicates: true,
+    });
+    return added.count;
   });
   if (count === 1) {
     trackEvent({
@@ -545,8 +584,8 @@ export async function joinClass(user: { id: string; role: Role }, id: string, no
       event: ProductEvent.CLASS_JOINED,
       entityType: 'LIVE_CLASS',
       entityId: id,
-      summary: `Joined the ${row.subjectName} class${row.topic ? ` (${row.topic})` : ''}`,
-      metadata: { kind: row.kind, department: row.department, subject: row.subjectName, startsAt: row.startsAt.toISOString() },
+      summary: `Joined the ${row.subjectName} class${row.topic ? ` (${row.topic})` : ''}${isPro ? '' : ' as their free class'}`,
+      metadata: { kind: row.kind, department: row.department, subject: row.subjectName, startsAt: row.startsAt.toISOString(), freeClass: !isPro },
     });
   }
   return { meetLink: row.meetLink };

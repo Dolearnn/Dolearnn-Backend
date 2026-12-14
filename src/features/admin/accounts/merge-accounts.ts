@@ -53,6 +53,7 @@ const MOVED_UNLESS_TAKEN: Array<[string, string]> = [
   ['MessageSend', '(k."broadcastId" = t."broadcastId" OR (k."broadcastId" IS NOT NULL AND t."broadcastId" IS NOT NULL AND k."day" = t."day"))'],
   ['SelfCheck', 'k."weekStart" = t."weekStart"'],
   ['WeeklyGoal', 'TRUE'],
+  ['WhyProMoment', 'k."moment" = t."moment"'],
   ['AdmProfile', 'TRUE'],
   ['AdmSavedInstitution', 'k."institutionId" = t."institutionId"'],
   ['AdmShortlist', 'k."offeringId" = t."offeringId"'],

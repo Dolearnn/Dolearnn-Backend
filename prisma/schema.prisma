@@ -257,6 +257,7 @@ model User {
   arenaEntries        ArenaEntry[]
   planPurchases       PlanPurchase[]
   proBonuses          ProBonus[]
+  whyProMoments       WhyProMoment[]
   liveClassAttendance LiveClassAttendance[]
   watchFlags          WatchFlag[]
   handledWatchFlags   WatchFlag[]           @relation("WatchFlagHandler")
@@ -802,6 +803,20 @@ model ProBonus {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, endsAt])
+}
+
+// Which "Why Pro" moments a learner has been shown (src/features/billing/why-pro.ts).
+// `clicked` is the button they pressed first: plans or free_class.
+model WhyProMoment {
+  userId    String
+  moment    String
+  shownAt   DateTime  @default(now())
+  clickedAt DateTime?
+  clicked   String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, moment])
 }
 
 // What can be bought. `product` is a PlanProduct value, kept as text so a new
