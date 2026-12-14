@@ -1,6 +1,7 @@
-import { QuestionStatus } from '@prisma/client';
+import { QuestionStatus, type DailyQuiz, type Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { createTtlCache } from '../../lib/ttl-cache';
+import type { DailyQuestionRow } from '../daily/daily-questions';
 
 const CATALOG_TTL_MS = 5 * 60 * 1000;
 const POOL_TTL_MS = 5 * 60 * 1000;
@@ -50,6 +51,10 @@ export type PoolQuestion = { id: string; topicId: string };
 
 const catalogCache = createTtlCache<CatalogIndex>(CATALOG_TTL_MS, 1);
 const poolCache = createTtlCache<PoolQuestion[]>(POOL_TTL_MS, 150);
+
+// The Daily is the same for everyone: today's quiz and its questions.
+export const dailyQuizCache = createTtlCache<DailyQuiz>(5 * 60 * 1000, 2);
+export const dailyQuestionsCache = createTtlCache<DailyQuestionRow[]>(5 * 60 * 1000, 2);
 
 async function loadCatalogIndex(): Promise<CatalogIndex> {
   const [exams, subjects, counts] = await Promise.all([
@@ -142,7 +147,62 @@ export function getQuestionPool(examId: string | null, subjectId: string): Promi
   });
 }
 
+const QUESTION_FIELDS = {
+  id: true,
+  status: true,
+  topicId: true,
+  year: true,
+  text: true,
+  imageUrl: true,
+  options: true,
+  correctOptionId: true,
+  explanation: true,
+} as const;
+export type QuestionRow = Prisma.QuestionGetPayload<{ select: typeof QUESTION_FIELDS }>;
+
+const QUESTION_TTL_MS = 5 * 60 * 1000;
+// About 3 MB in all.
+const MAX_QUESTIONS = 2_000;
+const questionRows = new Map<string, { row: QuestionRow; expiresAt: number }>();
+let questionGeneration = 0;
+
+/**
+ * Questions by id, in any order; ids that no longer exist are left out. Each is
+ * kept for a few minutes, so a class doing the same set reads it once. Editing
+ * a question in the admin clears them all.
+ */
+export async function getQuestionRows(ids: string[]): Promise<QuestionRow[]> {
+  const now = Date.now();
+  const found = new Map<string, QuestionRow>();
+  for (const id of ids) {
+    const kept = questionRows.get(id);
+    if (kept && kept.expiresAt > now) found.set(id, kept.row);
+  }
+
+  const missing = ids.filter((id) => !found.has(id));
+  if (missing.length > 0) {
+    const startedIn = questionGeneration;
+    const rows = await prisma.question.findMany({ where: { id: { in: missing } }, select: QUESTION_FIELDS });
+    for (const row of rows) {
+      found.set(row.id, row);
+      // An edit made while these were being read must not be undone.
+      if (startedIn !== questionGeneration) continue;
+      questionRows.delete(row.id);
+      questionRows.set(row.id, { row, expiresAt: now + QUESTION_TTL_MS });
+    }
+    for (const id of questionRows.keys()) {
+      if (questionRows.size <= MAX_QUESTIONS) break;
+      questionRows.delete(id);
+    }
+  }
+  return [...found.values()];
+}
+
 export function invalidateQuizCaches() {
   catalogCache.clear();
   poolCache.clear();
+  dailyQuizCache.clear();
+  dailyQuestionsCache.clear();
+  questionGeneration += 1;
+  questionRows.clear();
 }

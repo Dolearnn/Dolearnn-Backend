@@ -1,5 +1,4 @@
 import { Router, type Request } from 'express';
-import { Role } from '@prisma/client';
 import { z } from 'zod';
 import { AppError, asyncHandler } from '../../lib/http';
 import { optionalAuth, requireAuth } from '../../middleware/auth';
@@ -12,7 +11,7 @@ import {
   setDailyNickname,
   suggestDailyNickname,
   startDaily,
-  type DailyIdentity,
+  learnerIdentity,
 } from './daily.service';
 
 const guestKeySchema = z.string().uuid().optional();
@@ -27,12 +26,8 @@ export const dailyRoutes = Router();
 
 // Open to visitors: learners are recognised by their login, guests by a key
 // their browser keeps. Only learner accounts go on the leaderboard.
-function identityOf(req: Request, guestKey: string | undefined): DailyIdentity {
-  const user = req.user;
-  if (user && (user.role === Role.STUDENT || user.role === Role.PARENT)) {
-    return { userId: user.id, guestKey: null };
-  }
-  return { userId: null, guestKey: guestKey ?? null };
+function identityOf(req: Request, guestKey: string | undefined) {
+  return learnerIdentity(req.user, guestKey);
 }
 
 dailyRoutes.get(

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { QuestionStatus } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
+import { invalidateQuizCaches } from '../quiz/quiz.cache';
 import { lagosToday } from '../quiz/quiz-rewards.service';
 import { DAILY_TOTAL, dailyPlanSchema, loadDailyQuestions, pickQuestions, saveDailyPlan, suitsDaily, type DailyPlan } from './daily-questions';
 import { answerDaily, getDailyState, startDaily } from './daily.service';
@@ -79,6 +80,7 @@ describe('the Daily from the main bank', { skip: !enabled }, () => {
 
   async function clear() {
     await prisma.dailyQuiz.deleteMany();
+    invalidateQuizCaches();
     await prisma.dailySettings.deleteMany();
     await prisma.dailyQuestion.deleteMany({ where: { sourceKey: { startsWith: 'daily-test' } } });
     await prisma.question.deleteMany({ where: { subject: { slug: { startsWith: 'daily-' } } } });

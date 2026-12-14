@@ -12,6 +12,7 @@ import { prisma } from '../../lib/prisma';
 import {
   getCatalogIndex,
   getQuestionPool,
+  getQuestionRows,
   wordingKey,
   type PoolQuestion,
 } from './quiz.cache';
@@ -132,24 +133,10 @@ export async function assertOwnsStudent(user: QuizUser, studentId: string) {
 // ---------------------------------------------------------------------------
 
 export async function loadQuestionsInOrder(ids: string[], onlyPublished: boolean) {
-  const rows = await prisma.question.findMany({
-    where: {
-      id: { in: ids },
-      ...(onlyPublished ? { status: QuestionStatus.PUBLISHED } : {}),
-    },
-    select: {
-      id: true,
-      topicId: true,
-      year: true,
-      text: true,
-      imageUrl: true,
-      options: true,
-      correctOptionId: true,
-      explanation: true,
-    },
-  });
-
-  const byId = new Map(rows.map((row) => [row.id, row]));
+  const rows = await getQuestionRows(ids);
+  const byId = new Map(
+    rows.filter((row) => !onlyPublished || row.status === QuestionStatus.PUBLISHED).map((row) => [row.id, row]),
+  );
   return ids.flatMap((id) => {
     const row = byId.get(id);
     return row ? [row] : [];

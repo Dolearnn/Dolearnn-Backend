@@ -62,6 +62,9 @@ export function createApp() {
         callback(new AppError(403, `Origin ${origin} is not allowed by CORS`));
       },
       credentials: true,
+      // Browsers ask permission before a call to another site. Remember the answer
+      // (Chrome keeps it for at most 2 hours) instead of asking before every call.
+      maxAge: 86_400,
     }),
   );
   // Keeps the exact bytes too, so Paystack's webhook signature can be checked.

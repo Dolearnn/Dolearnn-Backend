@@ -14,7 +14,8 @@ import { AuditCategory, recordActivity, type AuditActor } from '../features/audi
  */
 
 const LOGGED_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
-const SKIPPED_PREFIXES = ['/activity/', '/health'];
+// /page-data only reads: it is a POST to save the browser a trip.
+const SKIPPED_PREFIXES = ['/activity/', '/health', '/page-data'];
 
 export function clientIp(req: Request) {
   const forwarded = req.header('x-forwarded-for')?.split(',')[0]?.trim();

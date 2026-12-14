@@ -74,6 +74,9 @@ async function ensureLearnerAccount(userId: string) {
   if (!user || (user.role !== Role.STUDENT && user.role !== Role.PARENT)) return null;
 
   return prisma.$transaction(async (tx) => {
+    // A page asks for several things at once, and the first visit makes the
+    // account. Taking turns stops two of them from each making one.
+    await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
     const parent = await tx.parentProfile.upsert({
       where: { userId },
       update: {},

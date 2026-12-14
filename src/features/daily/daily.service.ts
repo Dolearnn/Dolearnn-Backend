@@ -1,8 +1,9 @@
 import { randomUUID } from 'crypto';
-import { Prisma, QuizAttemptStatus, QuizMode, type DailyEntry, type DailyQuiz } from '@prisma/client';
+import { Prisma, QuizAttemptStatus, QuizMode, Role, type DailyEntry, type DailyQuiz } from '@prisma/client';
 import { AppError } from '../../lib/http';
 import { prisma } from '../../lib/prisma';
 import { getDailyPlan, loadDailyQuestions, pickQuestions, shuffle, type DailyQuestionRow } from './daily-questions';
+import { dailyQuestionsCache, dailyQuizCache } from '../quiz/quiz.cache';
 import { lagosToday, lagosWeekStart } from '../quiz/quiz-rewards.service';
 
 /*
@@ -19,6 +20,14 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type DailyIdentity = { userId: string | null; guestKey: string | null };
 
+/** Learner accounts play as themselves; anyone else plays as a guest. */
+export function learnerIdentity(user: { id: string; role: Role } | undefined, guestKey?: string): DailyIdentity {
+  if (user && (user.role === Role.STUDENT || user.role === Role.PARENT)) {
+    return { userId: user.id, guestKey: null };
+  }
+  return { userId: null, guestKey: guestKey ?? null };
+}
+
 const limitMs = (question: DailyQuestionRow) => question.seconds * 1000;
 
 function shiftDay(day: string, by: number) {
@@ -29,8 +38,16 @@ function shiftDay(day: string, by: number) {
 // Today's quiz
 // ---------------------------------------------------------------------------
 
-export async function todaysQuiz() {
+/** The day's quiz never changes once it is made, so it is read from the database once. */
+export function todaysQuiz() {
   const day = lagosToday();
+  return dailyQuizCache.get(day, () => findOrMakeQuiz(day));
+}
+
+const questionsOf = (quiz: DailyQuiz) =>
+  dailyQuestionsCache.get(quiz.id, () => loadDailyQuestions(quiz.questionIds));
+
+async function findOrMakeQuiz(day: string) {
   const existing = await prisma.dailyQuiz.findUnique({ where: { day } });
   if (existing) return existing;
 
@@ -193,7 +210,7 @@ async function resultView(quiz: DailyQuiz, entry: DailyEntry, questions: DailyQu
 
 async function stateFor(quiz: DailyQuiz, entry: DailyEntry | null, guestKey: string | null) {
   const base = { day: quiz.day, number: quiz.number, total: quiz.questionIds.length, guestKey };
-  const questions = await loadDailyQuestions(quiz.questionIds);
+  const questions = await questionsOf(quiz);
   if (!entry) {
     return {
       ...base,
@@ -243,7 +260,7 @@ export async function answerDaily(
   const found = await findEntry(quiz.id, identity);
   if (!found) throw new AppError(404, 'Start the quiz first.');
 
-  const questions = await loadDailyQuestions(quiz.questionIds);
+  const questions = await questionsOf(quiz);
   const now = Date.now();
   const entry = await settleExpired(found, questions, now);
   const current = questions[entry.questionIndex];
