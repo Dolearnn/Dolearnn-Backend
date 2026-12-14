@@ -5,6 +5,7 @@
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
   { day: '2026-12-14', what: 'Students page: leads, Free, Pro and Expired in one list, merging of duplicate accounts, and an email fix' },
+  { day: '2026-12-14', what: '61 more JAMB past questions in Mathematics, Geography and Biology, ten with new diagrams' },
   { day: '2026-12-14', what: 'Underlined words and formulas show cleanly on every question screen' },
   { day: '2026-12-14', what: '203 new JAMB Use of English questions on Wounds to Wings, the 2027 novel' },
   { day: '2026-12-14', what: 'The Daily quiz now uses real JAMB questions from the question bank, and admins choose its exam and subjects' },

@@ -64,5 +64,6 @@
 "131c7cc54d270e": {"was":"D","text":"Il est très rare de trouver dans cette zone désertique les","answer":"C","why":"Bridges are not what a desert lacks by nature; the defining thing missing is water, so rivers is the direct answer."},
 "fd9bece24d3e1f": {"was":"B","hide":true,"why":"Both « en avion » and « par avion » are accepted for travelling by air, and both are offered."},
 "6cdde8a9498ad4": {"was":"C","hide":true,"why":"« Non livre » may stand for « mon livre » or « son livre », and both « le mien » and « le sien » are offered."},
-"d873ff81a81eff": {"was":"A","hide":true,"why":"« Ce livre est à Marie » (belongs to) and « pour Marie » (meant for) are both correct French."}
+"d873ff81a81eff": {"was":"A","hide":true,"why":"« Ce livre est à Marie » (belongs to) and « pour Marie » (meant for) are both correct French."},
+"797b08daa7bfe4": {"was":"C","text":"Madame Nana est née ___ 25 août 1940.","why":"Powers, units or signs typed as plain characters are written properly; the answer is unchanged."}
 }
