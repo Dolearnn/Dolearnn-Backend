@@ -9,7 +9,14 @@ import { createTtlCache } from '../../lib/ttl-cache';
  * one JSON row; anything not stored uses the default here.
  */
 
+// What learners can open. CLOSED: the "coming soon" page and its sign-up form.
+// DIRECTORY: universities, courses and requirements only (step A).
+// OPEN: everything, including cut-offs, the calculator and advisers (step B).
+export const launchStages = ['CLOSED', 'DIRECTORY', 'OPEN'] as const;
+export type LaunchStage = (typeof launchStages)[number];
+
 export const settingsSchema = z.object({
+  launchStage: z.enum(launchStages),
   // Share of each paid consultation kept by DoLearnn, in percent.
   platformFeePercent: z.number().min(0).max(100),
   // Consultants choose their own price within these bounds (naira).
@@ -32,6 +39,7 @@ export const settingsSchema = z.object({
 export type AdmissionsSettings = z.infer<typeof settingsSchema>;
 
 export const DEFAULT_SETTINGS: AdmissionsSettings = {
+  launchStage: 'CLOSED',
   platformFeePercent: 20,
   minConsultationPrice: 0,
   maxConsultationPrice: 100_000,

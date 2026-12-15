@@ -4,6 +4,7 @@
  * notice, website changes included. `day` is the Lagos day it went live.
  */
 export const RELEASES: Array<{ day: string; what: string }> = [
+  { day: '2026-12-15', what: 'Admissions: a "Tell me when it opens" form for students (first name, WhatsApp, course and school), a Sign-ups list in the console, and a switch to open the site in steps: coming soon, requirements only, or fully open' },
   { day: '2026-12-14', what: 'Growth page: Pro codes to sell to schools, ambassadors with a reward for every 10 paying friends, and a 20-minute JAMB mini-mock link for live events' },
   { day: '2026-12-14', what: 'Arena countdown and score reveal, celebrations, a growing streak flame and the Daily rank sliding in, with a switch to turn animations off' },
   { day: '2026-12-14', what: 'Full JAMB mock in Literature asks only about the current set books, with general literature and unseen extracts' },

@@ -2451,6 +2451,22 @@ model AdmSetting {
   updatedAt   DateTime @updatedAt
 }
 
+// "Tell me when it opens": people who asked to hear when Admissions opens.
+// One row per WhatsApp number; signing up again updates the course and school.
+model AdmWaitlist {
+  id         String    @id @default(cuid())
+  firstName  String
+  whatsapp   String    @unique
+  course     String
+  school     String
+  userId     String?
+  notifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([createdAt])
+}
+
 // Light usage events for analytics: profile views and searches.
 model AdmEvent {
   id        String   @id @default(cuid())

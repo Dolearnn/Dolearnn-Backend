@@ -92,6 +92,7 @@ import {
 } from './profile.service';
 import { getSettings, settingsSchema, updateSettings } from './settings';
 import { institutionTypeEnum, ownershipEnum } from './schemas';
+import { deleteWaitlistEntry, exportWaitlist, getLaunchState, joinWaitlist, listWaitlist, waitlistSchema } from './waitlist.service';
 import { getSessions, getSubjects } from './shared';
 
 /*
@@ -133,6 +134,26 @@ publicRoutes.get(
   asyncHandler(async (_req, res) => {
     res.set('Cache-Control', 'public, max-age=120');
     res.json(await getMeta());
+  }),
+);
+
+// What learners can open at the current launch stage (read by the site's gate).
+publicRoutes.get(
+  '/launch',
+  asyncHandler(async (_req, res) => {
+    res.set('Cache-Control', 'public, max-age=60');
+    res.json(await getLaunchState());
+  }),
+);
+
+// "Tell me when it opens" on the coming-soon page.
+publicRoutes.post(
+  '/waitlist',
+  rateLimit({ keyPrefix: 'adm-waitlist', windowMs: 60 * 60 * 1000, max: 8, message: 'Too many sign-ups from this connection. Please try again later.' }),
+  asyncHandler(async (req, res) => {
+    const parsed = waitlistSchema.safeParse(req.body);
+    if (!parsed.success) throw new AppError(400, parsed.error.issues[0]?.message ?? 'Please check the form and try again.');
+    res.status(201).json(await joinWaitlist(parsed.data, req.user?.id ?? null));
   }),
 );
 
@@ -576,6 +597,24 @@ manage.get('/students', can('students.read'), asyncHandler(async (req, res) => {
 manage.get('/students/:id', can('students.read'), asyncHandler(async (req, res) => {
   const result = await ops.getStudent(id(req));
   void auditAdmissions(req, { action: 'ADM_STUDENT_VIEWED', entityType: 'USER', entityId: result.id, summary: `Viewed ${result.name}'s admissions profile and results` });
+  res.json(result);
+}));
+
+// "Tell me when it opens" sign-ups: names and WhatsApp numbers, so views are audited.
+manage.get('/waitlist', can('students.read'), asyncHandler(async (req, res) => {
+  const query = page.extend({ q: text(80) }).parse(req.query);
+  const result = await listWaitlist(query);
+  void auditAdmissions(req, { action: 'ADM_WAITLIST_LISTED', entityType: 'ADM_WAITLIST', entityId: 'list', summary: `Viewed the opening sign-up list${query.q ? ` (search "${query.q}")` : ''}` });
+  res.json(result);
+}));
+manage.get('/waitlist/export', can('students.read'), asyncHandler(async (req, res) => {
+  const rows = await exportWaitlist();
+  void auditAdmissions(req, { action: 'ADM_WAITLIST_EXPORTED', entityType: 'ADM_WAITLIST', entityId: 'export', summary: `Downloaded the opening sign-up list (${rows.length} people)` });
+  res.json({ exportedAt: new Date(), rows });
+}));
+manage.delete('/waitlist/:id', can('students.read'), asyncHandler(async (req, res) => {
+  const result = await deleteWaitlistEntry(id(req));
+  void auditAdmissions(req, { action: 'ADM_WAITLIST_REMOVED', entityType: 'ADM_WAITLIST', entityId: id(req), summary: 'Removed someone from the opening sign-up list' });
   res.json(result);
 }));
 

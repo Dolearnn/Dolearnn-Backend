@@ -464,6 +464,39 @@ describe('admissions integration', { skip: enabled ? false : 'set ADMISSIONS_TES
       assert.equal(create.status, 403);
     });
 
+    test('"tell me when it opens" saves one row per number; the list and the stage are staff-only', async () => {
+      const json = { 'Content-Type': 'application/json' };
+      const whatsapp = '+2347019990001';
+      await prisma.admWaitlist.deleteMany({ where: { whatsapp } });
+      const join = (body: object) => fetch(`${base}/waitlist`, { method: 'POST', headers: json, body: JSON.stringify(body) });
+
+      assert.equal((await join({ firstName: 'Ngozi', whatsapp: '0701 999 0001', course: 'Law', school: 'UNILAG' })).status, 201);
+      assert.equal((await join({ firstName: 'Ngozi', whatsapp: '+234 701 999 0001', course: 'Medicine and Surgery', school: 'OAU' })).status, 201);
+      const rows = await prisma.admWaitlist.findMany({ where: { whatsapp } });
+      assert.equal(rows.length, 1);
+      assert.equal(rows[0]!.course, 'Medicine and Surgery');
+
+      const bad = await join({ firstName: 'Ngozi', whatsapp: '12345678', course: 'Law', school: 'UNILAG' });
+      assert.equal(bad.status, 400);
+      assert.match(((await bad.json()) as { message: string }).message, /Nigerian WhatsApp number/);
+
+      const learner = { headers: { Authorization: `Bearer ${tokenFor(users.learnerB!)}`, ...json } };
+      const admin = { headers: { Authorization: `Bearer ${tokenFor(users.admin!)}`, ...json } };
+      assert.equal((await fetch(`${base}/manage/waitlist`)).status, 401);
+      assert.equal((await fetch(`${base}/manage/waitlist`, learner)).status, 403);
+      const list = (await (await fetch(`${base}/manage/waitlist?q=0001`, admin)).json()) as { total: number };
+      assert.equal(list.total, 1);
+
+      const stage = (value: string, as = admin) => fetch(`${base}/manage/settings`, { method: 'PUT', ...as, body: JSON.stringify({ launchStage: value }) });
+      assert.equal((await stage('DIRECTORY', learner)).status, 403);
+      assert.equal((await stage('SOMETIMES')).status, 400);
+      assert.equal((await stage('DIRECTORY')).status, 200);
+      const launch = (await (await fetch(`${base}/launch`)).json()) as { stage: string; advisers: boolean };
+      assert.deepEqual(launch, { stage: 'DIRECTORY', advisers: false });
+      assert.equal((await stage('CLOSED')).status, 200);
+      await prisma.admWaitlist.deleteMany({ where: { whatsapp } });
+    });
+
     test('deleting my data removes the profile but keeps consultation records', async () => {
       const headers = { Authorization: `Bearer ${tokenFor(users.learnerA!)}`, 'Content-Type': 'application/json' };
       const refused = await fetch(`${base}/me/data`, { method: 'DELETE', headers, body: JSON.stringify({}) });
